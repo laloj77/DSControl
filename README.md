@@ -11,6 +11,10 @@ The controller pairs over **Bluetooth** with the Raspberry Pi Pico 2 W, and the 
 - **Raspberry Pi Pico 2 W** (RP2350)
 - **Sony DualSense** / **DualSense Edge**
 
+### 3D Printable Case
+
+A custom slim 3D-printable enclosure for the Raspberry Pi Pico 2 W is included in [`3D_Print_case/DSControl_Slim_Case.stl`](3D_Print_case/DSControl_Slim_Case.stl).
+
 ---
 
 ## Key Features
