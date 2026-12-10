@@ -2,7 +2,7 @@
 
 **DSControl** is a wireless bridge and desktop companion project for using a **Sony DualSense** or **DualSense Edge** controller on Windows through a **Raspberry Pi Pico 2 W**.
 
-The controller pairs over **Bluetooth** with the Raspberry Pi Pico 2 W, and the board connects to your PC over **USB**. Windows sees it as a standard USB controller, unlocking full audio, haptics, and configuration features without the usual limitations of direct PC Bluetooth.
+The controller pairs over **Bluetooth** with the Raspberry Pi Pico 2 W, and the board connects to your PC over **USB**. Windows sees it as a standard USB controller, unlocking full audio, haptics, adaptive triggers, touchpad, gyroscope, and configuration features without the usual limitations of direct PC Bluetooth.
 
 ---
 
