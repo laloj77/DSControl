@@ -1,50 +1,50 @@
 # DSControl
 
-**DSControl** es un puente inalámbrico y aplicación de escritorio para usar un mando **Sony DualSense** o **DualSense Edge** en Windows mediante una **Raspberry Pi Pico 2 W**.
+**DSControl** is a wireless bridge and desktop companion project for using a **Sony DualSense** or **DualSense Edge** controller on Windows through a **Raspberry Pi Pico 2 W**.
 
-El mando se empareja por **Bluetooth** con la Raspberry Pi Pico 2 W, y esta se conecta por **USB** al PC. Windows reconoce el conjunto como un mando USB estándar, permitiendo aprovechar funciones avanzadas de audio, háptica y configuración sin las limitaciones habituales del Bluetooth directo en PC.
+The controller pairs over **Bluetooth** with the Raspberry Pi Pico 2 W, and the board connects to your PC over **USB**. Windows sees it as a standard USB controller, unlocking full audio, haptics, and configuration features without the usual limitations of direct PC Bluetooth.
 
 ---
 
-## Hardware compatible
+## Supported Hardware
 
 - **Raspberry Pi Pico 2 W** (RP2350)
 - **Sony DualSense** / **DualSense Edge**
 
 ---
 
-## Características principales
+## Key Features
 
-- **Conexión inalámbrica estable** mediante Bluetooth entre el mando y la Raspberry Pi Pico 2 W.
-- **Audio y háptica completos:** soporte para altavoz del mando, jack de auriculares, micrófono y háptica HD.
-- **Modos de compatibilidad (Personas):** emulación como DualSense, DualSense Edge, DualShock 4 o Xbox.
-- **Wake-on-LAN:** despierta el PC desde el mando al encenderlo.
-- **Mantenimiento y actualización de firmware:** gestión mediante botón `BOOTSEL` o desde la aplicación con confirmación física en el mando.
-
----
-
-## Inicio rápido (Firmware en Raspberry Pi Pico 2 W)
-
-1. Descarga o compila el archivo `.uf2` del firmware para **Raspberry Pi Pico 2 W**.
-2. Con la Pico 2 W desconectada, mantén pulsado el botón `BOOTSEL` y conéctala por USB al PC.
-3. Copia el archivo `.uf2` en la unidad de almacenamiento que aparece en Windows.
-4. Pulsa brevemente `BOOTSEL` una vez y espera ~1 segundo para abrir la ventana de emparejamiento.
-5. Pon el mando DualSense en modo emparejamiento manteniendo pulsados `Create` + `PS` hasta que la barra de luz parpadee en azul rápidamente.
-6. Espera a que el mando se empareje con la Pico 2 W.
+- **Stable wireless connection** over Bluetooth between the controller and the Raspberry Pi Pico 2 W.
+- **Full audio & haptics:** support for the controller speaker, headset jack, microphone, and HD haptics.
+- **Host compatibility modes (Personas):** emulate DualSense, DualSense Edge, DualShock 4, or Xbox modes.
+- **Wake-on-LAN:** wake your PC when turning on a paired controller.
+- **Firmware maintenance & updates:** manage via the `BOOTSEL` button or from the companion app with physical confirmation on the controller.
 
 ---
 
-## Controles del botón `BOOTSEL`
+## Quick Start (Raspberry Pi Pico 2 W Firmware)
 
-| Gesto | Acción |
+1. Download or build the `.uf2` firmware file for **Raspberry Pi Pico 2 W**.
+2. With the Pico 2 W unplugged, hold `BOOTSEL` and connect it to your PC via USB.
+3. Copy the `.uf2` file onto the storage drive that appears in Windows.
+4. Briefly press `BOOTSEL` once and wait ~1 second to open the controller pairing window.
+5. Put the DualSense controller into pairing mode by holding `Create` + `PS` until the lightbar rapidly blinks blue.
+6. Wait for the controller to pair with the Pico 2 W.
+
+---
+
+## `BOOTSEL` Button Gestures
+
+| Gesture | Action |
 | --- | --- |
-| **1 pulsación breve** | Si no hay mando conectado, abre el modo emparejamiento. Si hay uno conectado, lo desconecta conservando el emparejamiento. |
-| **2 pulsaciones breves** | Reinicia la Raspberry Pi Pico 2 W. |
-| **3 pulsaciones breves** | Reinicia en modo bootloader USB para cargar un nuevo `.uf2`. |
-| **Mantener ~1.5 segundos** | Borra todos los emparejamientos guardados y abre una nueva ventana de emparejamiento. |
+| **1 brief press** | If no controller is connected, opens pairing mode. If connected, disconnects the controller while keeping its saved pairing. |
+| **2 brief presses** | Reboots the Raspberry Pi Pico 2 W. |
+| **3 brief presses** | Reboots into USB bootloader mode to flash a new `.uf2` file. |
+| **Hold ~1.5 seconds** | Forgets all saved pairings and opens a fresh pairing window. |
 
 ---
 
-## Licencia
+## License
 
-Este proyecto está basado en **DS5 Bridge** y se distribuye bajo la licencia **AGPL-3.0-only**. Consulta los archivos [LICENSE](LICENSE) y [NOTICE](NOTICE) para más detalles.
+This project is based on **DS5 Bridge** and is licensed under **AGPL-3.0-only**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.
