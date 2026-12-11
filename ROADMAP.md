@@ -19,9 +19,11 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 ## Bloque 2: Identidad Visual, Entorno y Base de la App
 
 - [x] Logo principal de DSControl (`assets/dscontrol-logo.png`).
-- [ ] Iconos de la aplicación (`.ico`, `.png`, bandeja del sistema).
-- [ ] Preparación del entorno de desarrollo para la app de escritorio (Node.js / TypeScript / Vite / Electron).
-- [ ] Clonado y rebranding de la app companion a **DSControl** (nombre, paleta, estilos y textos).
+- [x] Iconos de la aplicación (`assets/dscontrol-icon.ico`, `assets/dscontrol-icon-256.png`, bandeja del sistema).
+- [x] Imagen del mando Cosmic Red para la tarjeta lateral (`assets/controllers/dualsense-cosmic-red.png`).
+- [x] Preparación del entorno de desarrollo para la app de escritorio (Node.js / TypeScript / Vite / Electron / .NET 10).
+- [x] Clonado y rebranding base de la app companion a **DSControl** (nombre, tipografía, logo, textos y limpieza de banners).
+- [ ] Ajustes finales de paleta/estilos propios.
 - [ ] Compilación y prueba de conexión con la Raspberry Pi Pico 2 W.
 
 ---
