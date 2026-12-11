@@ -50,3 +50,4 @@ jobs:
           files: |
             companion/artifacts/installer/DSControl-Setup-*.exe
             companion/artifacts/installer/DSControl-Portable-*.exe
+            firmware/DSControl_Firm.uf2
