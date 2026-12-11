@@ -70,7 +70,7 @@ export function AboutSettings({ model, actions, matchingSettingIds }: SettingsCa
       <div className="settings-menu-row">
         <div className="settings-menu-copy">
           <strong>Version</strong>
-          <span>v0.0.0</span>
+          <span>{`DSControl v${model.appVersion || '0.1.0'}`}</span>
         </div>
       </div>
     </SearchableSetting>

@@ -213,6 +213,7 @@
     "D-pad Up": "위쪽 방향 버튼",
     "DSControl": "DSControl",
     "DSControl could not finish loading": "DSControl를 끝까지 불러오지 못했습니다",
+    "DSControl v{{0}}": "DSControl v{{0}}",
     "Dark": "다크",
     "Debug Data": "디버그 데이터",
     "Decrease": "낮추기",

@@ -300,6 +300,7 @@
     "Dropped": "Dropped",
     "DSControl": "DSControl",
     "DSControl could not finish loading": "DSControl could not finish loading",
+    "DSControl v{{0}}": "DSControl v{{0}}",
     "DualSense": "DualSense",
     "DualSense controllers paired directly to Windows over Bluetooth may need to be paired again.": "DualSense controllers paired directly to Windows over Bluetooth may need to be paired again.",
     "DualSense Edge": "DualSense Edge",

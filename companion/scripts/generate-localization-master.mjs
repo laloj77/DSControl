@@ -34,6 +34,7 @@ const completeCatalogs = new Map([
 const allowedSourceIdenticalPhrases = [
   /^DS5 Bridge$/,
   /^DSControl$/,
+  /^DSControl v\{\{0\}\}$/,
   /^laloj77\/DSControl$/,
   /^Kitsune Input$/,
   /^(?:DualSense|DualSense Edge|DualShock 4|Xbox|Pico LED|Pico 2 W|Ko-fi|GitHub|Discord)$/,
