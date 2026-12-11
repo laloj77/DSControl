@@ -50,13 +50,12 @@
     ],
     "extraResources": [
       {
-        "from": "../assets/controllers",
-        "to": "assets/controllers",
+        "from": "../assets",
+        "to": "assets",
         "filter": [
-          "ds5-bridge_app-icon-tile.ico",
-          "ds5-bridge_app-icon-tile.png",
-          "ds5-bridge_mark.ico",
-          "ds5-bridge_mark.png"
+          "dscontrol-logo.png",
+          "dscontrol-icon.ico",
+          "dscontrol-icon-256.png"
         ]
       },
       {
@@ -107,8 +106,8 @@
       "deleteAppDataOnUninstall": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "DS5 Bridge",
-      "uninstallDisplayName": "DS5 Bridge"
+      "shortcutName": "DSControl",
+      "uninstallDisplayName": "DSControl"
     }
   },
   "dependencies": {

@@ -3077,7 +3077,7 @@ export class BridgeService extends EventEmitter {
       return;
     }
     this.emit('toast', {
-      title: 'DS5 Bridge',
+      title: 'DSControl',
       body: status.batteryPercent === null
         ? 'Controller battery level is not available yet'
         : `Controller battery: ${controllerBatteryText(status.batteryPercent, status.rawPowerState)}`
@@ -3417,14 +3417,14 @@ export class BridgeService extends EventEmitter {
       return;
     }
     this.emit('toast', {
-      title: 'DS5 Bridge',
+      title: 'DSControl',
       body: micMuted ? 'Controller mic muted' : 'Controller mic unmuted'
     } satisfies BridgeToast);
   }
 
   async testNotification(): Promise<BridgeSnapshot> {
     this.emit('toast', {
-      title: 'DS5 Bridge',
+      title: 'DSControl',
       body: 'Notifications are working.'
     } satisfies BridgeToast);
     return this.getSnapshot();
@@ -4218,7 +4218,7 @@ export class BridgeService extends EventEmitter {
     const completedHostPersonaMode = this.consumeCompletedHostPersonaMode();
     if (completedHostPersonaMode && this.settingsStore.get().notifyPersonaChange) {
       this.emit('toast', {
-        title: 'DS5 Bridge',
+        title: 'DSControl',
         body: `Switched to ${hostPersonaModeLabel(completedHostPersonaMode)} mode`
       } satisfies BridgeToast);
     }
@@ -4437,7 +4437,7 @@ export class BridgeService extends EventEmitter {
       } else {
         this.connectToastDeadline = null;
         this.emit('toast', {
-          title: 'DS5 Bridge',
+          title: 'DSControl',
           body: 'Controller disconnected'
         } satisfies BridgeToast);
       }
@@ -4452,7 +4452,7 @@ export class BridgeService extends EventEmitter {
       this.connectToastDeadline = null;
       if (settings.notifyControllerConnection && controllerConnected) {
         this.emit('toast', {
-          title: 'DS5 Bridge',
+          title: 'DSControl',
           body: status.batteryPercent === null
             ? 'Controller connected'
             : `Controller connected — battery ${controllerBatteryText(status.batteryPercent, status.rawPowerState)}`
@@ -4465,7 +4465,7 @@ export class BridgeService extends EventEmitter {
       && status.batteryPercent <= LOW_BATTERY_PERCENT;
     if (settings.notifyLowBattery && lowBattery && !this.lowBatteryToastActive) {
       this.emit('toast', {
-        title: 'DS5 Bridge',
+        title: 'DSControl',
         body: `Controller battery low: ${status.batteryPercent}%`
       } satisfies BridgeToast);
     }
@@ -4476,7 +4476,7 @@ export class BridgeService extends EventEmitter {
     const settings = this.settingsStore.get();
     if (settings.notifyControllerConnection && this.previousControllerConnected === true) {
       this.emit('toast', {
-        title: 'DS5 Bridge',
+        title: 'DSControl',
         body: 'Controller disconnected'
       } satisfies BridgeToast);
     }

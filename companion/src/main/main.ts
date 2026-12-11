@@ -47,13 +47,13 @@ import type {
   UiThemePreset
 } from '../shared/types';
 
-const APP_NAME = 'DS5 Bridge';
-const WINDOWS_APP_USER_MODEL_ID = 'io.github.sundaymoments.ds5bridge';
+const APP_NAME = 'DSControl';
+const WINDOWS_APP_USER_MODEL_ID = 'io.github.laloj77.dscontrol';
 const WINDOWS_TOAST_ACTIVATOR_CLSID = '{A8B3700D-4BB5-4E22-BF57-0C43B7C2FDF6}';
-const APP_MARK_PNG = path.join('assets', 'controllers', 'ds5-bridge_mark.png');
-const APP_TRAY_ICON_ICO = path.join('assets', 'controllers', 'ds5-bridge_mark.ico');
-const APP_TRAY_ICON_PNG = path.join('assets', 'controllers', 'ds5-bridge_mark.png');
-const APP_ICON_ICO = path.join('assets', 'controllers', 'ds5-bridge_app-icon-tile.ico');
+const APP_MARK_PNG = path.join('assets', 'dscontrol-logo.png');
+const APP_TRAY_ICON_ICO = path.join('assets', 'dscontrol-icon.ico');
+const APP_TRAY_ICON_PNG = path.join('assets', 'dscontrol-icon-256.png');
+const APP_ICON_ICO = path.join('assets', 'dscontrol-icon.ico');
 const PICO_UNIVERSAL_FLASH_NUKE_RELATIVE_PATH = path.join('firmware', PICO_UNIVERSAL_FLASH_NUKE_FILE);
 const PICO_UNIVERSAL_FLASH_NUKE_SHA256_RELATIVE_PATH = path.join('firmware', PICO_UNIVERSAL_FLASH_NUKE_SHA256_FILE);
 const START_IN_TRAY_ARG = '--start-in-tray';
@@ -986,7 +986,7 @@ async function confirmPicoFlashNuke(): Promise<boolean> {
     type: 'warning',
     title: 'Nuke Pico flash?',
     message: 'Nuke Pico flash?',
-    detail: 'This will copy the bundled Pico Universal Flash Nuke UF2 to the mounted Pico bootloader drive and erase the Pico flash.\n\nThe bridge will not work again until you flash the DS5 Bridge firmware back onto the Pico. Use this only when recovering from a bad or stuck firmware install.',
+    detail: 'This will copy the bundled Pico Universal Flash Nuke UF2 to the mounted Pico bootloader drive and erase the Pico flash.\n\nThe bridge will not work again until you flash the DSControl firmware back onto the Pico. Use this only when recovering from a bad or stuck firmware install.',
     buttons: ['Nuke Pico', 'Cancel'],
     defaultId: 1,
     cancelId: 1,

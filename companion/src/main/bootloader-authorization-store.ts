@@ -107,7 +107,7 @@ export class BootloaderAuthorizationStore implements BootloaderAuthorizationStor
 
   private assertEncryptionAvailable(): void {
     if (!this.protection.isEncryptionAvailable()) {
-      throw new Error('Windows protected storage is unavailable, so DS5 Bridge cannot keep a bootloader key. Hold BOOTSEL while plugging in the Pico to update it instead.');
+      throw new Error('Windows protected storage is unavailable, so DSControl cannot keep a bootloader key. Hold BOOTSEL while plugging in the Pico to update it instead.');
     }
   }
 

@@ -10,7 +10,7 @@ import { KITSUNE_INPUT_PURCHASE_URL, KITSUNE_INPUT_URL, KitsuneInputSupportCard 
 import { SearchableSetting, type SettingsCategoryProps } from './SettingsCategoryContentSupport';
 import { LastRestartRow } from './LastRestartRow';
 
-export const DS5_BRIDGE_GITHUB_URL = 'https://github.com/SundayMoments';
+export const DS5_BRIDGE_GITHUB_URL = 'https://github.com/laloj77/DSControl';
 export const DS5_BRIDGE_DISCORD_URL = 'https://discord.gg/By5jhh73wr';
 
 export function FirmwareSettings({ model, actions, matchingSettingIds }: SettingsCategoryProps) {
@@ -91,7 +91,7 @@ export function AboutSettings({ model, actions, matchingSettingIds }: SettingsCa
         <span className="settings-menu-link-icon" aria-hidden="true"><IconBrandGithub size={18} /></span>
         <span className="settings-menu-link-copy">
           <strong>GitHub</strong>
-          <span>SundayMoments</span>
+          <span>laloj77/DSControl</span>
         </span>
         <IconChevronRight className="settings-menu-link-chevron" size={16} aria-hidden="true" />
       </button>

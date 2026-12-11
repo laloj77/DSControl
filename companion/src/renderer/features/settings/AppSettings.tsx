@@ -28,7 +28,7 @@ export function GeneralSettings({ model, actions, matchingSettingIds }: Settings
       <div className={`settings-menu-row ${model.focusTarget === 'language' ? 'settings-menu-row-highlight' : ''}`}>
         <div className="settings-menu-copy">
           <strong>Language</strong>
-          <span>Choose the language used throughout DS5 Bridge</span>
+          <span>Choose the language used throughout DSControl</span>
         </div>
         <CustomSelect
           value={localization.preference}
@@ -65,7 +65,7 @@ export function SystemTraySettings({ model, actions, matchingSettingIds }: Setti
     <SearchableSetting id="close-button-quits" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Quit on Close"
-        description="Closing the window quits DS5 Bridge instead of keeping it in the tray. Chords, Audio Haptics and notifications stop until you open it again."
+        description="Closing the window quits DSControl instead of keeping it in the tray. Chords, Audio Haptics and notifications stop until you open it again."
         checked={model.settings.closeButtonQuits}
         disabled={model.busy}
         onToggle={actions.toggleCloseButtonQuits}
