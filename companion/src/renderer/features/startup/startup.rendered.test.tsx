@@ -51,8 +51,8 @@ describe('startup', () => {
     expect(placeholder?.getAttribute('aria-busy')).toBe('true');
     expect(placeholder?.querySelector('h2')?.textContent).toBe('Overview');
 
-    // The DS5 Bridge mark is inline SVG, so it follows the theme colors.
-    expect(host.querySelector('svg.bridge-mark')).not.toBeNull();
+    // The DSControl mark uses the custom logo image.
+    expect(host.querySelector('img.bridge-mark')).not.toBeNull();
 
     await act(async () => resolveStatus(fixtureSnapshot()));
     expect(host.querySelector('.shell.starting')).toBeNull();

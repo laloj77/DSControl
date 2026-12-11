@@ -1,4 +1,5 @@
 import { IconArrowRight as ArrowRight, IconSparkleHighlight } from '@tabler/icons-react';
+import dscontrolLogo from '../../../../../assets/dscontrol-logo.png';
 
 export interface StartupTutorialProps {
   readonly featureExampleActive: boolean;
@@ -33,11 +34,19 @@ export function StartupTutorial({ featureExampleActive, onFeatureExampleToggle, 
             aria-label="Toggle example effect"
             onClick={onFeatureExampleToggle}
           >
-            <IconSparkleHighlight size={24} />
+            <img
+              className="startup-tutorial-feature-logo"
+              src={dscontrolLogo}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+            />
           </button>
           <span>
             <strong>Example Effect</strong>
-            <span>{featureExampleActive ? 'On' : 'Off'}</span>
+            <span className={featureExampleActive ? 'status-on' : 'status-off'}>
+              {featureExampleActive ? 'On' : 'Off'}
+            </span>
           </span>
         </div>
         <div className="startup-tutorial-actions">
