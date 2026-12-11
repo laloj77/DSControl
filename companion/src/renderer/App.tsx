@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import controllerImage from '../../../assets/controllers/dualsense-edge-front.svg';
+import controllerImage from '../../../assets/controllers/dualsense-cosmic-red.png';
 import { DEFAULT_UI_THEME_PRESET, UI_THEME_KOFI_BADGES } from './ui-themes';
 import { useDocumentVisible } from './common/use-document-visible';
 import { DeferredPage } from './common/DeferredPage';
