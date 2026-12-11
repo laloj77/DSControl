@@ -24,6 +24,7 @@ A custom slim 3D-printable enclosure for the Raspberry Pi Pico 2 W is included i
 ## Key Features
 
 - **Easy Firmware Installation:** simple drag-and-drop `.uf2` firmware installation on the Raspberry Pi Pico 2 W (no complex flashing tools required).
+- **Firmware Maintenance & Updates:** manage pairing, reboot, and USB flashing via the `BOOTSEL` button or from the companion app with physical button confirmation on the controller.
 - **Low-latency wireless connection:** Bluetooth HID link between the DualSense and the Raspberry Pi Pico 2 W, bridged to the PC over **USB (1000 Hz / 1 ms polling rate)** for responsive, lag-free input.
 - **Full Audio Support:** wireless routing for the controller's built-in speaker, 3.5 mm headset jack, and microphone.
 - **HD Haptics & Classic Rumble:** full DualSense haptic feedback and traditional rumble support, including audio-driven haptics.
@@ -31,7 +32,6 @@ A custom slim 3D-printable enclosure for the Raspberry Pi Pico 2 W is included i
 - **Touchpad & Gyroscope:** full pass-through of multi-touch touchpad input (coordinates & click) and 6-axis IMU motion data (gyroscope + accelerometer).
 - **Host Compatibility Modes (Personas):** switch between DualSense, DualSense Edge, DualShock 4, and Xbox modes.
 - **Wake-on-LAN:** wake your sleeping or shut-down PC simply by turning on a paired controller.
-- **Firmware Maintenance & Updates:** manage pairing, reboot, and USB flashing via the `BOOTSEL` button or from the companion app with physical button confirmation on the controller.
 
 ---
 
