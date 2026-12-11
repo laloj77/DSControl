@@ -1,0 +1,52 @@
+name: Release Windows App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1)'
+        required: true
+        default: 'v0.1'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install companion dependencies
+        working-directory: companion
+        run: |
+          npm ci --foreground-scripts
+          node node_modules/electron/install.js
+
+      - name: Build Windows installer and portable exe
+        working-directory: companion
+        run: |
+          npm run build
+          npx electron-builder --win nsis portable --x64
+
+      - name: Upload executables to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          files: |
+            companion/artifacts/installer/DSControl-Setup-*.exe
+            companion/artifacts/installer/DSControl-Portable-*.exe

@@ -95,8 +95,17 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
         }
       ]
+    },
+    "portable": {
+      "artifactName": "DSControl-Portable-${version}.${ext}"
     },
     "nsis": {
       "guid": "40464839-1bb3-5f24-b04b-13b55106e88b",
