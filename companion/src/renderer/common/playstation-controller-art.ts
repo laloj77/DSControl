@@ -1,16 +1,15 @@
-import dualSenseArt from '@product-assets/controllers/dualsense-official-color-front.svg';
+import dualSenseCosmicRedArt from '@product-assets/controllers/dualsense-cosmic-red.png';
 import dualSenseEdgeArt from '@product-assets/controllers/dualsense-edge-official-color-front.svg';
 
-// Sony's official controller line art (see NOTICE), as Kitsune Input uses it.
 export type PlayStationControllerArt = Readonly<{
   source: string;
   variant: 'dualsense' | 'dualsense-edge';
 }>;
 
-/** DualSense art for a DualSense; DualSense Edge art for an Edge or an unknown controller. */
+/** Cosmic Red DualSense art for DualSense or disconnected/unknown; DualSense Edge art for Edge. */
 export function playStationControllerArt(controllerType: string | null | undefined): PlayStationControllerArt {
-  if (controllerType === 'dualsense') {
-    return { source: dualSenseArt, variant: 'dualsense' };
+  if (controllerType === 'dualsense-edge') {
+    return { source: dualSenseEdgeArt, variant: 'dualsense-edge' };
   }
-  return { source: dualSenseEdgeArt, variant: 'dualsense-edge' };
+  return { source: dualSenseCosmicRedArt, variant: 'dualsense' };
 }
