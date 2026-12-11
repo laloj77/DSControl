@@ -66,25 +66,13 @@ export function AboutSettings({ model, actions, matchingSettingIds }: SettingsCa
       : `App v${model.appVersion} · Firmware not connected`;
   return <>
     <h3 className="settings-menu-section-label">Help &amp; About</h3>
-    {model.appVersion ? (
-      <SearchableSetting id="version" matchingSettingIds={matchingSettingIds}>
-        <div className="settings-menu-row">
-          <div className="settings-menu-copy">
-            <strong>Version</strong>
-            <span>{versionText}</span>
-          </div>
+    <SearchableSetting id="version" matchingSettingIds={matchingSettingIds}>
+      <div className="settings-menu-row">
+        <div className="settings-menu-copy">
+          <strong>Version</strong>
+          <span>v0.0.0</span>
         </div>
-      </SearchableSetting>
-    ) : null}
-    <SearchableSetting id="discord" matchingSettingIds={matchingSettingIds}>
-      <button type="button" className="settings-menu-link-row" onClick={() => actions.openExternal(DS5_BRIDGE_DISCORD_URL)}>
-        <span className="settings-menu-link-icon" aria-hidden="true"><IconBrandDiscord size={18} /></span>
-        <span className="settings-menu-link-copy">
-          <strong>Discord</strong>
-          <span>Official DS5 Bridge Discord</span>
-        </span>
-        <IconChevronRight className="settings-menu-link-chevron" size={16} aria-hidden="true" />
-      </button>
+      </div>
     </SearchableSetting>
     <SearchableSetting id="github" matchingSettingIds={matchingSettingIds}>
       <button type="button" className="settings-menu-link-row" onClick={() => actions.openExternal(DS5_BRIDGE_GITHUB_URL)}>
