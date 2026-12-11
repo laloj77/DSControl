@@ -10,7 +10,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Licencia **AGPL-3.0-only** (`LICENSE`) y atribución (`NOTICE`).
 - [x] Subida de la base del firmware para **Raspberry Pi Pico 2 W** (BTstack + TinyUSB + audio/háptica + personas).
 - [x] Documentación inicial en `README.md` enfocada a Raspberry Pi Pico 2 W.
-- [x] Diseño y subida de la carcasa 3D (`3D_Print_case/DSControl_Slim_Case.stl`).
+- [x] Diseño y subida de la carcasa 3D (`3D_Print_case/DSControl_Slim_Case.stl`, material recomendado: **PLA**).
 - [ ] Compilación y verificación del firmware `.uf2` para Pico 2 W.
 - [ ] Ajustes de branding USB/identidad del dispositivo en firmware (si aplica).
 
