@@ -26,6 +26,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Clonado y rebranding base de la app companion a **DSControl** (nombre, tipografía, logo, textos y limpieza de banners).
 - [ ] Ajustes finales de paleta/estilos propios.
 - [ ] Cambiar iconos y color de los botones encendido/apagado.
+- [ ] Reordenar Ajustes, vista general, mando, entrada y herramientas.
 
 ---
 
