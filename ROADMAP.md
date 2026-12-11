@@ -24,6 +24,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Preparación del entorno de desarrollo para la app de escritorio (Node.js / TypeScript / Vite / Electron / .NET 10).
 - [x] Clonado y rebranding base de la app companion a **DSControl** (nombre, tipografía, logo, textos y limpieza de banners).
 - [ ] Ajustes finales de paleta/estilos propios.
+- [ ] Cambiar iconos y color de los botones encendido/apagado.
 - [ ] Compilación y prueba de conexión con la Raspberry Pi Pico 2 W.
 
 ---
