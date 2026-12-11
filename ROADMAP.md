@@ -28,7 +28,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [ ] Cambiar iconos y color de los botones encendido/apagado.
 - [ ] Reordenar Ajustes, vista general, mando, entrada y herramientas.
 - [x] Ajustes: en *Ayuda e información*, quitar Discord, dejar versión de la app (`v0.0.0`) y botón de GitHub hacia la web del proyecto.
-- [ ] Ajustes: mover GitHub y versión de la app (`v0.0.0`) a la pestaña *General* y eliminar *Ayuda e información* de *Sistema*.
+- [x] Ajustes: mover GitHub y versión de la app (`v0.0.0`) a la pestaña *General* y eliminar *Ayuda e información* de *Sistema*.
 - [ ] Cambiar los temas de entorno de la app.
 - [ ] Reasignación de botones: usar la imagen actual pintando la zona blanca del mando en el rosa del icono de la app.
 - [ ] Barra inferior derecha: mostrar versión de la app e icono de actualización (verde si está al día, rojo si hay nueva versión en GitHub) con modal de descarga/instalación y barra de progreso verde minimalista.
