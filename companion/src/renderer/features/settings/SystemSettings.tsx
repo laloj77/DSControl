@@ -65,7 +65,6 @@ export function AboutSettings({ model, actions, matchingSettingIds }: SettingsCa
       ? `App v${model.appVersion} · Firmware update required`
       : `App v${model.appVersion} · Firmware not connected`;
   return <>
-    <h3 className="settings-menu-section-label">Help &amp; About</h3>
     <SearchableSetting id="version" matchingSettingIds={matchingSettingIds}>
       <div className="settings-menu-row">
         <div className="settings-menu-copy">

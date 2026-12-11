@@ -14,7 +14,6 @@ export function GeneralSettings({ model, actions, matchingSettingIds }: Settings
   const localization = useLocalization();
   const { settings } = model;
   return <>
-    <h3 className="settings-menu-section-label">App</h3>
     <SearchableSetting id="launch-startup" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Launch at Startup"
@@ -52,7 +51,6 @@ export function GeneralSettings({ model, actions, matchingSettingIds }: Settings
 
 export function SystemTraySettings({ model, actions, matchingSettingIds }: SettingsCategoryProps) {
   return <>
-    <SettingsGroupLabel label="System Tray" ids={['battery-tray', 'close-button-quits']} matchingSettingIds={matchingSettingIds} />
     <SearchableSetting id="battery-tray" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Battery Tray Icon"
