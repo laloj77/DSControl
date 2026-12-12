@@ -8,11 +8,11 @@
   line-height: 1.35;
   /*
    * Central UI type scale. Electron's 1.25 base zoom renders these as
-   * 18px titles, 14px body text, and 12px subtitles at the 100% setting.
+   * ~15.5px titles, ~12.25px body text, and ~10.75px subtitles at 100%.
    */
-  --font-size-title: 14.4px;
-  --font-size-body: 11.2px;
-  --font-size-subtitle: 9.6px;
+  --font-size-title: 12.4px;
+  --font-size-body: 9.8px;
+  --font-size-subtitle: 8.6px;
   font-size: var(--font-size-body);
   /* Central typography weights, from regular copy to emphasized headings. */
   --font-weight-regular: 400;
@@ -22,26 +22,26 @@
   --font-weight-wordmark: 500;
   font-weight: var(--font-weight-regular);
   --window-bar-height: 40px;
-  --top-chrome-height: 56px;
+  --top-chrome-height: 52px;
   --app-content-width: none;
   --app-content-gutter: 0px;
   --sidebar-width: 244px;
   --workspace-top-inset: var(--window-bar-height);
   --workspace-corner-radius: 12px;
   --layout-gap: 0px;
-  --card-gap: 12px;
-  /* Kitsune Input's rounded panel system: 12px cards, 6px controls and inner panels. */
-  --card-radius: 12px;
+  --card-gap: 10px;
+  /* Compact rounded panel system: 10px cards, 6px controls and inner panels. */
+  --card-radius: 10px;
   --control-radius: 6px;
-  --card-padding: 16px;
+  --card-padding: 12px;
   --feature-left-column: minmax(0, 1fr);
   --feature-right-column: minmax(0, 1fr);
-  --feature-card-min-height: 250px;
-  --feature-card-height: 370px;
-  --feature-card-header-height: 66px;
-  --dual-selector-segment-width: 76px;
-  --control-height: 36px;
-  --action-height: 48px;
+  --feature-card-min-height: 205px;
+  --feature-card-height: 310px;
+  --feature-card-header-height: 52px;
+  --dual-selector-segment-width: 70px;
+  --control-height: 30px;
+  --action-height: 40px;
   /* How long an app-wide action may run before its locked controls look disabled. */
   --app-action-pending-look-delay: 300ms;
 }
@@ -232,28 +232,28 @@
 
 :root[data-text-scale="80"],
 .shell[data-text-scale="80"] {
-  --font-size-title: 11.52px;
-  --font-size-body: 8.96px;
-  --font-size-subtitle: 7.68px;
+  --font-size-title: 9.92px;
+  --font-size-body: 7.84px;
+  --font-size-subtitle: 6.88px;
 }
 
 :root[data-text-scale="90"],
 .shell[data-text-scale="90"] {
-  --font-size-title: 12.96px;
-  --font-size-body: 10.08px;
-  --font-size-subtitle: 8.64px;
+  --font-size-title: 11.16px;
+  --font-size-body: 8.82px;
+  --font-size-subtitle: 7.74px;
 }
 
 :root[data-text-scale="110"],
 .shell[data-text-scale="110"] {
-  --font-size-title: 15.84px;
-  --font-size-body: 12.32px;
-  --font-size-subtitle: 10.56px;
+  --font-size-title: 13.64px;
+  --font-size-body: 10.78px;
+  --font-size-subtitle: 9.46px;
 }
 
 :root[data-text-scale="120"],
 .shell[data-text-scale="120"] {
-  --font-size-title: 17.28px;
-  --font-size-body: 13.44px;
-  --font-size-subtitle: 11.52px;
+  --font-size-title: 14.88px;
+  --font-size-body: 11.76px;
+  --font-size-subtitle: 10.32px;
 }
