@@ -67,7 +67,10 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
           className={`app-update-icon-button ${hasUpdate ? 'has-update' : 'up-to-date'}`}
           aria-label={hasUpdate ? 'Update available' : 'Up to date'}
           title={hasUpdate ? `Update available: v${updateInfo?.latestVersion}` : 'Up to date'}
-          onClick={() => setModalOpen(true)}
+          onClick={() => {
+            setModalOpen(true);
+            void checkUpdates();
+          }}
         >
           {hasUpdate ? <IconDownload size={14} stroke={2.2} /> : <IconRefresh size={14} stroke={2.2} />}
         </button>
@@ -84,11 +87,6 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
               <span className={`app-update-dot ${hasUpdate ? 'has-update' : 'up-to-date'}`} />
               {hasUpdate ? `v${updateInfo?.latestVersion}` : displayVersion}
             </span>
-            {progress.status === 'idle' || progress.status === 'error' ? (
-              <button type="button" className="app-update-close-btn" aria-label="Close" onClick={() => setModalOpen(false)}>
-                <IconX size={13} />
-              </button>
-            ) : null}
           </div>
 
           <p className="app-update-popover-copy">
@@ -114,8 +112,8 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
             <p className="app-update-error" role="alert">{progress.error}</p>
           ) : null}
 
-          <div className="app-update-popover-actions">
-            {hasUpdate && updateInfo?.downloadUrl && progress.status === 'idle' ? (
+          {hasUpdate && updateInfo?.downloadUrl && progress.status === 'idle' ? (
+            <div className="app-update-popover-actions">
               <button
                 type="button"
                 className="app-update-action-btn primary"
@@ -123,17 +121,8 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
               >
                 Download &amp; Install
               </button>
-            ) : (
-              <button
-                type="button"
-                className="app-update-action-btn"
-                disabled={checking || progress.status === 'downloading' || progress.status === 'installing'}
-                onClick={() => void checkUpdates()}
-              >
-                {checking ? 'Checking…' : 'Check again'}
-              </button>
-            )}
-          </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </>
