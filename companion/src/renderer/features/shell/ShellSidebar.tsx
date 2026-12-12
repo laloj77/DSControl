@@ -81,7 +81,6 @@ export function ShellSidebar({
       <ShellSidebarHeader />
       {device}
       <div className="sidebar-controls">
-        <h2 className="sidebar-section-label">Controls</h2>
         <nav className="control-tabs" aria-label="Controls">
           <div className="control-tab-list">
             {renderTabButton(CONTROL_TAB_DEFINITIONS.overview)}
