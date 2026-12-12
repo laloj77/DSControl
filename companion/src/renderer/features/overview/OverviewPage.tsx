@@ -337,45 +337,6 @@ export function OverviewPage({
             )}
           </div>
         </div>
-        <div className="overview-status-group">
-          <div className="overview-status-heading">
-            <IconBatteryEco size={15} />
-            <span>Power Saving</span>
-          </div>
-          <div className="overview-chip-row">
-            <button
-              className={`overview-chip ${snapshot.settings.controllerPowerSavingEnabled ? 'active success' : 'muted'}`}
-              type="button"
-              onClick={() => onSettingsFocusRequest('controller-power-saving')}
-            >
-              {status.powerSavingLabel}
-            </button>
-          </div>
-        </div>
-        <div className="overview-status-group">
-          <div className="overview-status-heading">
-            <Bell size={15} />
-            <span>Notifications</span>
-          </div>
-          <div className="overview-chip-row">
-            {status.notificationItems.length > 0 ? (
-              status.notificationItems.map((item) => (
-                <button
-                  className="overview-chip active"
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNotificationFocusRequest(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))
-            ) : (
-              <button className="overview-chip muted" type="button" onClick={() => onNotificationFocusRequest('all')}>
-                Off
-              </button>
-            )}
-          </div>
-        </div>
       </section>
     </div>
   );
