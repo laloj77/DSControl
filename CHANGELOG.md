@@ -2,6 +2,13 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.3.8] - 2026-12-12
+
+### Changed
+- Reduced the global typography scale and compacted module card padding, spacing, and heights across the app.
+- Removed the search bar from the *Settings* sidebar.
+- Aligned the *Controller* navigation label with the rest of the sidebar items.
+
 ## [v0.3.7] - 2026-12-12
 
 ### Changed
