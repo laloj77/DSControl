@@ -614,7 +614,6 @@
     "Reload app": "Ricarica app",
     "Reload the app to try again. If this keeps happening, keep the terminal output so the renderer error can be diagnosed.": "Ricarica l'app e riprova. Se il problema persiste, conserva l'output del terminale per consentire la diagnosi dell'errore del renderer.",
     "Remove assignment": "Rimuovi assegnazione",
-    "Remove center drift with independent radial deadzones for each stick.": "Elimina il drift al centro con zone morte radiali indipendenti per ogni levetta.",
     "Removes stale Windows DualSense, DualSense Edge, DS5 Bridge USB/HID, audio endpoint, and Bluetooth pairing records.": "Rimuove i record obsoleti di Windows relativi a DualSense, DualSense Edge, USB/HID di DSControl, endpoint audio e associazioni Bluetooth.",
     "Rename": "Rinomina",
     "Rename Bridge": "Rinomina bridge",

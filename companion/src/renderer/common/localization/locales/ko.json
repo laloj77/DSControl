@@ -614,7 +614,6 @@
     "Reload app": "앱 다시 불러오기",
     "Reload the app to try again. If this keeps happening, keep the terminal output so the renderer error can be diagnosed.": "앱을 다시 불러와 재시도하세요. 문제가 계속되면 렌더러 오류를 진단할 수 있도록 터미널 출력을 보관하세요.",
     "Remove assignment": "할당 제거",
-    "Remove center drift with independent radial deadzones for each stick.": "스틱마다 독립적인 원형 데드존으로 중앙 드리프트를 없앱니다.",
     "Removes stale Windows DualSense, DualSense Edge, DS5 Bridge USB/HID, audio endpoint, and Bluetooth pairing records.": "오래된 Windows의 DualSense, DualSense Edge, DS5 Bridge USB/HID, 오디오 엔드포인트 및 Bluetooth 페어링 기록을 제거합니다.",
     "Rename": "이름 변경",
     "Rename Bridge": "브리지 이름 변경",

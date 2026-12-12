@@ -677,7 +677,6 @@
     "Reload app": "Reload app",
     "Reload the app to try again. If this keeps happening, keep the terminal output so the renderer error can be diagnosed.": "Reload the app to try again. If this keeps happening, keep the terminal output so the renderer error can be diagnosed.",
     "Remove assignment": "Remove assignment",
-    "Remove center drift with independent radial deadzones for each stick.": "Remove center drift with independent radial deadzones for each stick.",
     "Removes stale Windows DualSense, DualSense Edge, DS5 Bridge USB/HID, audio endpoint, and Bluetooth pairing records.": "Removes stale Windows DualSense, DualSense Edge, DS5 Bridge USB/HID, audio endpoint, and Bluetooth pairing records.",
     "Rename": "Rename",
     "Rename bridge": "Rename bridge",

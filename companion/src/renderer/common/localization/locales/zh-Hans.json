@@ -614,7 +614,6 @@
     "Reload app": "重新加载应用",
     "Reload the app to try again. If this keeps happening, keep the terminal output so the renderer error can be diagnosed.": "重新加载应用后重试。如果问题持续出现，请保留终端输出，以便诊断渲染器错误。",
     "Remove assignment": "移除分配",
-    "Remove center drift with independent radial deadzones for each stick.": "为每个摇杆设置独立的径向死区，消除中心漂移。",
     "Removes stale Windows DualSense, DualSense Edge, DS5 Bridge USB/HID, audio endpoint, and Bluetooth pairing records.": "移除 Windows 中过时的 DualSense、DualSense Edge、DS5 Bridge USB/HID、音频端点和蓝牙配对记录。",
     "Rename": "重命名",
     "Rename Bridge": "重命名桥接器",
