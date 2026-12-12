@@ -148,6 +148,8 @@ input[type="range"]:disabled::-webkit-slider-thumb {
 
 .range-control {
   min-width: 0;
+  width: 100%;
+  max-width: 220px;
   display: grid;
   gap: 4px;
 }
@@ -155,7 +157,7 @@ input[type="range"]:disabled::-webkit-slider-thumb {
 .range-ticks {
   display: flex;
   justify-content: space-between;
-  padding: 0 12px;
+  padding: 0 5px;
   pointer-events: none;
 }
 
