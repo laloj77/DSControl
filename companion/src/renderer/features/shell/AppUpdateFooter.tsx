@@ -76,12 +76,12 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
         </button>
       </div>
 
-      {modalOpen ? (
-        <div
-          className="app-update-popover"
-          role="dialog"
-          aria-label="DSControl Update"
-        >
+      <div
+        className={`app-update-popover ${modalOpen ? 'visible' : ''}`}
+        role="dialog"
+        aria-label="DSControl Update"
+        aria-hidden={!modalOpen}
+      >
           <div className="app-update-popover-header">
             <span className="app-update-popover-title">
               <span className={`app-update-dot ${hasUpdate ? 'has-update' : 'up-to-date'}`} />
@@ -123,8 +123,7 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
               </button>
             </div>
           ) : null}
-        </div>
-      ) : null}
+      </div>
     </>
   );
 }
