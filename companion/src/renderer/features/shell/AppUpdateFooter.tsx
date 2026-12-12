@@ -43,6 +43,12 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
   const displayVersion = `v${updateInfo?.currentVersion || appVersion || '0.1.0'}`;
   const hasUpdate = Boolean(updateInfo?.updateAvailable);
 
+  useEffect(() => {
+    if (!modalOpen || hasUpdate || checking || progress.status !== 'idle') return;
+    const timer = window.setTimeout(() => setModalOpen(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [modalOpen, hasUpdate, checking, progress.status]);
+
   return (
     <>
       <div className="app-update-footer" data-l10n="off">
