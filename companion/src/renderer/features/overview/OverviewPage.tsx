@@ -79,13 +79,6 @@ export function OverviewPage({
       aria-labelledby="control-tab-overview"
       aria-hidden={!active}
     >
-      <div className="feature-heading overview-heading">
-        <div>
-          <h2>Overview</h2>
-          <p>At-a-glance status of your controller and active settings.</p>
-        </div>
-      </div>
-
       <div className="overview-card-grid">
         <button className="overview-card" type="button" onClick={() => onOpenPage('system')}>
           <div className="overview-card-title">

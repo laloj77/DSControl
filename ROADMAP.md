@@ -42,7 +42,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Tarjeta DualSense (barra lateral): mover botones de renombrar y refrescar debajo de *Desconectado*, eliminar el desplegable *"No se ha detectado..."* y mostrar un icono de estado en la tarjeta superior.
 - [x] Modal de actualización (abajo a la derecha): hacerlo más pequeño y elegante.
 - [x] Vista principal (abajo): eliminar *Ahorro de energía* y *Notificaciones*, dejando solo *Atajos* por el momento.
-- [ ] Vista general / Dashboard: eliminar el texto de cabecera y dejar solo los módulos.
+- [x] Vista general / Dashboard: eliminar el texto de cabecera y dejar solo los módulos.
 
 ---
 

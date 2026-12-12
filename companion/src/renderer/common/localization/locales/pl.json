@@ -46,7 +46,6 @@
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "Stosuje filtr dolnoprzepustowy, który wybiera część niskich tonów zamienianą na wibracje.",
     "Assign reusable functions to controller buttons and starter chords.": "Przypisz funkcje wielokrotnego użytku do przycisków kontrolera i akordów z przyciskiem startowym.",
     "Assignments": "Przypisania",
-    "At-a-glance status of your controller and active settings.": "Stan kontrolera i aktywnych ustawień w skrócie.",
     "Audio": "Audio",
     "Audio Buffer Length": "Długość bufora audio",
     "Audio Debug": "Debugowanie audio",

@@ -46,7 +46,6 @@
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "저음역 오디오 중 진동으로 변환할 범위를 선택하는 로우패스 필터를 적용합니다.",
     "Assign reusable functions to controller buttons and starter chords.": "재사용 가능한 기능을 컨트롤러 버튼과 시작 버튼 코드에 할당합니다.",
     "Assignments": "할당",
-    "At-a-glance status of your controller and active settings.": "컨트롤러 상태와 활성 설정을 한눈에 확인합니다.",
     "Audio": "오디오",
     "Audio Buffer Length": "오디오 버퍼 길이",
     "Audio Debug": "오디오 디버그",

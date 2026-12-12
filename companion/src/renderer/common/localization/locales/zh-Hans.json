@@ -46,7 +46,6 @@
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "应用低通滤波器，选择将低频音频中的哪些部分转换为振动。",
     "Assign reusable functions to controller buttons and starter chords.": "将可复用的功能分配给控制器按键和起始组合键。",
     "Assignments": "分配",
-    "At-a-glance status of your controller and active settings.": "一目了然地查看控制器状态和当前设置。",
     "Audio": "音频",
     "Audio Buffer Length": "音频缓冲长度",
     "Audio Debug": "音频调试",

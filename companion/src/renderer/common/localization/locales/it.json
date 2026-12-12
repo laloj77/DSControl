@@ -46,7 +46,6 @@
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "Applica un filtro passa-basso che determina quale parte delle basse frequenze audio diventa vibrazione.",
     "Assign reusable functions to controller buttons and starter chords.": "Assegna funzioni riutilizzabili ai pulsanti del controller e agli accordi con pulsante iniziale.",
     "Assignments": "Assegnazioni",
-    "At-a-glance status of your controller and active settings.": "Lo stato del controller e delle impostazioni attive a colpo d’occhio.",
     "Audio": "Audio",
     "Audio Buffer Length": "Lunghezza buffer audio",
     "Audio Debug": "Debug audio",
