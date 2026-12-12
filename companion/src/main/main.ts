@@ -323,7 +323,8 @@ function isAppFileUrl(url: string, appIndexPath: string): boolean {
 }
 
 function isAllowedExternalUrl(url: string): boolean {
-  return /^https:\/\/ko-fi\.com\/sundaymoments\/?$/i.test(url)
+  return /^https:\/\/github\.com\/laloj77\/DSControl(\/.*)?$/i.test(url)
+    || /^https:\/\/ko-fi\.com\/sundaymoments\/?$/i.test(url)
     || /^https:\/\/ko-fi\.com\/s\/d1f0a3b26f\/?$/i.test(url)
     || /^https:\/\/github\.com\/SundayMoments\/?$/i.test(url)
     || /^https:\/\/discord\.gg\/By5jhh73wr\/?$/i.test(url)
