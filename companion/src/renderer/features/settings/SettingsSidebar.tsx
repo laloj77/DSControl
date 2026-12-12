@@ -1,9 +1,8 @@
 import { useEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import {
   IconArrowLeft, IconBell, IconBulb, IconInfoCircle, IconKeyboard, IconPalette, IconPlug,
-  IconSearch, IconSettings, IconTools, IconUsb, IconX
+  IconSettings, IconTools, IconUsb
 } from '@tabler/icons-react';
-import { useLocalization } from '../../common/localization';
 import { SETTINGS_NAV_GROUPS, SETTINGS_SECTIONS, type SettingsSectionId } from './settings-navigation';
 import type { SettingsNavigation } from './use-settings-navigation';
 import './settings-sidebar.css';
@@ -21,36 +20,14 @@ export function SettingsSidebar({ navigation, onBack, header }: {
   readonly onBack: () => void;
   readonly header?: ReactNode;
 }) {
-  const { query, setQuery, currentNavigationSection, selectNavigationSection, searching } = navigation;
-  const { translate } = useLocalization();
+  const { currentNavigationSection, selectNavigationSection, searching } = navigation;
   const backRef = useRef<HTMLButtonElement>(null);
-  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { backRef.current?.focus({ preventScroll: true }); }, []);
 
   return (
     <aside className="settings-sidebar" aria-label="Settings">
       {header && <div className="settings-sidebar-header">{header}</div>}
-      <div className="settings-search" role="search">
-        <IconSearch size={17} aria-hidden="true" />
-        <input
-          ref={searchRef}
-          type="search"
-          aria-label="Search settings"
-          placeholder={translate('Search settings')}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') { event.preventDefault(); setQuery(''); }
-          }}
-        />
-        {query && (
-          <button type="button" className="settings-search-clear" aria-label="Clear search"
-            onClick={() => { setQuery(''); searchRef.current?.focus(); }}>
-            <IconX size={15} aria-hidden="true" />
-          </button>
-        )}
-      </div>
       <nav className="settings-section-nav" aria-label="Settings sections">
         {SETTINGS_NAV_GROUPS.map((group) => (
           <div key={group.id} className="settings-nav-group" role="group">
