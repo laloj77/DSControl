@@ -48,7 +48,7 @@ export type ControlTabGroupDefinition = Readonly<{
 }>;
 
 export const CONTROL_TAB_DEFINITIONS = {
-  overview: { id: 'overview', label: 'Overview', Icon: IconLayoutDashboard },
+  overview: { id: 'overview', label: 'Dashboard', Icon: IconLayoutDashboard },
   devices: { id: 'devices', label: 'Devices', Icon: IconBluetooth },
   dualsense: { id: 'dualsense', label: 'DualSense', Icon: IconDeviceGamepad2 },
   audio: { id: 'audio', label: 'Audio', Icon: IconVolume },
