@@ -44,6 +44,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Vista principal (abajo): eliminar *Ahorro de energía* y *Notificaciones*, dejando solo *Atajos* por el momento.
 - [x] Vista general / Dashboard: eliminar el texto de cabecera y dejar solo los módulos.
 - [ ] Reducir el tamaño general de la fuente en toda la app y compactar el tamaño de los módulos.
+- [ ] Añadir botón y enlace de *"Regálame un café"* (apoyo al proyecto).
 
 ---
 
