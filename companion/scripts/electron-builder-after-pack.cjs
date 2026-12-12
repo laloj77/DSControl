@@ -20,8 +20,8 @@ function sourceNotice(repoDir) {
   const commit = gitValue(repoDir, 'rev-parse HEAD');
   const dirty = gitValue(repoDir, 'status --porcelain', '') ? 'yes' : 'no';
   return [
-    'DS5 Bridge source code:',
-    'https://github.com/SundayMoments/DS5_Bridge',
+    'DSControl source code:',
+    'https://github.com/laloj77/DSControl',
     '',
     `This binary release corresponds to commit: ${commit}`,
     `Working tree dirty at build time: ${dirty}`,
@@ -35,7 +35,7 @@ function sourceNotice(repoDir) {
 exports.default = async function afterPack(context) {
   const exePath = path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.exe`);
   const repoDir = path.resolve(__dirname, '..', '..');
-  const appIcon = path.join(repoDir, 'assets', 'controllers', 'ds5-bridge_app-icon-tile.ico');
+  const appIcon = path.join(repoDir, 'assets', 'dscontrol-icon.ico');
 
   fs.copyFileSync(path.join(repoDir, 'LICENSE'), path.join(context.appOutDir, 'LICENSE'));
   fs.copyFileSync(path.join(repoDir, 'NOTICE'), path.join(context.appOutDir, 'NOTICE'));
@@ -46,10 +46,10 @@ exports.default = async function afterPack(context) {
     'file-version': appPackage.version,
     'product-version': appPackage.version,
     'version-string': {
-      FileDescription: 'DS5 Bridge Companion',
-      InternalName: 'DS5 Bridge',
-      OriginalFilename: 'DS5 Bridge.exe',
-      ProductName: 'DS5 Bridge'
+      FileDescription: 'DSControl',
+      InternalName: 'DSControl',
+      OriginalFilename: 'DSControl.exe',
+      ProductName: 'DSControl'
     }
   });
 };
