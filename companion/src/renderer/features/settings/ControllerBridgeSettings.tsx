@@ -47,7 +47,6 @@ export function ConnectionPowerSettings({ model, actions, matchingSettingIds }: 
   const { settings } = model;
   return <>
     <h3 className="settings-menu-section-label">Connection &amp; Power</h3>
-    <SettingsBridgeNotice model={model} ids={['idle-disconnect', 'pc-sleep-disconnect']} matchingSettingIds={matchingSettingIds} />
     <SearchableSetting id="idle-disconnect" matchingSettingIds={matchingSettingIds}>
       <div className="settings-menu-row">
         <div className="settings-menu-copy">
@@ -90,7 +89,6 @@ export function ConnectionPowerSettings({ model, actions, matchingSettingIds }: 
         onToggle={actions.toggleUsbSuspendDisconnect}
       />
     </SearchableSetting>
-    <SettingsGroupLabel label="Power" ids={['controller-power-saving']} matchingSettingIds={matchingSettingIds} />
     <SearchableSetting id="controller-power-saving" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Controller Power Saving"
