@@ -9,7 +9,6 @@
   "translations": {
     "· USB direct": "· USB direct",
     "{{0}} — {{1}}% step": "{{0}} — {{1}}% step",
-    "{{0}} actions": "{{0}} actions",
     "{{0}} button": "{{0}} button",
     "{{0}} button mapping profile active. Switch to Default.": "{{0}} button mapping profile active. Switch to Default.",
     "{{0}} dBm": "{{0}} dBm",
@@ -196,7 +195,6 @@
     "Continue": "Continue",
     "Controller": "Controller",
     "Controller & Bridge": "Controller & Bridge",
-    "Controller actions": "Controller actions",
     "controller chord d-pad speaker": "controller chord d-pad speaker",
     "Controller connected": "Controller connected",
     "Controller devices": "Controller devices",

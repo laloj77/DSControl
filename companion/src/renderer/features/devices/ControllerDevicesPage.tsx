@@ -128,40 +128,29 @@ export function ControllerDevicesPage({
                   className={`trusted-device-card ${device.tone}`}
                   aria-label={device.title}
                 >
-                  <button
-                    className="trusted-device-menu-button"
-                    type="button"
-                    title="Controller actions"
-                    aria-label={`${device.title} actions`}
-                    aria-haspopup="menu"
-                    aria-expanded={openMenuKey === device.key}
-                    onClick={() => onToggleMenu(device.key)}
-                  >
-                    <IconDots size={18} />
-                  </button>
-                  {openMenuKey === device.key && (
-                    <div className="trusted-device-menu" role="menu" aria-label={`${device.title} actions`}>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => onOpenRename(device.key)}
-                      >
-                        <Pencil size={15} />
-                        Rename
-                      </button>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        className="danger"
-                        disabled={device.forgetDisabled}
-                        title={device.forgetTitle}
-                        onClick={() => onOpenForgetOne(device.key)}
-                      >
-                        <Trash2 size={15} />
-                        Delete
-                      </button>
-                    </div>
-                  )}
+                  <div className="trusted-device-inline-actions" style={{ position: 'absolute', top: 12, right: 12, display: 'flex', gap: 6 }}>
+                    <button
+                      className="trusted-device-menu-button"
+                      style={{ position: 'static' }}
+                      type="button"
+                      title="Rename"
+                      aria-label="Rename"
+                      onClick={() => onOpenRename(device.key)}
+                    >
+                      <Pencil size={15} />
+                    </button>
+                    <button
+                      className="trusted-device-menu-button danger"
+                      style={{ position: 'static' }}
+                      type="button"
+                      disabled={device.forgetDisabled}
+                      title={device.forgetTitle}
+                      aria-label="Delete"
+                      onClick={() => onOpenForgetOne(device.key)}
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
                   <div className="trusted-device-copy">
                     <span className="trusted-device-slot">{device.label}</span>
                     <h3>{device.title}</h3>

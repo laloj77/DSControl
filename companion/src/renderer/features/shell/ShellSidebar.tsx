@@ -86,6 +86,9 @@ export function ShellSidebar({
           <div className="control-tab-list">
             {renderTabButton(CONTROL_TAB_DEFINITIONS.overview)}
             {CONTROL_TAB_GROUPS.map(({ id, label, Icon, tabs }) => {
+              if (tabs.length === 1) {
+                return renderTabButton({ id: tabs[0].id, label, Icon });
+              }
               const expanded = openGroupId === id;
               const containsActiveTab = tabs.some(({ id: tabId }) => tabId === currentTab);
               const triggerId = `control-group-${id}`;
