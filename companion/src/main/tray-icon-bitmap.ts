@@ -15,10 +15,12 @@ type TrayIconColor = Readonly<{
 const SHADOW: TrayIconColor = { red: 0, green: 0, blue: 0, alpha: 180 };
 const DISCHARGING: TrayIconColor = { red: 245, green: 248, blue: 255, alpha: 255 };
 const EXTERNAL_POWER: TrayIconColor = { red: 57, green: 215, blue: 125, alpha: 255 };
+const DISCONNECTED: TrayIconColor = { red: 175, green: 182, blue: 196, alpha: 255 };
 
 const DIGIT_SEGMENTS: Record<string, string> = {
   '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg',
-  '5': 'acdfg', '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'
+  '5': 'acdfg', '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg',
+  '-': 'g'
 };
 
 /** The battery percentage (0-100), white on battery and green on external power. */
@@ -27,6 +29,14 @@ export function createTrayBatteryIconBuffer(percent: number, powered: boolean): 
   const text = String(Math.max(0, Math.min(100, Math.round(percent))));
   drawDigitalNumber(buffer, text, SHADOW, 1);
   drawDigitalNumber(buffer, text, powered ? EXTERNAL_POWER : DISCHARGING);
+  return buffer;
+}
+
+/** Disconnected placeholder ("--") shown when battery tray icon is enabled with no controller. */
+export function createTrayBatteryDisconnectedIconBuffer(): Buffer {
+  const buffer = Buffer.alloc(TRAY_BATTERY_ICON_SIZE * TRAY_BATTERY_ICON_SIZE * 4);
+  drawDigitalNumber(buffer, '--', SHADOW, 1);
+  drawDigitalNumber(buffer, '--', DISCONNECTED);
   return buffer;
 }
 

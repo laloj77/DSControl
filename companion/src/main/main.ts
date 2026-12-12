@@ -17,8 +17,8 @@ import {
 import { DEFAULT_SETTINGS, SettingsStore } from './settings-store';
 import { fitMainWindowToWorkArea, type MainWindowPresentation } from './main-window-sizing';
 import {
-  TRAY_BATTERY_ICON_SCALE_FACTOR,
   TRAY_BATTERY_ICON_SIZE,
+  createTrayBatteryDisconnectedIconBuffer,
   createTrayBatteryIconBuffer
 } from './tray-icon-bitmap';
 import type {
@@ -217,6 +217,16 @@ function trayTooltipWithBatteryPercent(
   return `${name} \u2014 ${batteryPercent}%`;
 }
 
+function createTrayImageFromBitmap(buffer: Buffer): Electron.NativeImage {
+  const raw = nativeImage.createFromBitmap(buffer, {
+    width: TRAY_BATTERY_ICON_SIZE,
+    height: TRAY_BATTERY_ICON_SIZE,
+    scaleFactor: 1
+  });
+  const png = raw.toPNG();
+  return png.length > 0 ? nativeImage.createFromBuffer(png) : raw;
+}
+
 function batteryTrayIcon(
   percent: number,
   powerState: TrayBatteryPowerState
@@ -230,22 +240,30 @@ function batteryTrayIcon(
   }
 
   const buffer = createTrayBatteryIconBuffer(clampedPercent, powered);
-  const image = nativeImage.createFromBitmap(buffer, {
-    width: TRAY_BATTERY_ICON_SIZE,
-    height: TRAY_BATTERY_ICON_SIZE,
-    scaleFactor: TRAY_BATTERY_ICON_SCALE_FACTOR
-  });
+  const image = createTrayImageFromBitmap(buffer);
+  trayBatteryIconCache.set(key, image);
+  return image;
+}
+
+function batteryDisconnectedTrayIcon(): Electron.NativeImage {
+  const key = 'disconnected';
+  const cached = trayBatteryIconCache.get(key);
+  if (cached) {
+    return cached;
+  }
+
+  const image = createTrayImageFromBitmap(createTrayBatteryDisconnectedIconBuffer());
   trayBatteryIconCache.set(key, image);
   return image;
 }
 
 function trayIconForSnapshot(snapshot: BridgeSnapshot): Electron.NativeImage | null {
-  if (
-    !snapshot.settings.showBatteryPercentTrayIcon
-    || !snapshot.status?.controllerConnected
-    || snapshot.status.batteryPercent === null
-  ) {
+  if (!snapshot.settings.showBatteryPercentTrayIcon) {
     return trayDefaultIcon;
+  }
+
+  if (!snapshot.status?.controllerConnected || snapshot.status.batteryPercent === null) {
+    return batteryDisconnectedTrayIcon();
   }
 
   return batteryTrayIcon(
