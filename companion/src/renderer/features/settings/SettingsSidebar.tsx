@@ -57,8 +57,7 @@ export function SettingsSidebar({ navigation, onBack, header }: {
       </div>
       <nav className="settings-section-nav" aria-label="Settings sections">
         {SETTINGS_NAV_GROUPS.map((group) => (
-          <div key={group.id} className="settings-nav-group" role="group" aria-labelledby={`settings-nav-${group.id}`}>
-            <h3 id={`settings-nav-${group.id}`} className="settings-nav-group-label">{group.label}</h3>
+          <div key={group.id} className="settings-nav-group" role="group">
             {group.sections.map((id) => {
               const { label } = SETTINGS_SECTIONS.find((section) => section.id === id)!;
               const Icon = SECTION_ICONS[id];

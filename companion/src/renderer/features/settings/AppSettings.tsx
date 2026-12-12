@@ -1,3 +1,4 @@
+import { IconMoon, IconSun } from '@tabler/icons-react';
 import { CustomSelect } from '../../components/CustomSelect';
 import { useLocalization } from '../../common/localization';
 import { UI_SCALE_PERCENTS, UI_TEXT_SCALE_PERCENTS, type UiScalePercent, type UiTextScalePercent } from '@shared/types';
@@ -76,7 +77,6 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
       <div className="settings-menu-row">
         <div className="settings-menu-copy">
           <strong>UI Scale</strong>
-          <span>Scale the entire app window</span>
         </div>
         <CustomSelect
           value={settings.uiScalePercent}
@@ -95,7 +95,6 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
       <div className="settings-menu-row">
         <div className="settings-menu-copy">
           <strong>Text Scale</strong>
-          <span>Scale text without resizing the interface</span>
         </div>
         <CustomSelect
           value={settings.uiTextScalePercent}
@@ -114,21 +113,29 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
       <div className="settings-menu-row">
         <div className="settings-menu-copy">
           <strong>Theme</strong>
-          <span>Choose colors for the app</span>
         </div>
-        <CustomSelect
-          value={settings.uiThemePreset}
-          options={UI_THEME_OPTIONS}
-          className="settings-theme-select"
-          floatingMenu
-          floatingMenuAlign="end"
-          showSelectedCheck={false}
-          ariaLabel="UI theme"
-          disabled={model.busy}
-          renderValue={renderThemeOption}
-          renderOption={renderThemeOption}
-          onChange={actions.setTheme}
-        />
+        <div className="pico-firmware-dual-action" role="group" aria-label="UI theme">
+          <button
+            type="button"
+            className={`heading-action ${settings.uiThemePreset === 'light' ? 'active' : ''}`}
+            aria-label="Light theme"
+            aria-pressed={settings.uiThemePreset === 'light'}
+            disabled={model.busy}
+            onClick={() => actions.setTheme('light')}
+          >
+            <IconSun size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={`heading-action ${settings.uiThemePreset !== 'light' ? 'active' : ''}`}
+            aria-label="Dark theme"
+            aria-pressed={settings.uiThemePreset !== 'light'}
+            disabled={model.busy}
+            onClick={() => actions.setTheme('dark')}
+          >
+            <IconMoon size={16} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </SearchableSetting>
   </>;
@@ -137,11 +144,9 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
 export function NotificationSettings({ model, actions, matchingSettingIds }: SettingsCategoryProps) {
   const { settings } = model;
   return <>
-    <h3 className="settings-menu-section-label">Notifications</h3>
     <SearchableSetting id="controller-notifications" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Controller Status"
-        description="Notify when the controller connects or disconnects"
         checked={settings.notifyControllerConnection}
         disabled={model.busy}
         onToggle={actions.toggleControllerNotifications}
@@ -150,7 +155,6 @@ export function NotificationSettings({ model, actions, matchingSettingIds }: Set
     <SearchableSetting id="low-battery-notifications" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Low Battery"
-        description="Notify when the battery reaches 20% or below"
         checked={settings.notifyLowBattery}
         disabled={model.busy}
         onToggle={actions.toggleLowBatteryNotifications}
@@ -159,7 +163,6 @@ export function NotificationSettings({ model, actions, matchingSettingIds }: Set
     <SearchableSetting id="persona-notifications" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Host Controller Switch"
-        description="Notify when the bridge finishes switching to another host controller"
         checked={settings.notifyPersonaChange}
         disabled={model.busy}
         onToggle={actions.togglePersonaNotifications}
@@ -168,7 +171,6 @@ export function NotificationSettings({ model, actions, matchingSettingIds }: Set
     <SearchableSetting id="mic-mute-notifications" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Mic Mute"
-        description="Notify when the controller mic is muted or unmuted from the controller"
         checked={settings.notifyMicMute}
         disabled={model.busy}
         onToggle={actions.toggleMicMuteNotifications}

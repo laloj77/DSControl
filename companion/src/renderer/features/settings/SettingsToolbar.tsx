@@ -2,7 +2,11 @@ import type { SettingsNavigation } from './use-settings-navigation';
 
 export function SettingsToolbar({ navigation }: { readonly navigation: SettingsNavigation }) {
   const { searching, currentNavigationSection, resultCount } = navigation;
-  if (!searching && currentNavigationSection.id === 'general') {
+  if (!searching && (
+    currentNavigationSection.id === 'general'
+    || currentNavigationSection.id === 'appearance'
+    || currentNavigationSection.id === 'notifications'
+  )) {
     return null;
   }
   return (
