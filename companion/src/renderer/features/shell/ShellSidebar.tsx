@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEventHandler, type ReactNode } from 'react';
 import { IconChevronDown } from '@tabler/icons-react';
+import { AppUpdateFooter } from './AppUpdateFooter';
 import { ShellSidebarHeader } from './ShellSidebarHeader';
 import {
   CONTROL_TAB_DEFINITIONS,
@@ -120,8 +121,10 @@ export function ShellSidebar({
               );
             })}
           </div>
-          {/* Settings sits alone below the list, as in Kitsune Input. */}
-          {renderTabButton(CONTROL_TAB_DEFINITIONS.settings, { utility: true })}
+          <div className="sidebar-footer-row">
+            {renderTabButton(CONTROL_TAB_DEFINITIONS.settings, { utility: true })}
+            <AppUpdateFooter appVersion="" />
+          </div>
         </nav>
       </div>
     </section>

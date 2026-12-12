@@ -18,7 +18,6 @@ import {
   LazyStickDeadzonesPage,
   LazySystemPage
 } from './composition/lazy-pages';
-import { AppUpdateFooter } from './features/shell/AppUpdateFooter';
 import { MainAppShell } from './features/shell/MainAppShell';
 import { ShellBridgeSelector } from './features/shell/ShellBridgeSelector';
 import { ShellNotifications, type ShellNotificationFocusTarget } from './features/shell/ShellNotifications';
@@ -499,7 +498,6 @@ export function App() {
             confirmation={snapshot.bootloaderConfirmation}
             onCancel={() => void runQuietAction(() => window.bridge.cancelBootloaderConfirmation())}
           />
-          <AppUpdateFooter appVersion="" />
         </>
       )}
     />
