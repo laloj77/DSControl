@@ -15,6 +15,7 @@ import {
   IconViewfinder,
   IconVolume
 } from '@tabler/icons-react';
+import dualsenseNavIcon from '../../assets/dualsense-nav-icon.png';
 
 export type ControlTab =
   | 'overview'
@@ -64,28 +65,26 @@ export const CONTROL_TAB_DEFINITIONS = {
   settings: { id: 'settings', label: 'Settings', Icon: IconSettings }
 } satisfies Record<ControlTab, ControlTabDefinition>;
 
-function IconPlayStationShapes({ size = 18, stroke = 2 }: { readonly size?: number; readonly stroke?: number | string }) {
+function IconDualSenseNav({ size = 18 }: { readonly size?: number; readonly stroke?: number | string }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={stroke}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <span
       aria-hidden="true"
-    >
-      {/* Top: Triangle */}
-      <path d="M12 2.5 L15 7.5 H9 Z" />
-      {/* Right: Circle */}
-      <circle cx="18.5" cy="12" r="2.7" />
-      {/* Bottom: Cross */}
-      <path d="M9.8 16.8 L14.2 21.2 M14.2 16.8 L9.8 21.2" />
-      {/* Left: Square */}
-      <rect x="2.8" y="9.3" width="5.4" height="5.4" rx="0.6" />
-    </svg>
+      style={{
+        display: 'inline-block',
+        width: size,
+        height: size,
+        flexShrink: 0,
+        backgroundColor: 'currentColor',
+        maskImage: `url(${dualsenseNavIcon})`,
+        WebkitMaskImage: `url(${dualsenseNavIcon})`,
+        maskRepeat: 'no-repeat',
+        WebkitMaskRepeat: 'no-repeat',
+        maskPosition: 'center',
+        WebkitMaskPosition: 'center',
+        maskSize: 'contain',
+        WebkitMaskSize: 'contain'
+      }}
+    />
   );
 }
 
@@ -93,7 +92,7 @@ export const CONTROL_TAB_GROUPS: readonly ControlTabGroupDefinition[] = [
   {
     id: 'controller',
     label: 'Controller',
-    Icon: IconPlayStationShapes,
+    Icon: IconDualSenseNav,
     tabs: [
       CONTROL_TAB_DEFINITIONS.dualsense
     ]
