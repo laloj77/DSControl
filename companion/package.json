@@ -55,7 +55,8 @@
         "filter": [
           "dscontrol-logo.png",
           "dscontrol-icon.ico",
-          "dscontrol-icon-256.png"
+          "dscontrol-icon-256.png",
+          "tray-battery-*.png"
         ]
       },
       {

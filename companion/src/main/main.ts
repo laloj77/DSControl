@@ -16,11 +16,6 @@ import {
 } from './pico-firmware-updater';
 import { DEFAULT_SETTINGS, SettingsStore } from './settings-store';
 import { fitMainWindowToWorkArea, type MainWindowPresentation } from './main-window-sizing';
-import {
-  TRAY_BATTERY_ICON_SIZE,
-  createTrayBatteryDisconnectedIconBuffer,
-  createTrayBatteryIconBuffer
-} from './tray-icon-bitmap';
 import type {
   AdaptiveTriggerPreviewEffect,
   AudioReactiveHapticsConfig,
@@ -217,44 +212,45 @@ function trayTooltipWithBatteryPercent(
   return `${name} \u2014 ${batteryPercent}%`;
 }
 
-function createTrayImageFromBitmap(buffer: Buffer): Electron.NativeImage {
-  const raw = nativeImage.createFromBitmap(buffer, {
-    width: TRAY_BATTERY_ICON_SIZE,
-    height: TRAY_BATTERY_ICON_SIZE,
-    scaleFactor: 1
-  });
-  const png = raw.toPNG();
-  return png.length > 0 ? nativeImage.createFromBuffer(png) : raw;
+type TrayBatteryState = 'disconnected' | 'charging' | 'high' | 'medium' | 'low';
+
+const TRAY_BATTERY_ICON_FILES: Record<TrayBatteryState, string> = {
+  disconnected: path.join('assets', 'tray-battery-disconnected.png'),
+  charging: path.join('assets', 'tray-battery-charging.png'),
+  high: path.join('assets', 'tray-battery-high.png'),
+  medium: path.join('assets', 'tray-battery-medium.png'),
+  low: path.join('assets', 'tray-battery-low.png')
+};
+
+function trayBatteryStateIcon(state: TrayBatteryState): Electron.NativeImage | null {
+  const cached = trayBatteryIconCache.get(state);
+  if (cached) {
+    return cached;
+  }
+
+  const image = createImageAsset(TRAY_BATTERY_ICON_FILES[state]);
+  if (image.isEmpty()) {
+    return trayDefaultIcon;
+  }
+  trayBatteryIconCache.set(state, image);
+  return image;
 }
 
-function batteryTrayIcon(
+function trayBatteryStateFor(
   percent: number,
   powerState: TrayBatteryPowerState
-): Electron.NativeImage {
-  const clampedPercent = Math.max(0, Math.min(100, Math.round(percent)));
-  const powered = powerState !== 'battery';
-  const key = `${clampedPercent}:${powered}`;
-  const cached = trayBatteryIconCache.get(key);
-  if (cached) {
-    return cached;
+): TrayBatteryState {
+  if (powerState !== 'battery') {
+    return 'charging';
   }
-
-  const buffer = createTrayBatteryIconBuffer(clampedPercent, powered);
-  const image = createTrayImageFromBitmap(buffer);
-  trayBatteryIconCache.set(key, image);
-  return image;
-}
-
-function batteryDisconnectedTrayIcon(): Electron.NativeImage {
-  const key = 'disconnected';
-  const cached = trayBatteryIconCache.get(key);
-  if (cached) {
-    return cached;
+  const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+  if (clamped <= 20) {
+    return 'low';
   }
-
-  const image = createTrayImageFromBitmap(createTrayBatteryDisconnectedIconBuffer());
-  trayBatteryIconCache.set(key, image);
-  return image;
+  if (clamped <= 49) {
+    return 'medium';
+  }
+  return 'high';
 }
 
 function trayIconForSnapshot(snapshot: BridgeSnapshot): Electron.NativeImage | null {
@@ -263,13 +259,14 @@ function trayIconForSnapshot(snapshot: BridgeSnapshot): Electron.NativeImage | n
   }
 
   if (!snapshot.status?.controllerConnected || snapshot.status.batteryPercent === null) {
-    return batteryDisconnectedTrayIcon();
+    return trayBatteryStateIcon('disconnected');
   }
 
-  return batteryTrayIcon(
+  const state = trayBatteryStateFor(
     snapshot.status.batteryPercent,
     trayBatteryPowerState(snapshot.status.rawPowerState)
   );
+  return trayBatteryStateIcon(state);
 }
 
 function updateTrayTooltip(snapshot: BridgeSnapshot): void {
