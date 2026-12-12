@@ -43,6 +43,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Popover de actualización (abajo a la derecha): diseño compacto con transición suave, cierre automático a los 2 s si está al día y apertura automática con botón *Descargar e instalar* + barra de progreso verde si hay nueva versión.
 - [x] Vista principal (abajo): eliminar *Ahorro de energía* y *Notificaciones*, dejando solo *Atajos* por el momento.
 - [x] Vista general / Dashboard: eliminar el texto de cabecera y dejar solo los módulos.
+- [ ] Reducir el tamaño general de la fuente en toda la app y compactar el tamaño de los módulos.
 
 ---
 
