@@ -84,10 +84,6 @@ export function OverviewPage({
           <h2>Overview</h2>
           <p>At-a-glance status of your controller and active settings.</p>
         </div>
-        <span className={`overview-health health-label ${status.healthTone}`} title={status.healthTitle}>
-          <span className={`dot ${status.healthTone}`} />
-          {status.healthLabel}
-        </span>
       </div>
 
       <div className="overview-card-grid">
