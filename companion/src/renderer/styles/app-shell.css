@@ -605,15 +605,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-top: auto;
   width: 100%;
+  min-width: 0;
+  -webkit-app-region: no-drag;
+}
+
+.sidebar-footer-row .control-tab-button.utility {
+  width: auto;
+  flex-shrink: 0;
+  padding: 8px 10px;
 }
 
 .app-update-footer {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   margin-left: auto;
+  flex-shrink: 0;
   padding: 4px 8px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-raised) 85%, transparent);
