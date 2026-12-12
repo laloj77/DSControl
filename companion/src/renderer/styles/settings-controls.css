@@ -13,13 +13,20 @@
 
 .settings-menu-row {
   justify-content: space-between;
-  gap: 16px;
-  min-height: 42px;
-  padding: 7px 10px;
+  gap: 12px;
+  min-height: 36px;
+  padding: 4px 10px;
+}
+
+.settings-page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  align-items: start;
 }
 
 .settings-category-section {
-  max-width: 50%;
+  max-width: 100%;
 }
 
 /* A row another page links to is framed briefly in the focus color, as in
