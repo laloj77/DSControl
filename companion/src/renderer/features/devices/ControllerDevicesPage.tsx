@@ -138,7 +138,6 @@ export function ControllerDevicesPage({
                   <div className="trusted-device-copy">
                     <span className="trusted-device-slot">{device.label}</span>
                     <h3>{device.title}</h3>
-                    <p>{device.status}</p>
                     <div className="trusted-device-meta-list">
                       {device.infoRows.map((row) => (
                         <div className="trusted-device-meta-row" key={row.id}>
