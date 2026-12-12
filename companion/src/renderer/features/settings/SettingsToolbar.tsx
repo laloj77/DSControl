@@ -2,6 +2,9 @@ import type { SettingsNavigation } from './use-settings-navigation';
 
 export function SettingsToolbar({ navigation }: { readonly navigation: SettingsNavigation }) {
   const { searching, currentNavigationSection, resultCount } = navigation;
+  if (!searching && currentNavigationSection.id === 'general') {
+    return null;
+  }
   return (
     <header className="settings-page-heading">
       <div className="settings-page-title-row">
