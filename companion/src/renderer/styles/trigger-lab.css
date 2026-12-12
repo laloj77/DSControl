@@ -19,26 +19,6 @@
   font-weight: 760;
 }
 
-.trigger-lab-card-active .switch {
-  width: 42px;
-  height: 24px;
-  padding: 3px;
-}
-
-.trigger-lab-card-active .switch span {
-  width: 16px;
-  height: 16px;
-}
-
-.trigger-lab-card-active .switch.on {
-  border-color: var(--success-border-strong);
-  background: var(--success-selected);
-}
-
-.trigger-lab-card-active .switch.on span {
-  transform: translateX(18px);
-}
-
 .trigger-lab-trigger-badge {
   overflow: hidden;
 }
