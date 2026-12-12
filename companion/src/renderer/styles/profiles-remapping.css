@@ -295,7 +295,7 @@
     0 0 22px rgba(40, 124, 255, 0.12);
 }
 
-.remapping-pill.changed svg {
+.remapping-pill.changed .remapping-arrow {
   color: var(--success-text);
 }
 
