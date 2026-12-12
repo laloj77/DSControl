@@ -16,38 +16,41 @@ export const DS5_BRIDGE_DISCORD_URL = 'https://discord.gg/By5jhh73wr';
 export function FirmwareSettings({ model, actions, matchingSettingIds }: SettingsCategoryProps) {
   const { pendingAction } = model;
   return <>
-    <h3 className="settings-menu-section-label">Bridge Firmware</h3>
+    <h3 className="settings-menu-section-label">Firmware</h3>
     <SearchableSetting id="pico-tools" matchingSettingIds={matchingSettingIds}>
-      <div className="settings-menu-row pico-firmware-row">
-        <div className="pico-firmware-header">
-          <div className="settings-menu-copy pico-firmware-copy">
-            <strong>Firmware Tools</strong>
-            <span>Mount reboots the Pico into UF2 mode. Flash copies a selected firmware UF2. Nuke wipes flash with Pico Universal Flash Nuke.</span>
-            {model.picoFirmware.message ? (
-              <span className="pico-firmware-message good" role="status">{model.picoFirmware.message}</span>
-            ) : null}
-            {model.picoFirmware.error ? (
-              <span className="pico-firmware-message bad" role="alert">{model.picoFirmware.error}</span>
-            ) : null}
-          </div>
-          <div className="pico-firmware-actions">
-            <button type="button" className="heading-action danger" disabled={model.busy} onClick={actions.nukePicoFlash}>
-              <IconRadioactive size={14} />
-              {pendingAction === 'pico-firmware-nuke' ? 'Nuking…' : 'Nuke'}
-            </button>
-            <div className="pico-firmware-dual-action" role="group" aria-label="Pico firmware bootloader actions">
-              <button type="button" className="heading-action" disabled={model.busy} onClick={actions.mountPicoBootloader}>
-                <IconUsb size={14} />
-                {pendingAction === 'pico-firmware-mount' ? 'Mounting…' : 'Mount'}
-              </button>
-              <button type="button" className="heading-action" disabled={model.busy} onClick={actions.flashPicoFirmware}>
-                <IconUpload size={14} />
-                {pendingAction === 'pico-firmware-flash' ? 'Flashing…' : 'Flash'}
-              </button>
-            </div>
-          </div>
+      <div className="settings-menu-row">
+        <div className="settings-menu-copy">
+          <strong>Erase Pico Flash</strong>
         </div>
+        <button type="button" className="heading-action danger" disabled={model.busy} onClick={actions.nukePicoFlash}>
+          <IconRadioactive size={14} />
+          {pendingAction === 'pico-firmware-nuke' ? 'Nuking…' : 'Nuke'}
+        </button>
       </div>
+      <div className="settings-menu-row">
+        <div className="settings-menu-copy">
+          <strong>Reboot Pico into UF2 mode</strong>
+        </div>
+        <button type="button" className="heading-action" disabled={model.busy} onClick={actions.mountPicoBootloader}>
+          <IconUsb size={14} />
+          {pendingAction === 'pico-firmware-mount' ? 'Mounting…' : 'Mount'}
+        </button>
+      </div>
+      <div className="settings-menu-row">
+        <div className="settings-menu-copy">
+          <strong>Select UF2 firmware</strong>
+        </div>
+        <button type="button" className="heading-action" disabled={model.busy} onClick={actions.flashPicoFirmware}>
+          <IconUpload size={14} />
+          {pendingAction === 'pico-firmware-flash' ? 'Flashing…' : 'Flash'}
+        </button>
+      </div>
+      {model.picoFirmware.message ? (
+        <span className="pico-firmware-message good" role="status">{model.picoFirmware.message}</span>
+      ) : null}
+      {model.picoFirmware.error ? (
+        <span className="pico-firmware-message bad" role="alert">{model.picoFirmware.error}</span>
+      ) : null}
     </SearchableSetting>
     {model.bridgeHealth.resetEvidence ? (
       <SearchableSetting id="last-restart" matchingSettingIds={matchingSettingIds}>
