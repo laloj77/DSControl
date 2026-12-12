@@ -138,10 +138,7 @@ export function ControllerDevicesPage({
                   <div className="trusted-device-copy">
                     <span className="trusted-device-slot">{device.label}</span>
                     <h3>{device.title}</h3>
-                    <p style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-                      <span className={`dot ${device.tone === 'connected' ? 'ready' : ''}`} />
-                      {device.status}
-                    </p>
+                    <p>{device.status}</p>
                     <div className="trusted-device-meta-list">
                       {device.infoRows.map((row) => (
                         <div className="trusted-device-meta-row" key={row.id}>

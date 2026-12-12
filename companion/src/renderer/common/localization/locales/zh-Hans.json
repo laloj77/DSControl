@@ -567,7 +567,6 @@
     "Polling rate": "回报率",
     "Pomegranate": "石榴",
     "Poor": "较差",
-    "Power": "电源",
     "Power Save": "省电",
     "Preparing for PC sleep or shutdown": "正在准备电脑睡眠或关机",
     "Press Mode": "按压模式",
@@ -961,6 +960,7 @@
     "{{0}} — {{1}}% step": "{{0}} — 步长 {{1}}%",
     "{{0}}h {{1}}m": "{{0}} 小时 {{1}} 分钟",
     "{{0}}s left": "剩余 {{0}} 秒",
-    "· USB direct": "· USB 直连"
+    "· USB direct": "· USB 直连",
+    "Battery": "电池"
   }
 }

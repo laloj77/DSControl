@@ -567,7 +567,6 @@
     "Polling rate": "Taux d’interrogation",
     "Pomegranate": "Grenade",
     "Poor": "Faible",
-    "Power": "Alimentation",
     "Power Save": "Économie d’énergie",
     "Preparing for PC sleep or shutdown": "Préparation de la veille ou de l’arrêt du PC",
     "Press Mode": "Mode d’appui",
@@ -961,6 +960,7 @@
     "{{0}} — {{1}}% step": "{{0}} — pas de {{1}} %",
     "{{0}}h {{1}}m": "{{0}} h {{1}} min",
     "{{0}}s left": "{{0}} s restantes",
-    "· USB direct": "· USB en direct"
+    "· USB direct": "· USB en direct",
+    "Battery": "Batterie"
   }
 }

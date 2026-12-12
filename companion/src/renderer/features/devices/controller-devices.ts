@@ -313,7 +313,7 @@ function infoRows(device: CachedControllerDevice): DevicesInfoRow[] {
     { id: 'vendor-product', label: 'VID / PID', value: vendorProductLabel(device) },
     {
       id: 'power',
-      label: 'Power',
+      label: 'Battery',
       value: device.batteryPercent === null ? '--' : `${device.batteryPercent}%`
     }
   ];

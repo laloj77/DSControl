@@ -567,7 +567,6 @@
     "Polling rate": "폴링레이트",
     "Pomegranate": "석류",
     "Poor": "낮음",
-    "Power": "전원",
     "Power Save": "절전",
     "Preparing for PC sleep or shutdown": "PC 절전 모드 또는 종료 준비 중",
     "Press Mode": "누름 모드",
@@ -961,6 +960,7 @@
     "{{0}} — {{1}}% step": "{{0}} — {{1}}% 단계",
     "{{0}}h {{1}}m": "{{0}}시간 {{1}}분",
     "{{0}}s left": "{{0}}초 남음",
-    "· USB direct": "· USB 직접 연결"
+    "· USB direct": "· USB 직접 연결",
+    "Battery": "배터리"
   }
 }

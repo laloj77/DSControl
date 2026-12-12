@@ -567,7 +567,6 @@
     "Polling rate": "Tasa de sondeo",
     "Pomegranate": "Granada",
     "Poor": "Deficiente",
-    "Power": "Alimentación",
     "Power Save": "Ahorro de energía",
     "Preparing for PC sleep or shutdown": "Preparando la suspensión o el apagado del PC",
     "Press Mode": "Modo de presión",
@@ -961,6 +960,7 @@
     "{{0}} — {{1}}% step": "{{0}} — paso del {{1}}%",
     "{{0}}h {{1}}m": "{{0}} h {{1}} min",
     "{{0}}s left": "Quedan {{0}} s",
-    "· USB direct": "· USB directo"
+    "· USB direct": "· USB directo",
+    "Battery": "Batería"
   }
 }
