@@ -70,7 +70,6 @@ export const CONTROL_TAB_GROUPS: readonly ControlTabGroupDefinition[] = [
     label: 'Controller',
     Icon: IconDeviceGamepad3,
     tabs: [
-      CONTROL_TAB_DEFINITIONS.devices,
       CONTROL_TAB_DEFINITIONS.dualsense
     ]
   },
