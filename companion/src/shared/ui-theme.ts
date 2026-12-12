@@ -4,11 +4,7 @@ export const UI_THEME_PRESETS = [
   'light',
   'bubble-gum',
   'pomegranate',
-  'kiwi',
-  'neon-cyan',
-  'neon-magenta',
-  'neon-violet',
-  'neon-pulse'
+  'kiwi'
 ] as const;
 export type UiThemePreset = typeof UI_THEME_PRESETS[number];
 export const DEFAULT_UI_THEME_PRESET: UiThemePreset = 'dark';

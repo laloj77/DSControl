@@ -15,14 +15,6 @@ export function GeneralSettings({ model, actions, matchingSettingIds }: Settings
   const localization = useLocalization();
   const { settings } = model;
   return <>
-    <SearchableSetting id="launch-startup" matchingSettingIds={matchingSettingIds}>
-      <ToggleRow
-        label="Launch at Startup"
-        checked={settings.launchAtStartupEnabled}
-        disabled={model.busy}
-        onToggle={actions.toggleLaunchAtStartup}
-      />
-    </SearchableSetting>
     <SearchableSetting id="language" matchingSettingIds={matchingSettingIds}>
       <div className={`settings-menu-row ${model.focusTarget === 'language' ? 'settings-menu-row-highlight' : ''}`}>
         <div className="settings-menu-copy">
@@ -44,6 +36,14 @@ export function GeneralSettings({ model, actions, matchingSettingIds }: Settings
           onChange={actions.setLocale}
         />
       </div>
+    </SearchableSetting>
+    <SearchableSetting id="launch-startup" matchingSettingIds={matchingSettingIds}>
+      <ToggleRow
+        label="Launch at Startup"
+        checked={settings.launchAtStartupEnabled}
+        disabled={model.busy}
+        onToggle={actions.toggleLaunchAtStartup}
+      />
     </SearchableSetting>
   </>;
 }
@@ -134,47 +134,6 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
             onClick={() => actions.setTheme('dark')}
           >
             <IconMoon size={16} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-    </SearchableSetting>
-    <SearchableSetting id="theme-neon" matchingSettingIds={matchingSettingIds}>
-      <div className="settings-menu-row">
-        <div className="settings-menu-copy">
-          <strong>Neon</strong>
-        </div>
-        <div className="pico-firmware-dual-action" role="group" aria-label="Neon themes">
-          <button
-            type="button"
-            className={`heading-action ${settings.uiThemePreset === 'neon-cyan' ? 'active' : ''}`}
-            disabled={model.busy}
-            onClick={() => actions.setTheme('neon-cyan')}
-          >
-            Cyan
-          </button>
-          <button
-            type="button"
-            className={`heading-action ${settings.uiThemePreset === 'neon-magenta' ? 'active' : ''}`}
-            disabled={model.busy}
-            onClick={() => actions.setTheme('neon-magenta')}
-          >
-            Magenta
-          </button>
-          <button
-            type="button"
-            className={`heading-action ${settings.uiThemePreset === 'neon-violet' ? 'active' : ''}`}
-            disabled={model.busy}
-            onClick={() => actions.setTheme('neon-violet')}
-          >
-            Violet
-          </button>
-          <button
-            type="button"
-            className={`heading-action ${settings.uiThemePreset === 'neon-pulse' ? 'active' : ''}`}
-            disabled={model.busy}
-            onClick={() => actions.setTheme('neon-pulse')}
-          >
-            Pulse
           </button>
         </div>
       </div>
