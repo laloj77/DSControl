@@ -296,7 +296,7 @@
 }
 
 .remapping-pill.changed .remapping-arrow {
-  color: var(--success-text);
+  color: #39d77d;
 }
 
 .remapping-pill:has(.custom-select.open) {
