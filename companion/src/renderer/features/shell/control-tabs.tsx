@@ -71,9 +71,9 @@ function IconDualSenseNav({ size = 18 }: { readonly size?: number; readonly stro
       aria-hidden="true"
       style={{
         display: 'inline-block',
-        width: size,
+        flex: '0 0 24px',
+        width: 24,
         height: size,
-        flexShrink: 0,
         backgroundColor: 'currentColor',
         maskImage: `url(${dualsenseNavIcon})`,
         WebkitMaskImage: `url(${dualsenseNavIcon})`,
