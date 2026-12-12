@@ -2,6 +2,14 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.3.7] - 2026-12-12
+
+### Changed
+- Replaced the system tray battery icon with color-coded **DSControl** logo variants (gray when disconnected, blue when charging, green ≥ 50%, yellow 21%–49%, red ≤ 20%).
+- Removed the *Devices* header and *Connected / Not connected* status line from controller cards, and renamed *Power* to *Battery*.
+- Removed the *Controls* section label from the left sidebar.
+- Moved the GitHub, version, and update footer into the bottom row of the left sidebar alongside *Settings* (right-aligned) and anchored the row at the bottom.
+
 ## [v0.3.5] - 2026-12-12
 
 ### Changed
