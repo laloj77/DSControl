@@ -295,6 +295,10 @@
     0 0 22px rgba(40, 124, 255, 0.12);
 }
 
+.remapping-pill.changed svg {
+  color: var(--success-text);
+}
+
 .remapping-pill:has(.custom-select.open) {
   z-index: 40;
 }
