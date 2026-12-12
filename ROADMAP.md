@@ -46,6 +46,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Reducir el tamaño general de la fuente en toda la app y compactar el tamaño de los módulos.
 - [ ] Añadir botón y enlace de *"Regálame un café"* (apoyo al proyecto).
 - [ ] Ajustar el tamaño de los módulos de opciones para que no sean excesivamente grandes respecto a la información que contienen.
+- [ ] Crear una línea de vida del *Changelog* dentro de la app.
 
 ---
 
