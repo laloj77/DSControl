@@ -553,7 +553,6 @@
     "Pico Local": "Locale su Pico",
     "Pico UF2 mode was cancelled.": "La modalità UF2 del Pico è stata annullata.",
     "Pico bootloader authorization is busy. Try again in a moment.": "L’autorizzazione del bootloader del Pico è occupata. Riprova tra poco.",
-    "Pico bridge": "Bridge Pico",
     "Pico bridge selector": "Selettore bridge Pico",
     "Pico firmware action failed.": "Operazione sul firmware del Pico non riuscita.",
     "Play / Pause": "Riproduci / Pausa",

@@ -39,7 +39,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [ ] Arreglar el botón de GitHub en la barra inferior derecha.
 - [ ] Arreglar el icono de batería en la bandeja del sistema (no aparece).
 - [ ] Dispositivos: quitar título *Dispositivos*, dejar *Mandos actuales* al 50% izquierdo y mover *Emparejar mando* + *Olvidar mando* al 50% derecho en la misma fila.
-- [ ] Tarjeta DualSense (barra lateral): mover botones de renombrar y refrescar debajo de *Desconectado*, eliminar el desplegable *"No se ha detectado..."* y mostrar un icono de estado en la tarjeta superior.
+- [x] Tarjeta DualSense (barra lateral): mover botones de renombrar y refrescar debajo de *Desconectado*, eliminar el desplegable *"No se ha detectado..."* y mostrar un icono de estado en la tarjeta superior.
 - [ ] Modal de actualización (abajo a la derecha): hacerlo más pequeño y elegante.
 - [x] Vista principal (abajo): eliminar *Ahorro de energía* y *Notificaciones*, dejando solo *Atajos* por el momento.
 

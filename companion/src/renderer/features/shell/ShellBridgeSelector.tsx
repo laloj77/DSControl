@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { IconPencil, IconRefresh, IconUsb, IconX } from '@tabler/icons-react';
-import { CustomSelect } from '../../components/CustomSelect';
+import { IconPencil, IconPlugConnected, IconPlugConnectedX, IconRefresh, IconUsb, IconX } from '@tabler/icons-react';
 
 export interface ShellBridgeOption {
   readonly path: string;
@@ -92,54 +91,44 @@ export function ShellBridgeSelector({
     }
   }
 
+  const hasBridge = bridges.length > 0;
+  const statusTitle = selectedName ?? (bridges[0]?.label || emptyLabel);
+
   return (
-    <div className="sidebar-bridge-area">
-      <div className="sidebar-bridge-selector" aria-label="Pico bridge selector">
-        <span className="sidebar-bridge-type" aria-hidden="true">
-          <IconUsb size={16} />
+    <div className="sidebar-bridge-inline" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+      <div className="sidebar-bridge-inline-bar" aria-label="Pico bridge selector">
+        <span
+          className={`sidebar-bridge-status-icon ${hasBridge ? 'connected' : 'disconnected'}`}
+          title={statusTitle}
+          aria-label={statusTitle}
+        >
+          {hasBridge ? <IconPlugConnected size={14} stroke={2} /> : <IconPlugConnectedX size={14} stroke={2} />}
         </span>
-        <CustomSelect
-          value={selectedPath}
-          options={bridges.map(({ label, path }) => [label, path])}
-          disabled={busy && !refreshing}
-          ariaLabel="Pico bridge"
-          className={`sidebar-bridge-select${pending ? ' bridge-pending' : ''}`}
-          floatingMenu
-          floatingMenuFitContent={false}
-          isOptionDisabled={() => pending}
-          onChange={(path) => {
-            if (path) onSelect(String(path));
+        <button
+          type="button"
+          className="sidebar-bridge-inline-btn"
+          title="Rename bridge"
+          aria-label="Rename bridge"
+          aria-disabled={pending || undefined}
+          disabled={!selectedUniqueId}
+          onClick={() => {
+            if (pending || !selectedUniqueId) return;
+            setRenameDialog({ uniqueId: selectedUniqueId, value: selectedName ?? '' });
           }}
-          renderValue={(label) => selectedName ?? (label || emptyLabel)}
-          renderMenuFooter={(closeMenu) => (
-            <div className="sidebar-bridge-menu-actions">
-              <button
-                type="button"
-                title="Rename bridge"
-                aria-disabled={pending || undefined}
-                disabled={!selectedUniqueId}
-                onClick={() => {
-                  if (pending || !selectedUniqueId) return;
-                  closeMenu();
-                  setRenameDialog({ uniqueId: selectedUniqueId, value: selectedName ?? '' });
-                }}
-              >
-                <IconPencil size={15} aria-hidden="true" />
-                <span>Rename</span>
-              </button>
-              <button
-                type="button"
-                title="Refresh bridges"
-                aria-disabled={pending || undefined}
-                aria-busy={refreshing}
-                onClick={() => void refresh()}
-              >
-                <IconRefresh ref={refreshIconRef} size={15} aria-hidden="true" />
-                <span>Refresh</span>
-              </button>
-            </div>
-          )}
-        />
+        >
+          <IconPencil size={13} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="sidebar-bridge-inline-btn"
+          title="Refresh bridges"
+          aria-label="Refresh bridges"
+          aria-disabled={pending || undefined}
+          aria-busy={refreshing}
+          onClick={() => void refresh()}
+        >
+          <IconRefresh ref={refreshIconRef} size={13} aria-hidden="true" />
+        </button>
       </div>
       {directControllers.map((controller) => (
         <div key={controller.path} className="bridge-direct-controller" title={controller.path}>

@@ -52,10 +52,10 @@ export function ShellSidebarDevice({ device, bridgeSelector, onOpenDevices }: {
               )}
             </div>
           </div>
+          {bridgeSelector}
         </div>
         <img className="controller-art" src={device.controllerArt} alt="" />
       </div>
-      {bridgeSelector}
     </div>
   );
 }
