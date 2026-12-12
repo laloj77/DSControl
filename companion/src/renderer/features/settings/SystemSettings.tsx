@@ -61,12 +61,6 @@ export function FirmwareSettings({ model, actions, matchingSettingIds }: Setting
 }
 
 export function AboutSettings({ model, actions, matchingSettingIds }: SettingsCategoryProps) {
-  const firmwareVersion = model.bridgeHealth.firmwareVersion;
-  const versionText = firmwareVersion
-    ? `App v${model.appVersion} · Firmware v${firmwareVersion}`
-    : model.bridgeHealth.firmwareUpdateRequired
-      ? `App v${model.appVersion} · Firmware update required`
-      : `App v${model.appVersion} · Firmware not connected`;
   return <>
     <SearchableSetting id="version" matchingSettingIds={matchingSettingIds}>
       <div className="settings-menu-row">
@@ -74,17 +68,11 @@ export function AboutSettings({ model, actions, matchingSettingIds }: SettingsCa
           <strong>Version</strong>
           <span>{`DSControl v${model.appVersion || '0.1.0'}`}</span>
         </div>
+        <button type="button" className="heading-action" onClick={() => actions.openExternal(DS5_BRIDGE_GITHUB_URL)}>
+          <IconBrandGithub size={14} aria-hidden="true" />
+          GitHub
+        </button>
       </div>
-    </SearchableSetting>
-    <SearchableSetting id="github" matchingSettingIds={matchingSettingIds}>
-      <button type="button" className="settings-menu-link-row" onClick={() => actions.openExternal(DS5_BRIDGE_GITHUB_URL)}>
-        <span className="settings-menu-link-icon" aria-hidden="true"><IconBrandGithub size={18} /></span>
-        <span className="settings-menu-link-copy">
-          <strong>GitHub</strong>
-          <span>laloj77/DSControl</span>
-        </span>
-        <IconChevronRight className="settings-menu-link-chevron" size={16} aria-hidden="true" />
-      </button>
     </SearchableSetting>
   </>;
 }
