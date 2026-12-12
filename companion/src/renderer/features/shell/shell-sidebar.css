@@ -412,6 +412,10 @@
   color: var(--nav-active-icon);
 }
 
+#control-tab-overview.active svg {
+  color: currentColor;
+}
+
 .control-tab-group.contains-active > .control-tab-group-trigger {
   color: var(--nav-active-text);
 }
