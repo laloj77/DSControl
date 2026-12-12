@@ -1,6 +1,4 @@
 import {
-  IconBluetooth,
-  IconDots,
   IconPencil as Pencil,
   IconScan,
   IconTrash as Trash2,
@@ -75,20 +73,6 @@ export function ControllerDevicesPage({
         aria-labelledby="control-tab-devices"
         aria-hidden={!active}
       >
-        <div className="feature-heading devices-heading">
-          <span className="feature-icon devices-heading-icon">
-            <IconBluetooth size={24} />
-          </span>
-          <div className="devices-heading-copy">
-            <h2>Devices</h2>
-            <p>Current and last controllers.</p>
-          </div>
-          <span className={`health-label ${model.healthTone}`}>
-            <span className={`dot ${model.healthTone === 'idle' ? '' : model.healthTone}`} />
-            {model.healthLabel}
-          </span>
-        </div>
-
         <div className="devices-actions">
           <div className="devices-action-strip" aria-label="Controller pairing actions">
             <button
@@ -154,7 +138,10 @@ export function ControllerDevicesPage({
                   <div className="trusted-device-copy">
                     <span className="trusted-device-slot">{device.label}</span>
                     <h3>{device.title}</h3>
-                    <p>{device.status}</p>
+                    <p style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                      <span className={`dot ${device.tone === 'connected' ? 'ready' : ''}`} />
+                      {device.status}
+                    </p>
                     <div className="trusted-device-meta-list">
                       {device.infoRows.map((row) => (
                         <div className="trusted-device-meta-row" key={row.id}>
