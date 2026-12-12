@@ -2,6 +2,17 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.3.0] - 2026-12-12
+
+### Changed
+- Renamed *Overview* to **Dashboard** and removed its header title, subtitle, and duplicate bridge status badge, leaving only the modules.
+- Moved bridge status icon (green/red), *Rename*, and *Refresh* buttons inside the DualSense sidebar card right below *Disconnected*, and removed the *"No bridge detected"* dropdown.
+- Replaced the update modal with a sleek, compact floating popover above the bottom-right footer that auto-dismisses after 2 seconds when up to date (without close `X` or *Check again* buttons).
+
+### Fixed
+- Whitelisted `https://github.com/laloj77/DSControl` in `isAllowedExternalUrl` so the bottom-right GitHub button opens the repository.
+- Fixed Windows executable icon and metadata in `electron-builder-after-pack.cjs` to embed `assets/dscontrol-icon.ico` and `DSControl` product info for desktop shortcut and taskbar.
+
 ## [v0.2.0] - 2026-12-12
 
 ### Added
