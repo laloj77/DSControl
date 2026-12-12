@@ -307,6 +307,22 @@ const api = {
   isWindowMaximized: (): Promise<boolean> => ipcRenderer.invoke('window:isMaximized'),
   hideWindow: (): Promise<void> => ipcRenderer.invoke('window:hide'),
   openExternal: (url: string): Promise<void> => ipcRenderer.invoke('window:openExternal', url),
+  checkForUpdates: (): Promise<{
+    currentVersion: string;
+    latestVersion: string | null;
+    updateAvailable: boolean;
+    downloadUrl: string | null;
+    releaseUrl: string | null;
+  }> => ipcRenderer.invoke('app:checkForUpdates'),
+  downloadUpdate: (url: string): Promise<void> => ipcRenderer.invoke('app:downloadUpdate', url),
+  onUpdateProgress: (callback: (progress: { percent: number; status: 'downloading' | 'installing' | 'error'; error?: string }) => void) => {
+    const listener = (
+      _event: Electron.IpcRendererEvent,
+      progress: { percent: number; status: 'downloading' | 'installing' | 'error'; error?: string }
+    ) => callback(progress);
+    ipcRenderer.on('app:updateProgress', listener);
+    return () => ipcRenderer.removeListener('app:updateProgress', listener);
+  },
   onWindowMaximizedChange: (callback: (maximized: boolean) => void) => {
     const listener = (_event: Electron.IpcRendererEvent, maximized: boolean) => callback(maximized);
     ipcRenderer.on('window:maximizedChanged', listener);

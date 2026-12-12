@@ -1307,6 +1307,84 @@ function registerIpc(service: BridgeService): void {
     }
     void shell.openExternal(url);
   });
+
+  ipcMain.handle('app:checkForUpdates', async () => {
+    const currentVersion = app.getVersion();
+    try {
+      const response = await fetch('https://api.github.com/repos/laloj77/DSControl/releases/latest', {
+        headers: { 'User-Agent': 'DSControl-Updater', Accept: 'application/vnd.github+json' }
+      });
+      if (!response.ok) {
+        return { currentVersion, latestVersion: null, updateAvailable: false, downloadUrl: null, releaseUrl: null };
+      }
+      const data = (await response.json()) as {
+        tag_name?: string;
+        html_url?: string;
+        assets?: Array<{ name?: string; browser_download_url?: string }>;
+      };
+      const rawTag = (data.tag_name ?? '').replace(/^v/i, '').trim();
+      const normalize = (v: string) => {
+        const parts = v.split('.').map((n) => Number.parseInt(n, 10) || 0);
+        return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0];
+      };
+      const cur = normalize(currentVersion);
+      const lat = normalize(rawTag);
+      const updateAvailable = lat[0] > cur[0]
+        || (lat[0] === cur[0] && lat[1] > cur[1])
+        || (lat[0] === cur[0] && lat[1] === cur[1] && lat[2] > cur[2]);
+      const setupAsset = data.assets?.find((a) => a.name?.startsWith('DSControl-Setup-') && a.name?.endsWith('.exe'));
+      return {
+        currentVersion,
+        latestVersion: rawTag || null,
+        updateAvailable,
+        downloadUrl: setupAsset?.browser_download_url ?? null,
+        releaseUrl: data.html_url ?? 'https://github.com/laloj77/DSControl/releases/latest'
+      };
+    } catch {
+      return { currentVersion, latestVersion: null, updateAvailable: false, downloadUrl: null, releaseUrl: null };
+    }
+  });
+
+  ipcMain.handle('app:downloadUpdate', async (_event, url: string) => {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') {
+      throw new Error('Invalid update URL');
+    }
+    const sendProgress = (percent: number, status: 'downloading' | 'installing' | 'error', error?: string) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('app:updateProgress', { percent, status, error });
+      }
+    };
+    try {
+      sendProgress(0, 'downloading');
+      const response = await fetch(url, { headers: { 'User-Agent': 'DSControl-Updater' } });
+      if (!response.ok || !response.body) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const total = Number(response.headers.get('content-length') ?? 0);
+      const reader = response.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let received = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          chunks.push(value);
+          received += value.byteLength;
+          if (total > 0) {
+            sendProgress(Math.min(99, Math.round((received / total) * 100)), 'downloading');
+          }
+        }
+      }
+      const dest = path.join(app.getPath('temp'), 'DSControl-Setup-Update.exe');
+      fs.writeFileSync(dest, Buffer.concat(chunks));
+      sendProgress(100, 'installing');
+      await shell.openPath(dest);
+      setTimeout(() => app.quit(), 600);
+    } catch (err) {
+      sendProgress(0, 'error', err instanceof Error ? err.message : String(err));
+    }
+  });
 }
 
 app.whenReady().then(async () => {

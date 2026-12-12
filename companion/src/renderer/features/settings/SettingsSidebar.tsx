@@ -10,14 +10,10 @@ import './settings-sidebar.css';
 
 const SECTION_ICONS = {
   general: IconSettings,
-  appearance: IconPalette,
-  notifications: IconBell,
   'connection-power': IconPlug,
   lights: IconBulb,
   shortcuts: IconKeyboard,
-  'pc-wake': IconUsb,
-  maintenance: IconTools,
-  about: IconInfoCircle
+  'pc-wake': IconUsb
 } satisfies Record<SettingsSectionId, ComponentType<{ readonly size?: number }>>;
 
 export function SettingsSidebar({ navigation, onBack, header }: {

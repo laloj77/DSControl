@@ -17,7 +17,7 @@ export const SETTINGS_CATEGORIES = [
 export type SettingsCategoryId = typeof SETTINGS_CATEGORIES[number]['id'];
 
 export const SETTINGS_SECTIONS = [
-  { id: 'general', label: 'General', categories: ['app', 'system-tray', 'appearance', 'notifications', 'about'] },
+  { id: 'general', label: 'General', categories: ['app', 'system-tray', 'appearance', 'notifications'] },
   { id: 'connection-power', label: 'Connection & Power', categories: ['connection-power', 'maintenance'] },
   { id: 'lights', label: 'Lights & Indicators', categories: ['lights'] },
   { id: 'shortcuts', label: 'Shortcuts', categories: ['input'] },
