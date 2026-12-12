@@ -445,28 +445,6 @@
   gap: 0;
 }
 
-.audio-buffer-control input[type="range"] {
-  height: 24px;
-}
-
-.audio-buffer-control input[type="range"]::-webkit-slider-runnable-track {
-  height: 5px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--range-fill, 50%), var(--range-track-rest) var(--range-fill, 50%));
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
-}
-
-.audio-buffer-control input[type="range"]::-webkit-slider-thumb {
-  width: 22px;
-  height: 22px;
-  margin-top: -8.5px;
-  border: 0;
-  background: var(--text-control);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.2),
-    0 4px 14px rgba(0, 0, 0, 0.35);
-}
-
 .audio-buffer-control input[type="range"]:disabled::-webkit-slider-runnable-track {
   background: var(--range-disabled-track);
 }
