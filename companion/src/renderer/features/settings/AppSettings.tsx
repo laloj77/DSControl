@@ -138,6 +138,47 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
         </div>
       </div>
     </SearchableSetting>
+    <SearchableSetting id="theme-neon" matchingSettingIds={matchingSettingIds}>
+      <div className="settings-menu-row">
+        <div className="settings-menu-copy">
+          <strong>Neon</strong>
+        </div>
+        <div className="pico-firmware-dual-action" role="group" aria-label="Neon themes">
+          <button
+            type="button"
+            className={`heading-action ${settings.uiThemePreset === 'neon-cyan' ? 'active' : ''}`}
+            disabled={model.busy}
+            onClick={() => actions.setTheme('neon-cyan')}
+          >
+            Cyan
+          </button>
+          <button
+            type="button"
+            className={`heading-action ${settings.uiThemePreset === 'neon-magenta' ? 'active' : ''}`}
+            disabled={model.busy}
+            onClick={() => actions.setTheme('neon-magenta')}
+          >
+            Magenta
+          </button>
+          <button
+            type="button"
+            className={`heading-action ${settings.uiThemePreset === 'neon-violet' ? 'active' : ''}`}
+            disabled={model.busy}
+            onClick={() => actions.setTheme('neon-violet')}
+          >
+            Violet
+          </button>
+          <button
+            type="button"
+            className={`heading-action ${settings.uiThemePreset === 'neon-pulse' ? 'active' : ''}`}
+            disabled={model.busy}
+            onClick={() => actions.setTheme('neon-pulse')}
+          >
+            Pulse
+          </button>
+        </div>
+      </div>
+    </SearchableSetting>
   </>;
 }
 

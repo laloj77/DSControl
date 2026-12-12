@@ -18,6 +18,12 @@
   padding: 7px 10px;
 }
 
+#settings-section-app,
+#settings-section-system-tray,
+#settings-section-about {
+  max-width: 50%;
+}
+
 /* A row another page links to is framed briefly in the focus color, as in
  * Kitsune Input, instead of tinting the whole row. */
 .settings-menu-row-highlight {

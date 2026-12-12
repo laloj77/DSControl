@@ -101,3 +101,83 @@
   --palette-accent-fill: #9ce62d;
   --palette-on-accent: #142209;
 }
+
+/* Neon Cyan (Futuristic Minimalist) */
+:root[data-theme="neon-cyan"],
+.shell[data-theme="neon-cyan"],
+.theme-option[data-theme-preview="neon-cyan"] {
+  --palette-canvas: #04080f;
+  --palette-sidebar: #03060c;
+  --palette-surface: #070e1a;
+  --palette-raised: #0a1424;
+  --palette-control: #081120;
+  --palette-hover: #0e1e36;
+  --palette-text: #f0f9ff;
+  --palette-secondary: #9dd6f5;
+  --palette-muted: #6ca4c9;
+  --palette-border: #0e2a45;
+  --palette-control-border: #144975;
+  --palette-accent: #00d4ff;
+  --palette-accent-fill: #0099cc;
+  --palette-on-accent: #020912;
+}
+
+/* Neon Magenta (Futuristic Minimalist) */
+:root[data-theme="neon-magenta"],
+.shell[data-theme="neon-magenta"],
+.theme-option[data-theme-preview="neon-magenta"] {
+  --palette-canvas: #0b040c;
+  --palette-sidebar: #080309;
+  --palette-surface: #140716;
+  --palette-raised: #1b0a1e;
+  --palette-control: #17081a;
+  --palette-hover: #290f2e;
+  --palette-text: #fff0f8;
+  --palette-secondary: #f2a7d0;
+  --palette-muted: #bf739d;
+  --palette-border: #38113f;
+  --palette-control-border: #661b73;
+  --palette-accent: #ff2a9d;
+  --palette-accent-fill: #cc1478;
+  --palette-on-accent: #ffffff;
+}
+
+/* Neon Violet (Futuristic Minimalist) */
+:root[data-theme="neon-violet"],
+.shell[data-theme="neon-violet"],
+.theme-option[data-theme-preview="neon-violet"] {
+  --palette-canvas: #060510;
+  --palette-sidebar: #04030b;
+  --palette-surface: #0c0a1d;
+  --palette-raised: #110e29;
+  --palette-control: #0e0b22;
+  --palette-hover: #19143b;
+  --palette-text: #f4f2ff;
+  --palette-secondary: #c0b5ff;
+  --palette-muted: #8a7ed1;
+  --palette-border: #231b52;
+  --palette-control-border: #3d2e8a;
+  --palette-accent: #8a5cff;
+  --palette-accent-fill: #6436d9;
+  --palette-on-accent: #ffffff;
+}
+
+/* Neon Pulse (Dual Cyan + Magenta) */
+:root[data-theme="neon-pulse"],
+.shell[data-theme="neon-pulse"],
+.theme-option[data-theme-preview="neon-pulse"] {
+  --palette-canvas: #05050a;
+  --palette-sidebar: #030307;
+  --palette-surface: #0a0a14;
+  --palette-raised: #0f0f1e;
+  --palette-control: #0c0c18;
+  --palette-hover: #17172e;
+  --palette-text: #f7f8ff;
+  --palette-secondary: #b9c2e8;
+  --palette-muted: #7f89b8;
+  --palette-border: #1e1e3a;
+  --palette-control-border: #343466;
+  --palette-accent: #00e5ff;
+  --palette-accent-fill: #8a5cff;
+  --palette-on-accent: #ffffff;
+}

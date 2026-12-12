@@ -38,7 +38,7 @@ const allowedSourceIdenticalPhrases = [
   /^laloj77\/DSControl$/,
   /^Kitsune Input$/,
   /^(?:DualSense|DualSense Edge|DualShock 4|Xbox|Pico LED|Pico 2 W|Ko-fi|GitHub|Discord)$/,
-  /^(?:Bubble Gum|Kiwi|Pomegranate)$/,
+  /^(?:Bubble Gum|Kiwi|Pomegranate|Neon|Neon themes|Pulse)$/,
   // USB vendor and product IDs are written the same way in every language.
   /^VID \/ PID$/,
   // Keyboard keys keep the legends printed on them.
