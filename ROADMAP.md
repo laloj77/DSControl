@@ -40,9 +40,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [ ] Arreglar el icono de batería en la bandeja del sistema (no aparece).
 - [ ] Dispositivos: quitar título *Dispositivos*, dejar *Mandos actuales* al 50% izquierdo y mover *Emparejar mando* + *Olvidar mando* al 50% derecho en la misma fila.
 - [ ] Tarjeta DualSense (barra lateral): mover botones de renombrar y refrescar debajo de *Desconectado*, eliminar el desplegable *"No se ha detectado..."* y mostrar un icono de estado en la tarjeta superior.
-- [ ] Acceso rápido (barra superior): cambiar icono de campana por icono de acceso rápido; quitar cabecera *Notificaciones* y incluir *Estado del Mando*, *Batería baja*, *Silenciar micrófono* (verde/rojo), *Silenciar altavoz* (verde/rojo), *Poner el mando en reposo* y *Color de luz del dispositivo* (selector cuadrado).
 - [ ] Modal de actualización (abajo a la derecha): hacerlo más pequeño y elegante.
-- [ ] **Dashboard:** renombrar *Vista general* a **Dashboard** y hacerlo editable (añadir, eliminar y reordenar módulos de opciones/ajustes).
 - [ ] Vista principal (abajo): eliminar *Ahorro de energía* y *Notificaciones*, dejando solo *Atajos* por el momento.
 
 ---
@@ -56,4 +54,6 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [ ] **Touchpad y giroscopio:** soporte completo de entrada táctil e IMU (6 ejes).
 - [ ] **Modos de compatibilidad (Personas):** DualSense, DualSense Edge, DualShock 4 y Xbox.
 - [ ] **Wake-on-LAN:** despertar el PC desde el mando.
+- [ ] **Acceso rápido (barra superior):** cambiar icono de campana por icono de acceso rápido; quitar cabecera *Notificaciones* e incluir *Estado del Mando*, *Batería baja*, *Silenciar micrófono* (verde/rojo), *Silenciar altavoz* (verde/rojo), *Poner el mando en reposo* y *Color de luz del dispositivo* (selector cuadrado).
+- [ ] **Dashboard editable:** renombrar *Vista general* a **Dashboard** y hacerlo editable (añadir, eliminar y reordenar módulos de opciones/ajustes).
 - [ ] **Nuevas características propias de DSControl:** *(pendiente de especificar)*.
