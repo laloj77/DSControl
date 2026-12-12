@@ -40,7 +40,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [ ] Arreglar el icono de batería en la bandeja del sistema (no aparece).
 - [ ] Dispositivos: quitar título *Dispositivos*, dejar *Mandos actuales* al 50% izquierdo y mover *Emparejar mando* + *Olvidar mando* al 50% derecho en la misma fila.
 - [x] Tarjeta DualSense (barra lateral): mover botones de renombrar y refrescar debajo de *Desconectado*, eliminar el desplegable *"No se ha detectado..."* y mostrar un icono de estado en la tarjeta superior.
-- [x] Modal de actualización (abajo a la derecha): hacerlo más pequeño y elegante.
+- [x] Popover de actualización (abajo a la derecha): diseño compacto con transición suave, cierre automático a los 2 s si está al día y apertura automática con botón *Descargar e instalar* + barra de progreso verde si hay nueva versión.
 - [x] Vista principal (abajo): eliminar *Ahorro de energía* y *Notificaciones*, dejando solo *Atajos* por el momento.
 - [x] Vista general / Dashboard: eliminar el texto de cabecera y dejar solo los módulos.
 
