@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { IconDownload, IconRefresh, IconX } from '@tabler/icons-react';
+import { IconBrandGithub, IconDownload, IconRefresh, IconX } from '@tabler/icons-react';
 
 interface UpdateInfo {
   readonly currentVersion: string;
@@ -46,6 +46,15 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
   return (
     <>
       <div className="app-update-footer" data-l10n="off">
+        <button
+          type="button"
+          className="app-update-icon-button"
+          aria-label="GitHub"
+          title="laloj77/DSControl"
+          onClick={() => void window.bridge.openExternal('https://github.com/laloj77/DSControl')}
+        >
+          <IconBrandGithub size={14} stroke={2} />
+        </button>
         <span className="app-update-version">{displayVersion}</span>
         <button
           type="button"
