@@ -8,7 +8,7 @@
       }
 
       .st1, .st2 {
-        fill: #e1e3e6;
+        fill: #c41ba8;
       }
 
       .st3 {
@@ -32,7 +32,7 @@
       }
 
       .st9 {
-        fill: #ebedef;
+        fill: #e020c0;
       }
 
       .st10 {
