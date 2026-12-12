@@ -68,71 +68,66 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
       </div>
 
       {modalOpen ? (
-        <div className="modal-backdrop" role="presentation" onClick={() => progress.status === 'idle' && setModalOpen(false)}>
-          <section
-            className="settings-menu bridge-settings-modal app-update-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label="DSControl Update"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="settings-menu-heading bridge-settings-modal-heading">
-              <div className="modal-heading-copy">
-                <span>DSControl Update</span>
+        <div
+          className="app-update-popover"
+          role="dialog"
+          aria-label="DSControl Update"
+        >
+          <div className="app-update-popover-header">
+            <span className="app-update-popover-title">
+              <span className={`app-update-dot ${hasUpdate ? 'has-update' : 'up-to-date'}`} />
+              {hasUpdate ? `v${updateInfo?.latestVersion}` : displayVersion}
+            </span>
+            {progress.status === 'idle' || progress.status === 'error' ? (
+              <button type="button" className="app-update-close-btn" aria-label="Close" onClick={() => setModalOpen(false)}>
+                <IconX size={13} />
+              </button>
+            ) : null}
+          </div>
+
+          <p className="app-update-popover-copy">
+            {hasUpdate
+              ? `Update available (${displayVersion} → v${updateInfo?.latestVersion})`
+              : 'DSControl is up to date.'}
+          </p>
+
+          {progress.status === 'downloading' || progress.status === 'installing' ? (
+            <div className="app-update-progress-wrap">
+              <div className="app-update-progress-track">
+                <div className="app-update-progress-bar" style={{ width: `${progress.percent}%` }} />
               </div>
-              {progress.status === 'idle' || progress.status === 'error' ? (
-                <button type="button" className="heading-action" aria-label="Close" onClick={() => setModalOpen(false)}>
-                  <IconX size={14} />
-                </button>
-              ) : null}
+              <span className="app-update-progress-label">
+                {progress.status === 'installing'
+                  ? 'Launching installer…'
+                  : `Downloading… ${progress.percent}%`}
+              </span>
             </div>
+          ) : null}
 
-            <div className="app-update-modal-body">
-              <p>
-                {hasUpdate
-                  ? `New version available: v${updateInfo?.latestVersion} (current: ${displayVersion})`
-                  : `DSControl is up to date (${displayVersion}).`}
-              </p>
+          {progress.status === 'error' && progress.error ? (
+            <p className="app-update-error" role="alert">{progress.error}</p>
+          ) : null}
 
-              {progress.status === 'downloading' || progress.status === 'installing' ? (
-                <div className="app-update-progress-wrap">
-                  <div className="app-update-progress-track">
-                    <div className="app-update-progress-bar" style={{ width: `${progress.percent}%` }} />
-                  </div>
-                  <span className="app-update-progress-label">
-                    {progress.status === 'installing'
-                      ? 'Launching installer…'
-                      : `Downloading… ${progress.percent}%`}
-                  </span>
-                </div>
-              ) : null}
-
-              {progress.status === 'error' && progress.error ? (
-                <p className="app-update-error" role="alert">{progress.error}</p>
-              ) : null}
-
-              <div className="app-update-modal-actions">
-                {hasUpdate && updateInfo?.downloadUrl && progress.status === 'idle' ? (
-                  <button
-                    type="button"
-                    className="primary-action"
-                    onClick={() => void window.bridge.downloadUpdate(updateInfo.downloadUrl!)}
-                  >
-                    Download &amp; Install
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="heading-action"
-                    disabled={checking || progress.status === 'downloading' || progress.status === 'installing'}
-                    onClick={() => void checkUpdates()}
-                  >
-                    {checking ? 'Checking…' : 'Check again'}
-                  </button>
-                )}
-              </div>
-            </div>
-          </section>
+          <div className="app-update-popover-actions">
+            {hasUpdate && updateInfo?.downloadUrl && progress.status === 'idle' ? (
+              <button
+                type="button"
+                className="app-update-action-btn primary"
+                onClick={() => void window.bridge.downloadUpdate(updateInfo.downloadUrl!)}
+              >
+                Download &amp; Install
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="app-update-action-btn"
+                disabled={checking || progress.status === 'downloading' || progress.status === 'installing'}
+                onClick={() => void checkUpdates()}
+              >
+                {checking ? 'Checking…' : 'Check again'}
+              </button>
+            )}
+          </div>
         </div>
       ) : null}
     </>
