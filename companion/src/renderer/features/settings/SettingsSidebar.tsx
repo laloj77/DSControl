@@ -78,7 +78,7 @@ export function SettingsSidebar({ navigation, onBack, header }: {
       </nav>
       <button ref={backRef} type="button" className="settings-back-button" onClick={onBack}>
         <IconArrowLeft size={18} aria-hidden="true" />
-        <span>Back to app</span>
+        <span>Back</span>
       </button>
     </aside>
   );

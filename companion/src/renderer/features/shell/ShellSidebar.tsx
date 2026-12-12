@@ -62,6 +62,8 @@ export function ShellSidebar({
         key={id}
         id={`control-tab-${id}`}
         type="button"
+        aria-label={options.utility ? label : undefined}
+        title={options.utility ? label : undefined}
         aria-current={active ? 'page' : undefined}
         aria-controls={panelIdForTab(id)}
         className={className}
@@ -69,7 +71,7 @@ export function ShellSidebar({
         onClick={() => selectTab(id)}
       >
         {!nested && <Icon size={18} stroke={2} />}
-        <span>{label}</span>
+        {!options.utility && <span>{label}</span>}
       </button>
     );
   }
