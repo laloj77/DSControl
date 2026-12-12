@@ -17,9 +17,7 @@ export const SETTINGS_CATEGORIES = [
 export type SettingsCategoryId = typeof SETTINGS_CATEGORIES[number]['id'];
 
 export const SETTINGS_SECTIONS = [
-  { id: 'general', label: 'General', categories: ['app', 'system-tray', 'about'] },
-  { id: 'appearance', label: 'Appearance', categories: ['appearance'] },
-  { id: 'notifications', label: 'Notifications', categories: ['notifications'] },
+  { id: 'general', label: 'General', categories: ['app', 'system-tray', 'appearance', 'notifications', 'about'] },
   { id: 'connection-power', label: 'Connection & Power', categories: ['connection-power', 'maintenance'] },
   { id: 'lights', label: 'Lights & Indicators', categories: ['lights'] },
   { id: 'shortcuts', label: 'Shortcuts', categories: ['input'] },
@@ -33,7 +31,7 @@ export const SETTINGS_SECTIONS = [
 export type SettingsSectionId = typeof SETTINGS_SECTIONS[number]['id'];
 
 export const SETTINGS_NAV_GROUPS = [
-  { id: 'app', label: 'App', sections: ['general', 'appearance', 'notifications'] },
+  { id: 'app', label: 'App', sections: ['general'] },
   { id: 'controller', label: 'Controller & Bridge', sections: ['connection-power', 'lights', 'shortcuts'] },
   { id: 'system', label: 'System', sections: ['pc-wake'] }
 ] as const satisfies readonly {
