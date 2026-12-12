@@ -25,6 +25,9 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
     try {
       const info = await window.bridge.checkForUpdates();
       setUpdateInfo(info);
+      if (info.updateAvailable) {
+        setModalOpen(true);
+      }
     } finally {
       setChecking(false);
     }
@@ -87,6 +90,11 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
               <span className={`app-update-dot ${hasUpdate ? 'has-update' : 'up-to-date'}`} />
               {hasUpdate ? `v${updateInfo?.latestVersion}` : displayVersion}
             </span>
+            {hasUpdate && (progress.status === 'idle' || progress.status === 'error') ? (
+              <button type="button" className="app-update-close-btn" aria-label="Close" onClick={() => setModalOpen(false)}>
+                <IconX size={13} />
+              </button>
+            ) : null}
           </div>
 
           <p className="app-update-popover-copy">
