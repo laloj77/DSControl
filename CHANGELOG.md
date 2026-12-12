@@ -2,6 +2,14 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.3.5] - 2026-12-12
+
+### Changed
+- Smoothed the update status popover fade/slide entrance and exit animation (320ms) and auto-opened it when a new GitHub release is available with one-click download/install and a minimalist green progress bar.
+- Replaced the *Controller* navigation icon with a custom DualSense silhouette mask that adapts to light/dark themes and active states.
+- Kept the *Dashboard* navigation icon in neutral text color instead of turning blue when selected.
+- Removed the top header text from *Input → Stick Deadzones*, leaving only the joystick deadzone modules.
+
 ## [v0.3.0] - 2026-12-12
 
 ### Changed
