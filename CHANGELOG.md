@@ -2,6 +2,20 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.2.0] - 2026-12-12
+
+### Added
+- Bottom-right app footer showing current version, GitHub repository button (`laloj77/DSControl`), and GitHub update indicator (green when up to date, red when an update is available) with a minimalist green progress bar download/install modal.
+
+### Changed
+- Merged *General*, *Appearance*, and *Notifications* into a single compact 2-column *General* settings tab (no vertical scroll), moved *Language* above *Launch at Startup*, replaced theme dropdown with Light/Dark icon buttons, and removed inner section headings and redundant option descriptions.
+- Moved *Bridge Firmware* into *Controller & Bridge → Connection & Power* and stacked firmware actions vertically with aligned buttons (`Erase Pico Flash`, `Reboot Pico into UF2 mode`, `Select UF2 firmware`).
+- Icon-only *Settings* button in the sidebar and shortened *Back to app* to *Back*.
+- Removed *Devices* button from *Controller* sidebar group and flattened single-tab *Controller* navigation.
+- Replaced 3-dots menu on device cards with direct inline *Rename* (left) and *Delete* (right) icon buttons.
+- Removed *Power Saving* and *Notifications* from the bottom bar of *Overview*, keeping *Shortcuts*.
+- Cleaned up *Connection & Power* and *Wake PC* headers and bridge notices, and refined Spanish translations (`Cerrar App al salir`, `Borrar`).
+
 ## [v0.1.0] - 2026-12-11
 
 ### Added

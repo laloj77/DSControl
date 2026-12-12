@@ -1,6 +1,6 @@
 {
   "name": "dscontrol",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Windows companion app for DSControl (Raspberry Pi Pico 2 W DualSense bridge).",
   "author": "laloj77",
