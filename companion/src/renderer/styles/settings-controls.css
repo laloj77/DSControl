@@ -356,12 +356,12 @@
 }
 
 .firmware-action-btn {
-  height: 24px;
+  height: 20px;
   min-height: 0;
-  padding: 0 9px;
-  gap: 5px;
+  padding: 0 7px;
+  gap: 4px;
   font-size: var(--font-size-subtitle);
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .settings-menu-controls {
