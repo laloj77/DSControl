@@ -293,11 +293,11 @@ export function OverviewPage({
             <>
               <div>
                 <span>Language</span>
-                <strong>{snapshot.settings.language.toUpperCase()}</strong>
+                <strong>{(snapshot.settings.language ?? 'auto').toUpperCase()}</strong>
               </div>
               <div>
                 <span>Theme</span>
-                <strong>{snapshot.settings.themeMode}</strong>
+                <strong>{snapshot.settings.themeMode ?? 'dark'}</strong>
               </div>
             </>
           )
