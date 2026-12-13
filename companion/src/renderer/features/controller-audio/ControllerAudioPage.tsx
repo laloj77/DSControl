@@ -7,6 +7,7 @@ import {
   IconMicrophone as Mic,
   IconMicrophoneOff as MicOff,
   IconPlayerPlay as Play,
+  IconPlayerStop as Stop,
   IconTestPipe,
   IconVolumeOff as VolumeX
 } from '@tabler/icons-react';
@@ -237,6 +238,16 @@ export function ControllerAudioPage({
                   </div>
                   <button
                     type="button"
+                    className={`audio-test-icon-btn ${speakerTestLocked ? 'active' : ''}`}
+                    aria-label={speakerTestLocked ? 'Stop Test' : (headphones ? 'Test Headphones' : 'Test Speaker')}
+                    title={speakerTestLocked ? 'Stop Test' : (headphones ? 'Test Headphones' : 'Test Speaker')}
+                    disabled={!connected || !controllerControlsAvailable || (!speakerTestLocked && !snapshot.settings.speakerEnabled)}
+                    onClick={speakerTestLocked ? () => setSpeakerTestLocked(false) : runTestSpeaker}
+                  >
+                    {speakerTestLocked ? <Stop size={14} /> : <Play size={14} />}
+                  </button>
+                  <button
+                    type="button"
                     role="switch"
                     aria-checked={snapshot.settings.speakerEnabled}
                     aria-label={snapshot.settings.speakerEnabled ? 'Disable speaker' : 'Enable speaker'}
@@ -307,6 +318,16 @@ export function ControllerAudioPage({
                       }}
                     />
                   </div>
+                  <button
+                    type="button"
+                    className={`audio-test-icon-btn ${micTestLocked ? 'active' : ''}`}
+                    aria-label={micTestLocked ? 'Stop Test' : 'Test Mic'}
+                    title={micTestLocked ? 'Stop Test' : 'Test Mic'}
+                    disabled={!connected || !controllerControlsAvailable || (!micTestLocked && !duplexMicEnabled)}
+                    onClick={micTestLocked ? stopMicLiveListen : runTestMic}
+                  >
+                    {micTestLocked ? <Stop size={14} /> : <Play size={14} />}
+                  </button>
                   <button
                     type="button"
                     role="switch"
@@ -407,36 +428,6 @@ export function ControllerAudioPage({
                 <p>{showMicrophoneControl ? 'Listen to the controller microphone for five seconds.' : headphones ? 'Play a short sample through the controller headphones.' : 'Play a short sample through the controller speaker.'}</p>
               </div>
             </div>
-            <button
-              className="primary-action"
-              type="button"
-              disabled={!connected || !controllerControlsAvailable || activeAudioTestUnavailable}
-              onClick={showMicrophoneControl ? runTestMic : runTestSpeaker}
-            >
-              {showMicrophoneControl ? <Mic size={15} /> : <Play size={15} />}
-              {showMicrophoneControl
-                ? connected && micTestLocked
-                  ? 'Live Listening'
-                  : connected && micTestError
-                    ? 'Retry Mic'
-                    : 'Test Mic'
-                : connected && speakerTestLocked
-                  ? 'Playing Tone'
-                  : connected && gameStreamActive
-                    ? 'Game Active'
-                  : connected && speakerOutputMissing
-                      ? headphones ? 'Retry Headphones' : 'Retry Speaker'
-                    : headphones ? 'Test Headphones' : 'Test Speaker'}
-            </button>
-            <button
-              className="secondary-action"
-              type="button"
-              disabled={!activeAudioTestLocked}
-              onClick={showMicrophoneControl ? stopMicLiveListen : () => setSpeakerTestLocked(false)}
-            >
-              <span className="stop-glyph" aria-hidden="true" />
-              Stop Test
-            </button>
             <div className="feature-status test-status audio-test-status">
               <span className={`status-badge ${activeAudioTestStatusTone}`} title={activeAudioTestStatusLabel}>
                 <span className={`dot ${activeAudioTestStatusTone}`} />
