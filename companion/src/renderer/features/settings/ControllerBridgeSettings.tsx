@@ -51,7 +51,6 @@ export function ConnectionPowerSettings({ model, actions, matchingSettingIds }: 
       <div className="settings-menu-row">
         <div className="settings-menu-copy">
           <strong id="settings-idle-disconnect-label">Idle Disconnect</strong>
-          <span>Disconnect the controller after it sits unused</span>
         </div>
         <div className="settings-menu-controls">
           <CustomSelect
@@ -82,7 +81,6 @@ export function ConnectionPowerSettings({ model, actions, matchingSettingIds }: 
     <SearchableSetting id="pc-sleep-disconnect" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="PC Sleep Disconnect"
-        description="Disconnect the controller when the PC sleeps"
         checked={settings.usbSuspendDisconnectEnabled}
         disabled={!model.connected || !model.support.usbSuspendDisconnect || model.busy}
         unavailableReason={settingsUnsupportedMessage(model, model.support.usbSuspendDisconnect)}
