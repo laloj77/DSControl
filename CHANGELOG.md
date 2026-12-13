@@ -2,6 +2,22 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.4.5] - 2026-12-13
+
+### Added
+- Pin buttons (`DashboardPinButton`) on *Audio* and *Adaptive Triggers* pages to pin/unpin them directly to the Dashboard.
+- Inline editable controls directly on Dashboard cards (*Language*, *Theme*, *Haptics*, *Player LEDs*, *Button Remapping*, and *Chords*).
+
+### Changed
+- Replaced the lightbulb icon for *Lighting* with a modern radiating light icon (`IconSunHigh`).
+- Replaced the *Haptics* sparkles icon with a custom DualSense vibration icon (`IconHapticsController`).
+- Removed redundant *Low / Medium / High* and deadzone preset button rows from *Audio*, *Haptics*, *Audio Haptics*, *Adaptive Triggers*, *Lighting*, and *Stick Deadzones*, leaving only the sliders.
+
+### Fixed
+- Enabled clean vertical scrolling on the Dashboard when multiple rows of modules are added.
+- Fixed a renderer crash when pinning *Adaptive Triggers* or *Stick Deadzones* to the Dashboard.
+- Localized the *Theme* label on the Dashboard *Settings* card.
+
 ## [v0.4.0] - 2026-12-13
 
 ### Added
