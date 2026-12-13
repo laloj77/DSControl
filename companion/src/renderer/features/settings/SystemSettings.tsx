@@ -20,7 +20,6 @@ export function FirmwareSettings({ model, actions, matchingSettingIds }: Setting
     <SearchableSetting id="pico-led" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Bridge LED"
-        description="Light the Pico status LED"
         checked={model.settings.ledEnabled}
         disabled={!model.connected || model.busy}
         onToggle={actions.toggleLed}
