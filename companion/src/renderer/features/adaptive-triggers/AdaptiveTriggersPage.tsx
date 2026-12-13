@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { DashboardPinButton } from '../overview/dashboard-pins';
 import {
   IconDeviceGamepad2,
   IconFlask2,
@@ -88,6 +89,7 @@ export function AdaptiveTriggersPage({
     >
         {!triggerLabOpen && navigation}
         <div className="feature-heading studio-feature-heading">
+          <DashboardPinButton moduleId="triggers" />
           <div className="studio-heading-copy">
             {triggerLabOpen ? (
               <button

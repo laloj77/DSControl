@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { DashboardPinButton } from '../overview/dashboard-pins';
 import {
   IconAlertHexagon,
   IconAlertTriangle,
@@ -128,6 +129,7 @@ export function ControllerAudioPage({
             </div>
           </div>
           <div className="audio-heading-actions">
+            <DashboardPinButton moduleId="audio" />
             <div className="chords-field chords-inline-field audio-speaker-gain-field">
               <span>Speaker Gain</span>
               <CustomSelect
