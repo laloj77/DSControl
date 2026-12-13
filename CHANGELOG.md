@@ -2,6 +2,14 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.3.9] - 2026-12-13
+
+### Changed
+- Painted the white DualSense zones in the *Button Remapping* SVGs with the controller card's Cosmic Red (`#9e1747` / `#750f33`), and turned the reassignment arrow green (`#39d77d`) when a button is remapped.
+- Redesigned all toggle switches as compact iPhone/iOS-style pill switches (`20×12 px`, green `#34c759` when active), including in *Trigger Lab*.
+- Compacted range sliders (`3px` track, `11×11 px` thumb, `max-width: 220px`) across the app, including *Audio Buffer Length*.
+- Removed the duplicate *Audio Path* card from the *Dashboard*.
+
 ## [v0.3.8] - 2026-12-12
 
 ### Changed
