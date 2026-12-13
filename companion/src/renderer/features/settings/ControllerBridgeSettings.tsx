@@ -140,13 +140,15 @@ export function ShortcutSettings({ model, actions, matchingSettingIds }: Setting
     />
     <SearchableSetting id="sleep-shortcut" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
-        label="Put controller to sleep with"
-        description={(
-          <ShortcutGlyphs
-            label="PlayStation Home and Triangle"
-            glyphs={[[[psHomeGlyphUrl, GLYPH_LABELS.home]], [[triangleGlyphUrl, GLYPH_LABELS.triangle]]]}
-          />
-        )}
+        label={(
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span>Put controller to sleep with</span>
+            <ShortcutGlyphs
+              label="PlayStation Home and Triangle"
+              glyphs={[[[psHomeGlyphUrl, GLYPH_LABELS.home]], [[triangleGlyphUrl, GLYPH_LABELS.triangle]]]}
+            />
+          </span>
+        ) as unknown as string}
         checked={settings.sleepKeybindEnabled}
         disabled={!model.connected || !model.support.sleepController || model.busy}
         unavailableReason={settingsUnsupportedMessage(model, model.support.sleepController)}
