@@ -256,13 +256,13 @@ export function ControllerAudioPage({
                 <div className="audio-compact-slider-row">
                   <button
                     type="button"
-                    className={`audio-mute-icon-btn ${snapshot.settings.micMuted ? 'muted' : ''}`}
-                    aria-label={snapshot.settings.micMuted ? 'Unmute microphone' : 'Mute microphone'}
-                    title={snapshot.settings.micMuted ? 'Unmute microphone' : 'Mute microphone'}
+                    className={`audio-mute-icon-btn ${snapshot.settings.micMuted || micVolumeValue === 0 ? 'muted' : ''}`}
+                    aria-label={snapshot.settings.micMuted || micVolumeValue === 0 ? 'Unmute microphone' : 'Mute microphone'}
+                    title={snapshot.settings.micMuted || micVolumeValue === 0 ? 'Unmute microphone' : 'Mute microphone'}
                     disabled={!connected || !duplexMicEnabled || pendingAction !== null}
                     onClick={toggleMicMute}
                   >
-                    {snapshot.settings.micMuted ? <MicOff size={15} /> : <Mic size={15} />}
+                    {snapshot.settings.micMuted || micVolumeValue === 0 ? <MicOff size={15} /> : <Mic size={15} />}
                   </button>
                   <div className="range-control audio-compact-range">
                     <input
@@ -278,7 +278,13 @@ export function ControllerAudioPage({
                         micVolumeEditingRef.current = true;
                         setMicVolumeDragging(true);
                       }}
-                      onChange={(event) => setMicVolumeValue(snapMicVolume(Number(event.currentTarget.value)))}
+                      onChange={(event) => {
+                        const next = snapMicVolume(Number(event.currentTarget.value));
+                        if (snapshot.settings.micMuted && next > 0) {
+                          void toggleMicMute();
+                        }
+                        setMicVolumeValue(next);
+                      }}
                       onPointerUp={() => {
                         setMicVolumeDragging(false);
                         void commitMicVolume();
