@@ -695,7 +695,7 @@
   padding-top: 4px;
 }
 
-.audio-gain-control.disabled {
+.audio-gain-control.disabled .audio-buffer-slider-row {
   opacity: 0.58;
 }
 
@@ -703,6 +703,10 @@
   padding-left: 0;
   font-size: var(--font-size-body);
   font-weight: 780;
+  color: #ffffff;
+}
+
+.audio-gain-header span {
   color: #ffffff;
 }
 
