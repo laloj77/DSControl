@@ -101,23 +101,6 @@ export function OverviewPage({
 
         <button className="overview-card" type="button" onClick={() => onOpenPage('audio')}>
           <div className="overview-card-title">
-            <span className="feature-icon overview-icon"><IconBinary size={26} /></span>
-            <h3>Audio Path</h3>
-          </div>
-          <div className="overview-fields">
-            <div>
-              <span>Route</span>
-              <strong className={connected ? 'success-value' : ''}>{status.audioRouteLabel}</strong>
-            </div>
-            <div>
-              <span>Status</span>
-              <strong>{status.audioPathStatus}</strong>
-            </div>
-          </div>
-        </button>
-
-        <button className="overview-card" type="button" onClick={() => onOpenPage('audio')}>
-          <div className="overview-card-title">
             <span className="feature-icon overview-icon"><Volume2 size={19} /></span>
             <h3>Audio</h3>
           </div>
