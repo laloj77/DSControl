@@ -212,11 +212,11 @@ export function OverviewPage({
             <>
               <div>
                 <span>L2</span>
-                <strong>{snapshot.settings.triggerEffects.left.mode}</strong>
+                <strong>{snapshot.settings.triggerEffects?.left?.mode ?? 'off'}</strong>
               </div>
               <div>
                 <span>R2</span>
-                <strong>{snapshot.settings.triggerEffects.right.mode}</strong>
+                <strong>{snapshot.settings.triggerEffects?.right?.mode ?? 'off'}</strong>
               </div>
             </>
           )
@@ -257,11 +257,11 @@ export function OverviewPage({
             <>
               <div>
                 <span>Left</span>
-                <strong>{`${snapshot.settings.stickDeadzones.left}%`}</strong>
+                <strong>{`${snapshot.settings.stickDeadzones?.left ?? 0}%`}</strong>
               </div>
               <div>
                 <span>Right</span>
-                <strong>{`${snapshot.settings.stickDeadzones.right}%`}</strong>
+                <strong>{`${snapshot.settings.stickDeadzones?.right ?? 0}%`}</strong>
               </div>
             </>
           )
