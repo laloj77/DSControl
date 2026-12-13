@@ -141,8 +141,7 @@ export function ShortcutSettings({ model, actions, matchingSettingIds }: Setting
     <SearchableSetting id="sleep-shortcut" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Sleep Shortcut"
-        description="Put the controller to sleep from the controller"
-        tooltip={(
+        description={(
           <span className="settings-shortcut-tooltip-copy">
             <span>Put controller to sleep with</span>
             <ShortcutGlyphs
