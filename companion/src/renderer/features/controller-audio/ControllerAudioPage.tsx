@@ -114,28 +114,6 @@ export function ControllerAudioPage({
       aria-hidden={!active}
     >
         {navigation}
-        <div className="feature-heading studio-feature-heading">
-          <div className="studio-heading-copy">
-            <button
-              type="button"
-              className={`feature-icon audio-enable-button icon-medium ${activeEnabled ? 'active' : ''}`}
-              aria-pressed={activeEnabled}
-              aria-label={showMicrophoneControl ? duplexMicLabel : headphones ? 'Enable controller headphones' : 'Enable controller speaker'}
-              title={showMicrophoneControl ? duplexMicLabel : headphones ? 'Enable controller headphones' : 'Enable controller speaker'}
-              disabled={activeToggleDisabled}
-              onClick={toggleActiveFeature}
-            >
-              {showMicrophoneControl ? <Mic size={20} /> : <OutputIcon size={20} />}
-            </button>
-            <div>
-              <h2>Audio</h2>
-              <p>{headphones ? 'Adjust controller headphones and microphone levels.' : 'Adjust controller speaker and microphone levels.'}</p>
-            </div>
-          </div>
-          <div className="audio-heading-actions">
-            <DashboardPinButton moduleId="audio" />
-          </div>
-        </div>
         <div className="feature-card-grid">
           <section className="feature-card preset-card">
             <div className="framed-slider audio-compact-sliders">
