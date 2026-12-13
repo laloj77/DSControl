@@ -327,77 +327,77 @@ export function ControllerAudioPage({
                 className={`audio-buffer-control ${audioBufferLengthControlDisabled ? 'disabled' : ''}`}
                 style={{ '--range-fill': `${audioBufferPercent(audioBufferLengthValue)}%` } as CSSProperties}
               >
-                <div className="audio-buffer-inline-row">
-                  <AudioHapticsConfigLabel
-                    id="audio-buffer-length-tooltip"
-                    label="Audio Buffer"
-                    tooltip="Sets the DualSense audio buffer value. Lower values reduce haptic delay but increase stutter risk; higher values improve speaker stability at the cost of latency."
-                    className="audio-buffer-title"
-                  />
-                  <div className="range-control audio-compact-range audio-buffer-range-control">
-                    <input
-                      type="range"
-                      min={AUDIO_BUFFER_LENGTH_MIN}
-                      max={AUDIO_BUFFER_LENGTH_MAX}
-                      step="1"
-                      value={audioBufferLengthValue}
-                      aria-label="Audio buffer length"
-                      aria-valuetext={`${audioBufferLengthValue}, ${audioBufferDelayLabel(audioBufferLengthValue)}, ${audioBufferZoneLabel(audioBufferLengthValue)}`}
-                      disabled={audioBufferLengthControlDisabled}
-                      onPointerDown={() => {
-                        audioBufferLengthEditingRef.current = true;
-                      }}
-                      onPointerCancel={() => void commitAudioBufferLength()}
-                      onChange={(event) => {
-                        audioBufferLengthEditingRef.current = true;
-                        setAudioBufferLengthValue(clampAudioBufferLength(Number(event.currentTarget.value)));
-                      }}
-                      onPointerUp={() => void commitAudioBufferLength()}
-                      onKeyDown={(event) => {
-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
-                          audioBufferLengthEditingRef.current = true;
-                        }
-                      }}
-                      onKeyUp={(event) => {
-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
-                          void commitAudioBufferLength();
-                        }
-                      }}
-                      onBlur={() => void commitAudioBufferLength()}
-                    />
-                  </div>
-                  <div className="audio-buffer-meta">
-                    <div className="audio-buffer-readout">
-                      <strong>{audioBufferLengthValue}</strong>
-                      <span>{audioBufferDelayLabel(audioBufferLengthValue)}</span>
-                    </div>
-                    <div
-                      className={`audio-buffer-status-icon ${audioBufferZoneTone(audioBufferLengthValue)}`}
-                      aria-label={audioBufferZoneLabel(audioBufferLengthValue)}
-                      aria-describedby="audio-buffer-zone-tooltip"
-                      tabIndex={0}
-                    >
-                      {audioBufferZoneTone(audioBufferLengthValue) === 'safe' && (
-                        <IconCircleCheck size={16} stroke={2.35} aria-hidden="true" />
-                      )}
-                      {audioBufferZoneTone(audioBufferLengthValue) === 'risky' && (
-                        <IconAlertTriangle size={16} stroke={2.35} aria-hidden="true" />
-                      )}
-                      {audioBufferZoneTone(audioBufferLengthValue) === 'stutter' && (
-                        <IconAlertHexagon size={16} stroke={2.35} aria-hidden="true" />
-                      )}
-                      <span
-                        id="audio-buffer-zone-tooltip"
-                        className="settings-shortcut-tooltip shortcut-glyph-tooltip audio-buffer-zone-tooltip"
-                        role="tooltip"
+                    <div className="audio-buffer-header">
+                      <AudioHapticsConfigLabel
+                        id="audio-buffer-length-tooltip"
+                        label="Audio Buffer"
+                        tooltip="Sets the DualSense audio buffer value. Lower values reduce haptic delay but increase stutter risk; higher values improve speaker stability at the cost of latency."
+                        className="audio-buffer-title"
+                      />
+                      <div className="audio-buffer-readout">
+                        <strong>{audioBufferLengthValue}</strong>
+                        <span>{audioBufferDelayLabel(audioBufferLengthValue)}</span>
+                      </div>
+                      <div
+                        className={`audio-buffer-status-icon ${audioBufferZoneTone(audioBufferLengthValue)}`}
+                        aria-label={audioBufferZoneLabel(audioBufferLengthValue)}
+                        aria-describedby="audio-buffer-zone-tooltip"
+                        tabIndex={0}
                       >
-                        {audioBufferZoneTooltip(audioBufferLengthValue)}
-                      </span>
+                        {audioBufferZoneTone(audioBufferLengthValue) === 'safe' && (
+                          <IconCircleCheck size={18} stroke={2.35} aria-hidden="true" />
+                        )}
+                        {audioBufferZoneTone(audioBufferLengthValue) === 'risky' && (
+                          <IconAlertTriangle size={18} stroke={2.35} aria-hidden="true" />
+                        )}
+                        {audioBufferZoneTone(audioBufferLengthValue) === 'stutter' && (
+                          <IconAlertHexagon size={18} stroke={2.35} aria-hidden="true" />
+                        )}
+                        <span
+                          id="audio-buffer-zone-tooltip"
+                          className="settings-shortcut-tooltip shortcut-glyph-tooltip audio-buffer-zone-tooltip"
+                          role="tooltip"
+                        >
+                          {audioBufferZoneTooltip(audioBufferLengthValue)}
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                    <label className="audio-slider-row audio-buffer-slider-row">
+                      <div className="range-control audio-buffer-range-control">
+                        <input
+                          type="range"
+                          min={AUDIO_BUFFER_LENGTH_MIN}
+                          max={AUDIO_BUFFER_LENGTH_MAX}
+                          step="1"
+                          value={audioBufferLengthValue}
+                          aria-label="Audio buffer length"
+                          aria-valuetext={`${audioBufferLengthValue}, ${audioBufferDelayLabel(audioBufferLengthValue)}, ${audioBufferZoneLabel(audioBufferLengthValue)}`}
+                          disabled={audioBufferLengthControlDisabled}
+                          onPointerDown={() => {
+                            audioBufferLengthEditingRef.current = true;
+                          }}
+                          onPointerCancel={() => void commitAudioBufferLength()}
+                          onChange={(event) => {
+                            audioBufferLengthEditingRef.current = true;
+                            setAudioBufferLengthValue(clampAudioBufferLength(Number(event.currentTarget.value)));
+                          }}
+                          onPointerUp={() => void commitAudioBufferLength()}
+                          onKeyDown={(event) => {
+                            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                              audioBufferLengthEditingRef.current = true;
+                            }
+                          }}
+                          onKeyUp={(event) => {
+                            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                              void commitAudioBufferLength();
+                            }
+                          }}
+                          onBlur={() => void commitAudioBufferLength()}
+                        />
+                      </div>
+                    </label>
                 </div>
               </div>
-            </div>
           </section>
           <section className="feature-card test-card">
             <div className="feature-card-title">
