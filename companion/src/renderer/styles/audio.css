@@ -718,3 +718,26 @@
   font-weight: var(--font-weight-strong);
   color: var(--text-secondary);
 }
+
+.audio-mic-testing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 34px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-strong);
+  color: #39d77d;
+}
+
+.audio-mic-testing-indicator .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #39d77d;
+  animation: audio-mic-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes audio-mic-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}

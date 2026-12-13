@@ -181,7 +181,7 @@ export function ControllerAudioPage({
                     className={`audio-test-icon-btn ${speakerTestLocked ? 'active' : ''}`}
                     aria-label={speakerTestLocked ? 'Stop Test' : (headphones ? 'Test Headphones' : 'Test Speaker')}
                     title={speakerTestLocked ? 'Stop Test' : (headphones ? 'Test Headphones' : 'Test Speaker')}
-                    disabled={!connected || !controllerControlsAvailable || (!speakerTestLocked && !snapshot.settings.speakerEnabled)}
+                    disabled={!connected || (!speakerTestLocked && (!controllerControlsAvailable || !snapshot.settings.speakerEnabled))}
                     onClick={speakerTestLocked ? () => setSpeakerTestLocked(false) : runTestSpeaker}
                   >
                     {speakerTestLocked ? <Stop size={14} /> : <Play size={14} />}
@@ -263,7 +263,7 @@ export function ControllerAudioPage({
                     className={`audio-test-icon-btn ${micTestLocked ? 'active' : ''}`}
                     aria-label={micTestLocked ? 'Stop Test' : 'Test Mic'}
                     title={micTestLocked ? 'Stop Test' : 'Test Mic'}
-                    disabled={!connected || !controllerControlsAvailable || (!micTestLocked && !duplexMicEnabled)}
+                    disabled={!connected || (!micTestLocked && (!controllerControlsAvailable || !duplexMicEnabled))}
                     onClick={micTestLocked ? stopMicLiveListen : runTestMic}
                   >
                     {micTestLocked ? <Stop size={14} /> : <Play size={14} />}
@@ -282,6 +282,12 @@ export function ControllerAudioPage({
                 </div>
                 {micVolumeDragging && (
                   <div className="audio-slider-live-percent">{micVolumeValue}%</div>
+                )}
+                {micTestLocked && (
+                  <div className="audio-mic-testing-indicator">
+                    <span className="dot" aria-hidden="true" />
+                    <span>Listening...</span>
+                  </div>
                 )}
               </div>
               <div
