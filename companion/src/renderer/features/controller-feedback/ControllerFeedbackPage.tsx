@@ -22,7 +22,7 @@ import {
   AUDIO_REACTIVE_HAPTICS_RESPONSE_OPTIONS
 } from '../audio-haptics-lab/model';
 import type { AudioHapticsLabController } from '../audio-haptics-lab/use-audio-haptics-lab-controller';
-import { HAPTICS_PRESETS, HAPTICS_STEP, snapHapticsValue } from './model';
+import { HAPTICS_STEP, snapHapticsValue } from './model';
 import type { ControllerFeedbackController } from './use-controller-feedback-controller';
 
 export interface ControllerFeedbackPageProps {
@@ -238,22 +238,6 @@ export function ControllerFeedbackPage({
                 </label>
               </div>
               <span className="audio-haptics-slider-spacer" aria-hidden="true" />
-              <div className="segmented-row">
-                {HAPTICS_PRESETS.map(([label, value]) => {
-                  const presetValue = snapHapticsValue(Number(value), hapticsSliderMax);
-                  return (
-                    <button
-                      key={label}
-                      type="button"
-                      className={hapticsValue === presetValue ? 'active' : ''}
-                      disabled={!connected || !snapshot.settings.hapticsEnabled || hapticsCommitPending}
-                      onClick={() => setHapticsPreset(presetValue)}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
               <div className="audio-haptics-routing-stack">
                 <label className="audio-haptics-source-field">
                   <CustomSelect
@@ -480,30 +464,6 @@ export function ControllerFeedbackPage({
                 </div>
                 <strong>{showClassicRumbleControl ? classicRumbleValue : hapticsValue}%</strong>
               </label>
-            </div>
-            <div className="segmented-row">
-              {HAPTICS_PRESETS.map(([label, value]) => {
-                const presetValue = snapHapticsValue(Number(value), hapticsSliderMax);
-                const currentValue = showClassicRumbleControl ? classicRumbleValue : hapticsValue;
-                return (
-                  <button
-                    key={label}
-                    type="button"
-                    className={currentValue === presetValue ? 'active' : ''}
-                    disabled={
-                      !connected
-                      || (showClassicRumbleControl ? !snapshot.settings.classicRumbleEnabled : !snapshot.settings.hapticsEnabled)
-                    }
-                    onClick={() => (
-                      showClassicRumbleControl
-                        ? setClassicRumblePreset(presetValue)
-                        : setHapticsPreset(presetValue)
-                    )}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
             </div>
             <div className="haptics-intensity-switches">
               {showClassicRumbleControl ? (

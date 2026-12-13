@@ -7,7 +7,6 @@ import { radialDeadzonePreview, stickPositionPercent } from './radial-deadzone-p
 import type { StickDeadzonesController } from './use-stick-deadzones-controller';
 import { DashboardPinButton } from '../overview/dashboard-pins';
 
-const RADIAL_DEADZONE_PRESETS = [0, 5, 10, 20] as const;
 const RADIAL_DEADZONE_TICKS = Array.from({ length: 11 }, (_, index) => index * 5);
 
 export interface StickDeadzonesPageProps {
@@ -115,23 +114,6 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                 </div>
                 <strong>{value}%</strong>
               </label>
-
-              <div className="segmented-row deadzone-presets" aria-label={`${label} deadzone presets`}>
-                {RADIAL_DEADZONE_PRESETS.map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    className={value === preset ? 'active' : ''}
-                    disabled={disabled}
-                    onClick={() => {
-                      controller.preview(side, preset);
-                      void controller.commit(side, preset);
-                    }}
-                  >
-                    {preset === 0 ? 'Off' : `${preset}%`}
-                  </button>
-                ))}
-              </div>
             </section>
           );
         })}

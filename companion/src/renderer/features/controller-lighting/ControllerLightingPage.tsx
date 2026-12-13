@@ -151,19 +151,6 @@ export function ControllerLightingPage({
                 <strong>{lightbarBrightnessValue}%</strong>
               </label>
             </div>
-            <div className="segmented-row">
-              {LIGHTBAR_PRESETS.map(([label, value]) => (
-                <button
-                  key={label}
-                  type="button"
-                  className={lightbarBrightnessValue === value ? 'active' : ''}
-                  disabled={!connected || !lightbarSupported || !snapshot.settings.lightbarEnabled}
-                  onClick={() => setLightbarPreset(value)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
           </section>
           <section className="feature-card behavior-card">
             <div className="feature-card-title">

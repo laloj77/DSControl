@@ -203,19 +203,6 @@ export function AdaptiveTriggersPage({
                 <strong>{triggerEffectIntensityValue}%</strong>
               </label>
             </div>
-            <div className="segmented-row">
-              {TRIGGER_EFFECT_PRESETS.map(([label, value]) => (
-                <button
-                  key={label}
-                  type="button"
-                  className={triggerEffectIntensityValue === value ? 'active' : ''}
-                  disabled={!connected || !adaptiveTriggersSupported || !snapshot.settings.adaptiveTriggersEnabled || pendingAction !== null}
-                  onClick={() => setTriggerIntensityPreset(Number(value))}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
           </section>
           <section className="feature-card test-card">
             <div className="feature-card-title">
