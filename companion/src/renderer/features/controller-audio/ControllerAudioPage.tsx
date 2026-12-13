@@ -207,13 +207,13 @@ export function ControllerAudioPage({
                 <div className="audio-compact-slider-row">
                   <button
                     type="button"
-                    className={`audio-mute-icon-btn ${snapshot.settings.micMuted || micVolumeValue === 0 ? 'muted' : ''}`}
-                    aria-label={snapshot.settings.micMuted || micVolumeValue === 0 ? 'Unmute microphone' : 'Mute microphone'}
-                    title={snapshot.settings.micMuted || micVolumeValue === 0 ? 'Unmute microphone' : 'Mute microphone'}
+                    className={`audio-mute-icon-btn ${duplexMicEnabled && (snapshot.settings.micMuted || micVolumeValue === 0) ? 'muted' : ''}`}
+                    aria-label={duplexMicEnabled && (snapshot.settings.micMuted || micVolumeValue === 0) ? 'Unmute microphone' : 'Mute microphone'}
+                    title={duplexMicEnabled && (snapshot.settings.micMuted || micVolumeValue === 0) ? 'Unmute microphone' : 'Mute microphone'}
                     disabled={!connected || !duplexMicEnabled || pendingAction !== null}
                     onClick={toggleMicMute}
                   >
-                    {snapshot.settings.micMuted || micVolumeValue === 0 ? <MicOff size={15} /> : <Mic size={15} />}
+                    {duplexMicEnabled && (snapshot.settings.micMuted || micVolumeValue === 0) ? <MicOff size={15} /> : <Mic size={15} />}
                   </button>
                   <div className="range-control audio-compact-range">
                     <input
@@ -221,9 +221,9 @@ export function ControllerAudioPage({
                       min="0"
                       max="100"
                       step={MIC_VOLUME_STEP}
-                      value={snapshot.settings.micMuted ? 0 : micVolumeValue}
+                      value={duplexMicEnabled && snapshot.settings.micMuted ? 0 : micVolumeValue}
                       disabled={!connected || !duplexMicEnabled || micVolumeCommitPending}
-                      style={{ '--range-fill': `${snapshot.settings.micMuted ? 0 : micVolumeValue}%` } as CSSProperties}
+                      style={{ '--range-fill': `${duplexMicEnabled && snapshot.settings.micMuted ? 0 : micVolumeValue}%` } as CSSProperties}
                       aria-label="Microphone level"
                       onPointerDown={() => {
                         micVolumeEditingRef.current = true;
