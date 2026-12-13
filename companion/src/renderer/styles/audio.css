@@ -743,7 +743,7 @@
 }
 
 .audio-page .feature-card-grid {
-  grid-template-columns: minmax(0, 420px);
+  grid-template-columns: minmax(0, 310px);
 }
 
 .audio-mic-level-bars {
