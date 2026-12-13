@@ -6,7 +6,7 @@ export const SETTINGS_CATEGORIES = [
   { id: 'system-tray', label: 'System Tray' },
   { id: 'appearance', label: 'Appearance' },
   { id: 'notifications', label: 'Notifications' },
-  { id: 'connection-power', label: 'Connection & Power' },
+  { id: 'connection-power', label: 'Power & Firmware' },
   { id: 'lights', label: 'Lights & Indicators' },
   { id: 'input', label: 'Shortcuts' },
   { id: 'pc-wake', label: 'Wake PC' },
@@ -18,7 +18,7 @@ export type SettingsCategoryId = typeof SETTINGS_CATEGORIES[number]['id'];
 
 export const SETTINGS_SECTIONS = [
   { id: 'general', label: 'General', categories: ['app', 'system-tray', 'appearance', 'notifications'] },
-  { id: 'connection-power', label: 'Connection & Power', categories: ['connection-power', 'maintenance'] },
+  { id: 'connection-power', label: 'Power & Firmware', categories: ['connection-power', 'maintenance'] },
   { id: 'lights', label: 'Lights & Indicators', categories: ['lights'] },
   { id: 'shortcuts', label: 'Shortcuts', categories: ['input'] },
   { id: 'pc-wake', label: 'Wake PC', categories: ['pc-wake'] }

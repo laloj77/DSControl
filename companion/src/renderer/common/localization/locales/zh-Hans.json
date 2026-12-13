@@ -149,7 +149,6 @@
     "Connected": "已连接",
     "Connected to power": "已接通电源",
     "Connection": "连接",
-    "Connection & Power": "连接与电源",
     "Consider supporting Kitsune Input": "考虑支持 Kitsune Input",
     "Considering Getting Kitsune Input?": "考虑入手 Kitsune Input 吗？",
     "Continue": "继续",
@@ -964,6 +963,8 @@
     "Functions": "功能",
     "Remove": "移除",
     "Pin to Dashboard": "固定到仪表板",
-    "Unpin from Dashboard": "从仪表板取消固定"
+    "Unpin from Dashboard": "从仪表板取消固定",
+    "Power & Firmware": "电源与固件",
+    "Connection & Power": "连接与电源"
   }
 }

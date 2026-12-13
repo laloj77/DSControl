@@ -149,7 +149,6 @@
     "Connected": "연결됨",
     "Connected to power": "전원에 연결됨",
     "Connection": "연결",
-    "Connection & Power": "연결 및 전원",
     "Consider supporting Kitsune Input": "Kitsune Input 후원을 고려해 주세요",
     "Considering Getting Kitsune Input?": "Kitsune Input을 고민하고 계신가요?",
     "Continue": "계속",
@@ -964,6 +963,8 @@
     "Functions": "기능",
     "Remove": "제거",
     "Pin to Dashboard": "대시보드에 고정",
-    "Unpin from Dashboard": "대시보드에서 고정 해제"
+    "Unpin from Dashboard": "대시보드에서 고정 해제",
+    "Power & Firmware": "전원 및 펌웨어",
+    "Connection & Power": "연결 및 전원"
   }
 }

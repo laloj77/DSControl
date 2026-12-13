@@ -149,7 +149,6 @@
     "Connected": "Conectado",
     "Connected to power": "Conectado à alimentação",
     "Connection": "Conexão",
-    "Connection & Power": "Conexão e energia",
     "Consider supporting Kitsune Input": "Considere apoiar o Kitsune Input",
     "Considering Getting Kitsune Input?": "Pensando em adquirir o Kitsune Input?",
     "Continue": "Continuar",
@@ -964,6 +963,8 @@
     "Functions": "Funções",
     "Remove": "Remover",
     "Pin to Dashboard": "Fixar no Dashboard",
-    "Unpin from Dashboard": "Desafixar do Dashboard"
+    "Unpin from Dashboard": "Desafixar do Dashboard",
+    "Power & Firmware": "Energia e Firmware",
+    "Connection & Power": "Conexão e energia"
   }
 }
