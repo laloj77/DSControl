@@ -18,7 +18,6 @@ import {
   IconReplace,
   IconRotateClockwise,
   IconSettings,
-  IconSparkles,
   IconTrash,
   IconViewfinder,
   IconVolume as Volume2,
@@ -49,6 +48,7 @@ import {
   useDashboardModules,
   type DashboardModuleId
 } from './dashboard-pins';
+import { IconHapticsController } from '../../common/icons/IconHapticsController';
 import { overviewStatus } from './model';
 import { OverviewRangeRow } from './OverviewRangeRow';
 import type { OverviewController } from './use-overview-controller';
@@ -179,7 +179,7 @@ export function OverviewPage({
       case 'haptics':
         return {
           target: 'haptics' as ControlTab,
-          icon: <IconSparkles size={18} />,
+          icon: <IconHapticsController size={18} />,
           title: 'Haptics',
           fields: (
             <>

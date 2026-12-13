@@ -5,9 +5,9 @@ import {
   IconDeviceMobileVibration as Vibrate,
   IconFlame,
   IconPlayerPlay as Play,
-  IconSparkles as Sparkles,
   IconTestPipe
 } from '@tabler/icons-react';
+import { IconHapticsController as Sparkles } from '../../common/icons/IconHapticsController';
 import type { BridgeSnapshot } from '@shared/types';
 import { AudioHapticsConfigLabel } from '../../common/AudioHapticsConfigLabel';
 import { sliderTickClass } from '../../common/slider-ticks';

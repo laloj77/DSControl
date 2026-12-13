@@ -10,11 +10,11 @@ import {
   IconLayoutDashboard,
   IconReplace,
   IconSettings,
-  IconSparkles,
   IconTool,
   IconViewfinder,
   IconVolume
 } from '@tabler/icons-react';
+import { IconHapticsController } from '../../common/icons/IconHapticsController';
 import dualsenseNavIcon from '../../assets/dualsense-nav-icon.png';
 
 export type ControlTab =
@@ -53,7 +53,7 @@ export const CONTROL_TAB_DEFINITIONS = {
   devices: { id: 'devices', label: 'Devices', Icon: IconBluetooth },
   dualsense: { id: 'dualsense', label: 'DualSense', Icon: IconDeviceGamepad2 },
   audio: { id: 'audio', label: 'Audio', Icon: IconVolume },
-  haptics: { id: 'haptics', label: 'Haptics', Icon: IconSparkles },
+  haptics: { id: 'haptics', label: 'Haptics', Icon: IconHapticsController as TablerIcon },
   'audio-haptics': { id: 'audio-haptics', label: 'Audio Haptics', Icon: IconDeviceAudioTape },
   triggers: { id: 'triggers', label: 'Adaptive Triggers', Icon: IconDeviceGamepad2 },
   'trigger-lab': { id: 'trigger-lab', label: 'Trigger Lab', Icon: IconFlask2 },

@@ -1,9 +1,10 @@
-import { type TablerIcon, IconBulb, IconDeviceGamepad2, IconSparkles, IconVolume } from '@tabler/icons-react';
+import { type TablerIcon, IconBulb, IconDeviceGamepad2, IconVolume } from '@tabler/icons-react';
+import { IconHapticsController } from '../../common/icons/IconHapticsController';
 import type { DualSenseSection } from './control-tabs';
 
 const SECTIONS: readonly { id: DualSenseSection; label: string; Icon: TablerIcon }[] = [
   { id: 'audio', label: 'Audio', Icon: IconVolume },
-  { id: 'haptics', label: 'Haptics', Icon: IconSparkles },
+  { id: 'haptics', label: 'Haptics', Icon: IconHapticsController as TablerIcon },
   { id: 'triggers', label: 'Triggers', Icon: IconDeviceGamepad2 },
   { id: 'lighting', label: 'Lighting', Icon: IconBulb }
 ];
