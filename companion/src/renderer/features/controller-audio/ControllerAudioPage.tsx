@@ -323,26 +323,10 @@ export function ControllerAudioPage({
                   <div className="audio-slider-live-percent">{micVolumeValue}%</div>
                 )}
               </div>
-            </div>
-            {showMicrophoneControl ? (
-              <div className="mic-option-grid">
-                <button
-                  type="button"
-                  className={snapshot.settings.micMuted ? 'active danger' : ''}
-                  aria-pressed={snapshot.settings.micMuted}
-                  disabled={!connected || !duplexMicEnabled || pendingAction !== null}
-                  onClick={toggleMicMute}
-                >
-                  <VolumeX size={15} />
-                  Mute
-                </button>
-              </div>
-            ) : (
-              <div className="audio-secondary-controls">
-                <div
-                  className={`audio-buffer-control framed-slider ${audioBufferLengthControlDisabled ? 'disabled' : ''}`}
-                  style={{ '--range-fill': `${audioBufferPercent(audioBufferLengthValue)}%` } as CSSProperties}
-                  >
+              <div
+                className={`audio-buffer-control ${audioBufferLengthControlDisabled ? 'disabled' : ''}`}
+                style={{ '--range-fill': `${audioBufferPercent(audioBufferLengthValue)}%` } as CSSProperties}
+              >
                     <div className="audio-buffer-header">
                       <AudioHapticsConfigLabel
                         id="audio-buffer-length-tooltip"
@@ -412,9 +396,8 @@ export function ControllerAudioPage({
                         />
                       </div>
                     </label>
-                  </div>
                 </div>
-            )}
+              </div>
           </section>
           <section className="feature-card test-card">
             <div className="feature-card-title">
