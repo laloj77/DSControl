@@ -13,8 +13,10 @@ type TrayIconColor = Readonly<{
 }>;
 
 const SHADOW: TrayIconColor = { red: 0, green: 0, blue: 0, alpha: 180 };
-const DISCHARGING: TrayIconColor = { red: 245, green: 248, blue: 255, alpha: 255 };
-const EXTERNAL_POWER: TrayIconColor = { red: 57, green: 215, blue: 125, alpha: 255 };
+const CHARGING: TrayIconColor = { red: 59, green: 158, blue: 255, alpha: 255 };
+const HIGH_BATTERY: TrayIconColor = { red: 57, green: 215, blue: 125, alpha: 255 };
+const MEDIUM_BATTERY: TrayIconColor = { red: 245, green: 200, blue: 24, alpha: 255 };
+const LOW_BATTERY: TrayIconColor = { red: 239, green: 68, blue: 68, alpha: 255 };
 const DISCONNECTED: TrayIconColor = { red: 175, green: 182, blue: 196, alpha: 255 };
 
 const DIGIT_SEGMENTS: Record<string, string> = {
@@ -23,12 +25,20 @@ const DIGIT_SEGMENTS: Record<string, string> = {
   '-': 'g'
 };
 
-/** The battery percentage (0-100), white on battery and green on external power. */
+function batteryColorFor(percent: number, powered: boolean): TrayIconColor {
+  if (powered) return CHARGING;
+  if (percent <= 20) return LOW_BATTERY;
+  if (percent <= 49) return MEDIUM_BATTERY;
+  return HIGH_BATTERY;
+}
+
+/** The battery percentage (0-100) with 5-state color coding. */
 export function createTrayBatteryIconBuffer(percent: number, powered: boolean): Buffer {
   const buffer = Buffer.alloc(TRAY_BATTERY_ICON_SIZE * TRAY_BATTERY_ICON_SIZE * 4);
-  const text = String(Math.max(0, Math.min(100, Math.round(percent))));
+  const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+  const text = String(clamped);
   drawDigitalNumber(buffer, text, SHADOW, 1);
-  drawDigitalNumber(buffer, text, powered ? EXTERNAL_POWER : DISCHARGING);
+  drawDigitalNumber(buffer, text, batteryColorFor(clamped, powered));
   return buffer;
 }
 
