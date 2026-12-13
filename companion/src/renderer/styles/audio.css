@@ -748,17 +748,17 @@
 
 .audio-mic-level-bars {
   display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: 14px;
-  margin-left: 4px;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 16px;
+  margin-left: 6px;
 }
 
 .audio-mic-level-bar {
-  width: 2.5px;
-  height: 100%;
+  display: block;
+  width: 3px;
+  height: 3px;
   border-radius: 999px;
   background: #39d77d;
-  transform-origin: center;
-  transition: transform 60ms linear;
+  transition: height 55ms ease-out;
 }

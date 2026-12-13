@@ -60,6 +60,7 @@ export async function findBridgeAudioInputIdOnce(): Promise<string | null> {
     const inputs = devices.filter((device) => (
       device.kind === 'audioinput'
       && isBridgeAudioDeviceLabel(device.label)
+      && !/raw\s*pcm/i.test(device.label)
       && device.deviceId
       && device.deviceId !== 'default'
       && device.deviceId !== 'communications'
@@ -282,8 +283,71 @@ let micListenResolve: (() => void) | null = null;
 let micListenRaf: number | null = null;
 let micListenContext: AudioContext | null = null;
 let micListenMeterStream: MediaStream | null = null;
+let micListenReader: ReadableStreamDefaultReader<unknown> | null = null;
+
+type RawAudioDataFrame = {
+  readonly format?: string | null;
+  readonly allocationSize: (options: { planeIndex: number }) => number;
+  readonly copyTo: (destination: BufferSource, options: { planeIndex: number }) => void;
+  readonly close: () => void;
+};
+
+type TrackProcessorCtor = new (init: { track: MediaStreamTrack }) => {
+  readonly readable: ReadableStream<RawAudioDataFrame>;
+};
+
+function extractAudioDataLevel(audioData: RawAudioDataFrame): number {
+  const byteLength = audioData.allocationSize({ planeIndex: 0 });
+  if (byteLength <= 0) return 0;
+  const buffer = new ArrayBuffer(byteLength);
+  audioData.copyTo(buffer, { planeIndex: 0 });
+  const fmt = audioData.format ?? 'f32';
+  let sumSquares = 0;
+  let peak = 0;
+  let count = 0;
+  if (fmt.startsWith('f32')) {
+    const view = new Float32Array(buffer);
+    count = view.length;
+    for (let i = 0; i < count; i += 1) {
+      const s = Math.abs(view[i]);
+      sumSquares += s * s;
+      if (s > peak) peak = s;
+    }
+  } else if (fmt.startsWith('s16')) {
+    const view = new Int16Array(buffer);
+    count = view.length;
+    for (let i = 0; i < count; i += 1) {
+      const s = Math.abs(view[i]) / 32768;
+      sumSquares += s * s;
+      if (s > peak) peak = s;
+    }
+  } else if (fmt.startsWith('s32')) {
+    const view = new Int32Array(buffer);
+    count = view.length;
+    for (let i = 0; i < count; i += 1) {
+      const s = Math.abs(view[i]) / 2147483648;
+      sumSquares += s * s;
+      if (s > peak) peak = s;
+    }
+  } else if (fmt.startsWith('u8')) {
+    const view = new Uint8Array(buffer);
+    count = view.length;
+    for (let i = 0; i < count; i += 1) {
+      const s = Math.abs(view[i] - 128) / 128;
+      sumSquares += s * s;
+      if (s > peak) peak = s;
+    }
+  }
+  if (count === 0) return 0;
+  const rms = Math.sqrt(sumSquares / count);
+  return Math.min(1, Math.max(Math.pow(rms * 18, 0.55), Math.pow(peak * 8, 0.65)));
+}
 
 export function stopMicLiveListen(): void {
+  if (micListenReader) {
+    void micListenReader.cancel().catch(() => {});
+    micListenReader = null;
+  }
   if (micListenRaf !== null) {
     window.cancelAnimationFrame(micListenRaf);
     micListenRaf = null;
@@ -351,51 +415,85 @@ export async function playMicLiveListen(durationMs: number, onLevel?: (level: nu
     throw error;
   }
 
-  if (onLevel && typeof AudioContext !== 'undefined') {
-    try {
-      const ctx = new AudioContext();
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
+  if (onLevel) {
+    const meterStream = stream.clone();
+    micListenMeterStream = meterStream;
+    const meterTrack = meterStream.getAudioTracks()[0];
+    const Processor = (globalThis as unknown as { MediaStreamTrackProcessor?: TrackProcessorCtor }).MediaStreamTrackProcessor;
+
+    if (meterTrack && typeof Processor === 'function') {
+      try {
+        const processor = new Processor({ track: meterTrack });
+        const reader = processor.readable.getReader();
+        micListenReader = reader as ReadableStreamDefaultReader<unknown>;
+        let smoothed = 0;
+        let lastEmitMs = 0;
+        void (async () => {
+          try {
+            while (micListenReader === (reader as unknown)) {
+              const { value, done } = await reader.read();
+              if (done || !value) break;
+              let raw = 0;
+              try {
+                raw = extractAudioDataLevel(value);
+              } finally {
+                value.close();
+              }
+              smoothed = raw > smoothed ? raw : smoothed * 0.78 + raw * 0.22;
+              const now = performance.now();
+              if (now - lastEmitMs >= 32) {
+                lastEmitMs = now;
+                onLevel(smoothed);
+              }
+            }
+          } catch {
+            // Reader cancelled or stream ended.
+          }
+        })();
+      } catch {
+        // Fall through to AudioContext if MediaStreamTrackProcessor failed.
       }
-      micListenContext = ctx;
-      const meterStream = stream.clone();
-      micListenMeterStream = meterStream;
-      const source = ctx.createMediaStreamSource(meterStream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 256;
-      analyser.smoothingTimeConstant = 0.4;
-      const silentGain = ctx.createGain();
-      silentGain.gain.value = 0;
-      source.connect(analyser);
-      analyser.connect(silentGain);
-      silentGain.connect(ctx.destination);
-      const timeData = new Float32Array(analyser.fftSize);
-      const freqData = new Uint8Array(analyser.frequencyBinCount);
-      const tick = () => {
-        if (!micListenContext) return;
-        analyser.getFloatTimeDomainData(timeData);
-        analyser.getByteFrequencyData(freqData);
-        let sumSquares = 0;
-        let peak = 0;
-        for (let i = 0; i < timeData.length; i += 1) {
-          const sample = timeData[i];
-          sumSquares += sample * sample;
-          const abs = Math.abs(sample);
-          if (abs > peak) peak = abs;
+    }
+
+    if (!micListenReader && meterTrack && typeof AudioContext !== 'undefined') {
+      try {
+        const trackSampleRate = meterTrack.getSettings?.().sampleRate;
+        const ctx = trackSampleRate ? new AudioContext({ sampleRate: trackSampleRate }) : new AudioContext();
+        if (ctx.state === 'suspended') {
+          await ctx.resume();
         }
-        let freqAvg = 0;
-        for (let i = 0; i < freqData.length; i += 1) {
-          freqAvg += freqData[i];
-        }
-        freqAvg = freqAvg / (freqData.length * 255);
-        const rms = Math.sqrt(sumSquares / timeData.length);
-        const level = Math.max(Math.pow(rms * 14, 0.7), peak * 6, freqAvg * 4);
-        onLevel(Math.min(1, level));
+        micListenContext = ctx;
+        const source = ctx.createMediaStreamSource(meterStream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.35;
+        const silentGain = ctx.createGain();
+        silentGain.gain.value = 0;
+        source.connect(analyser);
+        analyser.connect(silentGain);
+        silentGain.connect(ctx.destination);
+        const timeData = new Float32Array(analyser.fftSize);
+        let smoothed = 0;
+        const tick = () => {
+          if (!micListenContext) return;
+          analyser.getFloatTimeDomainData(timeData);
+          let sumSquares = 0;
+          let peak = 0;
+          for (let i = 0; i < timeData.length; i += 1) {
+            const sample = Math.abs(timeData[i]);
+            sumSquares += sample * sample;
+            if (sample > peak) peak = sample;
+          }
+          const rms = Math.sqrt(sumSquares / timeData.length);
+          const raw = Math.min(1, Math.max(Math.pow(rms * 18, 0.55), Math.pow(peak * 8, 0.65)));
+          smoothed = raw > smoothed ? raw : smoothed * 0.78 + raw * 0.22;
+          onLevel(smoothed);
+          micListenRaf = window.requestAnimationFrame(tick);
+        };
         micListenRaf = window.requestAnimationFrame(tick);
-      };
-      micListenRaf = window.requestAnimationFrame(tick);
-    } catch {
-      // Ignore analyser setup failures; audio playback still works.
+      } catch {
+        // Ignore analyser setup failures; audio playback still works.
+      }
     }
   }
 

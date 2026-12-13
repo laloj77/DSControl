@@ -289,11 +289,11 @@ export function ControllerAudioPage({
                     <span className="dot" aria-hidden="true" />
                     <span>Listening...</span>
                     <span className="audio-mic-level-bars" aria-hidden="true">
-                      {[0.55, 0.85, 1, 0.75, 0.45].map((weight, index) => (
+                      {[0.45, 0.75, 1, 0.9, 0.65, 0.4].map((weight, index) => (
                         <span
                           key={index}
                           className="audio-mic-level-bar"
-                          style={{ transform: `scaleY(${Math.max(0.18, Math.min(1, micLiveLevel * weight * 1.25))})` }}
+                          style={{ height: `${Math.round(3 + Math.min(1, micLiveLevel * weight * 1.2) * 13)}px` }}
                         />
                       ))}
                     </span>

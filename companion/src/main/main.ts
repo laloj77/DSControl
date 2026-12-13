@@ -383,6 +383,10 @@ function createWindow(uiScalePercent: UiScalePercent): BrowserWindow {
   });
 
   // Clipboard writes back the Copy buttons (Last Restart); reads stay denied.
+  window.webContents.session.setPermissionCheckHandler((webContents, permission) => (
+    webContents === window.webContents
+    && (permission === 'media' || (permission as string) === 'speaker-selection')
+  ));
   window.webContents.session.setPermissionRequestHandler((webContents, permission, callback) => {
     callback(
       webContents === window.webContents

@@ -34,11 +34,23 @@ export function bridgeAudioOutputLabelScore(rawLabel: string): number {
 export function bridgeAudioInputLabelScore(rawLabel: string): number {
   const label = normalizeAudioDeviceLabel(rawLabel);
   let score = 1;
+  if (label.includes('raw pcm')) score -= 100;
+  if (/\bline\b|\bl[íi]nea\b/.test(label)) score -= 20;
   if (label.includes('dualsense') || label.includes('dual sense')) score += 4;
   if (label.includes('wireless controller')) score += 3;
   if (label.includes('xbox 360 controller for windows')) score += 4;
-  if (label.includes('microphone') || label.includes('mic')) score += 2;
-  if (label.includes('speaker') || label.includes('headphone')) score -= 4;
+  if (
+    label.includes('microphone')
+    || label.includes('mic')
+    || label.includes('headset')
+    || label.includes('auriculares')
+    || label.includes('mikrofon')
+    || label.includes('마이크')
+    || label.includes('麦克风')
+  ) {
+    score += 3;
+  }
+  if (label.includes('speaker') || label.includes('altavoces') || label.includes('headphone')) score -= 4;
   if (label.includes('ds5') || label.includes('bridge')) score += 1;
   return score;
 }
