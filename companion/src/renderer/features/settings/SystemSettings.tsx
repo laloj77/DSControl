@@ -9,7 +9,6 @@ import {
 import { KITSUNE_INPUT_PURCHASE_URL, KITSUNE_INPUT_URL, KitsuneInputSupportCard } from '../kitsune-promotion';
 import { SearchableSetting, type SettingsCategoryProps } from './SettingsCategoryContentSupport';
 import { ToggleRow } from './SettingsToggleRow';
-import { LastRestartRow } from './LastRestartRow';
 
 export const DS5_BRIDGE_GITHUB_URL = 'https://github.com/laloj77/DSControl';
 export const DS5_BRIDGE_DISCORD_URL = 'https://discord.gg/By5jhh73wr';
@@ -62,11 +61,6 @@ export function FirmwareSettings({ model, actions, matchingSettingIds }: Setting
         <span className="pico-firmware-message bad" role="alert">{model.picoFirmware.error}</span>
       ) : null}
     </SearchableSetting>
-    {model.bridgeHealth.resetEvidence ? (
-      <SearchableSetting id="last-restart" matchingSettingIds={matchingSettingIds}>
-        <LastRestartRow evidence={model.bridgeHealth.resetEvidence} firmwareVersion={model.bridgeHealth.firmwareVersion} />
-      </SearchableSetting>
-    ) : null}
   </>;
 }
 
