@@ -351,21 +351,28 @@ export async function playMicLiveListen(durationMs: number, onLevel?: (level: nu
   if (onLevel && typeof AudioContext !== 'undefined') {
     try {
       const ctx = new AudioContext();
+      if (ctx.state === 'suspended') {
+        await ctx.resume();
+      }
       micListenContext = ctx;
       const source = ctx.createMediaStreamSource(stream);
       const analyser = ctx.createAnalyser();
-      analyser.fftSize = 128;
+      analyser.fftSize = 256;
+      const silentGain = ctx.createGain();
+      silentGain.gain.value = 0;
       source.connect(analyser);
-      const data = new Uint8Array(analyser.fftSize);
+      analyser.connect(silentGain);
+      silentGain.connect(ctx.destination);
+      const data = new Float32Array(analyser.fftSize);
       const tick = () => {
         if (!micListenContext) return;
-        analyser.getByteTimeDomainData(data);
-        let peak = 0;
+        analyser.getFloatTimeDomainData(data);
+        let sumSquares = 0;
         for (let i = 0; i < data.length; i += 1) {
-          const v = Math.abs(data[i] - 128) / 128;
-          if (v > peak) peak = v;
+          sumSquares += data[i] * data[i];
         }
-        onLevel(Math.min(1, peak * 2.5));
+        const rms = Math.sqrt(sumSquares / data.length);
+        onLevel(Math.min(1, Math.pow(rms * 10, 0.75)));
         micListenRaf = window.requestAnimationFrame(tick);
       };
       micListenRaf = window.requestAnimationFrame(tick);
