@@ -958,6 +958,13 @@
     "{{0}}h {{1}}m": "{{0}} 小时 {{1}} 分钟",
     "{{0}}s left": "剩余 {{0}} 秒",
     "· USB direct": "· USB 直连",
-    "Battery": "电池"
+    "Battery": "电池",
+    "Add module": "添加模块",
+    "Done": "完成",
+    "Edit": "编辑",
+    "Functions": "功能",
+    "Move left": "向左移动",
+    "Move right": "向右移动",
+    "Remove": "移除"
   }
 }

@@ -958,6 +958,13 @@
     "{{0}}h {{1}}m": "{{0}} h {{1}} min",
     "{{0}}s left": "Quedan {{0}} s",
     "· USB direct": "· USB directo",
-    "Battery": "Batería"
+    "Battery": "Batería",
+    "Add module": "Añadir módulo",
+    "Done": "Listo",
+    "Edit": "Editar",
+    "Functions": "Funciones",
+    "Move left": "Mover a la izquierda",
+    "Move right": "Mover a la derecha",
+    "Remove": "Eliminar"
   }
 }

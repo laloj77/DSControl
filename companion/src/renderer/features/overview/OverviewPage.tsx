@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import {
   IconActivity as Activity,
   IconAdjustmentsSpark,
@@ -8,8 +8,22 @@ import {
   IconBluetooth,
   IconBolt as Zap,
   IconBrandXbox,
+  IconBulb,
+  IconCheck,
+  IconChevronLeft,
+  IconChevronRight,
   IconDeviceGamepad2,
+  IconDeviceGamepad3,
+  IconGripVertical,
+  IconPencil,
+  IconPlus,
+  IconReplace,
+  IconRotateClockwise,
+  IconSettings,
+  IconSparkles,
+  IconViewfinder,
   IconVolume as Volume2,
+  IconX,
   IconZzz
 } from '@tabler/icons-react';
 import type { BridgeSnapshot } from '@shared/types';
@@ -50,6 +64,48 @@ export interface OverviewPageProps {
   readonly onNotificationFocusRequest: (target: ShellNotificationFocusTarget) => void;
 }
 
+type DashboardModuleId =
+  | 'connection'
+  | 'audio'
+  | 'wireless'
+  | 'haptics'
+  | 'triggers'
+  | 'lighting'
+  | 'deadzones'
+  | 'remapping'
+  | 'chords'
+  | 'settings';
+
+const DEFAULT_DASHBOARD_MODULES: readonly DashboardModuleId[] = ['connection', 'audio', 'wireless'];
+const DASHBOARD_STORAGE_KEY = 'dscontrol.dashboard.modules.v1';
+const ALL_DASHBOARD_MODULES: readonly { readonly id: DashboardModuleId; readonly label: string }[] = [
+  { id: 'connection', label: 'Connection' },
+  { id: 'audio', label: 'Audio' },
+  { id: 'wireless', label: 'Wireless' },
+  { id: 'haptics', label: 'Haptics' },
+  { id: 'triggers', label: 'Adaptive Triggers' },
+  { id: 'lighting', label: 'Lighting' },
+  { id: 'deadzones', label: 'Stick Deadzones' },
+  { id: 'remapping', label: 'Button Remapping' },
+  { id: 'chords', label: 'Chords' },
+  { id: 'settings', label: 'Settings' }
+];
+
+function loadDashboardModules(): DashboardModuleId[] {
+  try {
+    const raw = window.localStorage.getItem(DASHBOARD_STORAGE_KEY);
+    if (!raw) return [...DEFAULT_DASHBOARD_MODULES];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [...DEFAULT_DASHBOARD_MODULES];
+    const valid = parsed.filter((id): id is DashboardModuleId =>
+      ALL_DASHBOARD_MODULES.some((m) => m.id === id)
+    );
+    return valid.length > 0 ? valid : [...DEFAULT_DASHBOARD_MODULES];
+  } catch {
+    return [...DEFAULT_DASHBOARD_MODULES];
+  }
+}
+
 /** Status cards, quick actions and sliders, and the active settings summary. */
 export function OverviewPage({
   active,
@@ -71,70 +127,358 @@ export function OverviewPage({
   const lightbarSupported = Boolean(snapshot.status?.firmwareFlags.lightbarControl);
   const lightbarSliderMax = controllerPowerSavingActive ? CONTROLLER_POWER_SAVING_CAP_PERCENT : 100;
 
+  const [modules, setModules] = useState<DashboardModuleId[]>(loadDashboardModules);
+  const [editing, setEditing] = useState(false);
+  const [draggedId, setDraggedId] = useState<DashboardModuleId | null>(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(DASHBOARD_STORAGE_KEY, JSON.stringify(modules));
+    } catch {
+      // Ignore storage errors in restricted contexts.
+    }
+  }, [modules]);
+
+  const moveModule = (index: number, delta: -1 | 1) => {
+    const nextIndex = index + delta;
+    if (nextIndex < 0 || nextIndex >= modules.length) return;
+    setModules((prev) => {
+      const copy = [...prev];
+      const [item] = copy.splice(index, 1);
+      copy.splice(nextIndex, 0, item);
+      return copy;
+    });
+  };
+
+  const removeModule = (id: DashboardModuleId) => {
+    setModules((prev) => prev.filter((item) => item !== id));
+  };
+
+  const addModule = (id: DashboardModuleId) => {
+    setModules((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  };
+
+  const handleDropOn = (targetId: DashboardModuleId) => {
+    if (!draggedId || draggedId === targetId) return;
+    setModules((prev) => {
+      const from = prev.indexOf(draggedId);
+      const to = prev.indexOf(targetId);
+      if (from === -1 || to === -1) return prev;
+      const copy = [...prev];
+      const [item] = copy.splice(from, 1);
+      copy.splice(to, 0, item);
+      return copy;
+    });
+    setDraggedId(null);
+  };
+
+  const availableToAdd = ALL_DASHBOARD_MODULES.filter((m) => !modules.includes(m.id));
+
+  const renderModuleCard = (id: DashboardModuleId) => {
+    switch (id) {
+      case 'connection':
+        return {
+          target: 'system' as ControlTab,
+          icon: <Activity size={18} />,
+          title: 'Connection',
+          fields: (
+            <>
+              <div>
+                <span>USB</span>
+                <strong className={status.connectionStatus === 'Stable' ? 'success-value' : ''}>
+                  {status.connectionStatus}
+                </strong>
+              </div>
+              <div>
+                <span>Polling Rate</span>
+                <strong>{status.pollingRateLabel}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'audio':
+        return {
+          target: 'audio' as ControlTab,
+          icon: <Volume2 size={18} />,
+          title: 'Audio',
+          fields: (
+            <>
+              <div>
+                <span>Route</span>
+                <strong>{status.audioOutputLabel}</strong>
+              </div>
+              <div>
+                <span>Volume</span>
+                <strong>{`${audio.speakerVolumeValue}%`}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'wireless':
+        return {
+          target: 'system' as ControlTab,
+          icon: <IconBluetooth size={18} />,
+          title: 'Wireless',
+          fields: (
+            <>
+              <div>
+                <span>Signal</span>
+                <strong className={`signal-value ${status.signalTone}`} title={status.signalTitle}>
+                  {status.signalLabel}
+                </strong>
+              </div>
+              <div>
+                <span>Firmware</span>
+                <strong>{status.firmwareLabel}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'haptics':
+        return {
+          target: 'haptics' as ControlTab,
+          icon: <IconSparkles size={18} />,
+          title: 'Haptics',
+          fields: (
+            <>
+              <div>
+                <span>Status</span>
+                <strong>{snapshot.settings.hapticsEnabled ? 'On' : 'Off'}</strong>
+              </div>
+              <div>
+                <span>Intensity</span>
+                <strong>{`${feedback.hapticsValue}%`}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'triggers':
+        return {
+          target: 'triggers' as ControlTab,
+          icon: <IconDeviceGamepad2 size={18} />,
+          title: 'Adaptive Triggers',
+          fields: (
+            <>
+              <div>
+                <span>L2</span>
+                <strong>{snapshot.settings.triggerEffects.left.mode}</strong>
+              </div>
+              <div>
+                <span>R2</span>
+                <strong>{snapshot.settings.triggerEffects.right.mode}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'lighting':
+        return {
+          target: 'lighting' as ControlTab,
+          icon: <IconBulb size={18} />,
+          title: 'Lighting',
+          fields: (
+            <>
+              <div>
+                <span>Brightness</span>
+                <strong>{`${lighting.brightnessValue}%`}</strong>
+              </div>
+              <div>
+                <span>Player LEDs</span>
+                <strong>{snapshot.settings.playerSlotLedEnabled ? 'On' : 'Off'}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'deadzones':
+        return {
+          target: 'deadzones' as ControlTab,
+          icon: <IconViewfinder size={18} />,
+          title: 'Stick Deadzones',
+          fields: (
+            <>
+              <div>
+                <span>Left</span>
+                <strong>{`${snapshot.settings.stickDeadzones.left}%`}</strong>
+              </div>
+              <div>
+                <span>Right</span>
+                <strong>{`${snapshot.settings.stickDeadzones.right}%`}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'remapping':
+        return {
+          target: 'remapping' as ControlTab,
+          icon: <IconDeviceGamepad3 size={18} />,
+          title: 'Button Remapping',
+          fields: (
+            <>
+              <div>
+                <span>Profile</span>
+                <strong>{snapshot.settings.activeButtonRemappingProfileId ? 'Custom' : 'Default'}</strong>
+              </div>
+              <div>
+                <span>Status</span>
+                <strong>{snapshot.settings.buttonRemappingEnabled ? 'On' : 'Off'}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'chords':
+        return {
+          target: 'chords' as ControlTab,
+          icon: <IconReplace size={18} />,
+          title: 'Chords',
+          fields: (
+            <>
+              <div>
+                <span>Functions</span>
+                <strong>{String(snapshot.settings.chordFunctions.length)}</strong>
+              </div>
+              <div>
+                <span>Status</span>
+                <strong>{snapshot.settings.chordsEnabled ? 'On' : 'Off'}</strong>
+              </div>
+            </>
+          )
+        };
+      case 'settings':
+        return {
+          target: 'settings' as ControlTab,
+          icon: <IconSettings size={18} />,
+          title: 'Settings',
+          fields: (
+            <>
+              <div>
+                <span>Language</span>
+                <strong>{snapshot.settings.language.toUpperCase()}</strong>
+              </div>
+              <div>
+                <span>Theme</span>
+                <strong>{snapshot.settings.themeMode}</strong>
+              </div>
+            </>
+          )
+        };
+    }
+  };
+
   return (
     <div
-      className={`control-page overview-page ${active ? 'active' : ''}`}
+      className={`control-page overview-page ${active ? 'active' : ''} ${editing ? 'editing' : ''}`}
       role="tabpanel"
       id="control-panel-overview"
       aria-labelledby="control-tab-overview"
       aria-hidden={!active}
     >
-      <div className="overview-card-grid">
-        <button className="overview-card" type="button" onClick={() => onOpenPage('system')}>
-          <div className="overview-card-title">
-            <span className="feature-icon overview-icon"><Activity size={19} /></span>
-            <h3>Connection</h3>
-          </div>
-          <div className="overview-fields">
-            <div>
-              <span>USB</span>
-              <strong className={status.connectionStatus === 'Stable' ? 'success-value' : ''}>
-                {status.connectionStatus}
-              </strong>
-            </div>
-            <div>
-              <span>Polling Rate</span>
-              <strong>{status.pollingRateLabel}</strong>
-            </div>
-          </div>
-        </button>
-
-        <button className="overview-card" type="button" onClick={() => onOpenPage('audio')}>
-          <div className="overview-card-title">
-            <span className="feature-icon overview-icon"><Volume2 size={19} /></span>
-            <h3>Audio</h3>
-          </div>
-          <div className="overview-fields">
-            <div>
-              <span>Route</span>
-              <strong>{status.audioOutputLabel}</strong>
-            </div>
-            <div>
-              <span>Volume</span>
-              <strong>{`${audio.speakerVolumeValue}%`}</strong>
-            </div>
-          </div>
-        </button>
-
-        <button className="overview-card" type="button" onClick={() => onOpenPage('system')}>
-          <div className="overview-card-title">
-            <span className="feature-icon overview-icon"><IconBluetooth size={19} /></span>
-            <h3>Wireless</h3>
-          </div>
-          <div className="overview-fields">
-            <div>
-              <span>Signal</span>
-              <strong className={`signal-value ${status.signalTone}`} title={status.signalTitle}>
-                {status.signalLabel}
-              </strong>
-            </div>
-            <div>
-              <span>Firmware</span>
-              <strong>{status.firmwareLabel}</strong>
-            </div>
-          </div>
+      <div className="overview-customize-bar">
+        {editing && (
+          <button
+            type="button"
+            className="overview-customize-btn"
+            onClick={() => setModules([...DEFAULT_DASHBOARD_MODULES])}
+            title="Reset"
+          >
+            <IconRotateClockwise size={14} />
+            <span>Reset</span>
+          </button>
+        )}
+        <button
+          type="button"
+          className={`overview-customize-btn ${editing ? 'active' : ''}`}
+          onClick={() => setEditing((v) => !v)}
+          title={editing ? 'Done' : 'Edit'}
+        >
+          {editing ? <IconCheck size={14} /> : <IconPencil size={14} />}
+          <span>{editing ? 'Done' : 'Edit'}</span>
         </button>
       </div>
+
+      <div className="overview-card-grid">
+        {modules.map((id, index) => {
+          const card = renderModuleCard(id);
+          return (
+            <div
+              key={id}
+              className={`overview-card-wrap ${draggedId === id ? 'dragging' : ''}`}
+              draggable={editing}
+              onDragStart={() => setDraggedId(id)}
+              onDragOver={(e) => {
+                if (editing) e.preventDefault();
+              }}
+              onDrop={() => handleDropOn(id)}
+              onDragEnd={() => setDraggedId(null)}
+            >
+              {editing && (
+                <div className="overview-card-edit-controls">
+                  <span className="overview-drag-handle" aria-hidden="true">
+                    <IconGripVertical size={13} />
+                  </span>
+                  <div className="overview-card-edit-actions">
+                    <button
+                      type="button"
+                      className="overview-mini-btn"
+                      disabled={index === 0}
+                      onClick={() => moveModule(index, -1)}
+                      aria-label="Move left"
+                    >
+                      <IconChevronLeft size={13} />
+                    </button>
+                    <button
+                      type="button"
+                      className="overview-mini-btn"
+                      disabled={index === modules.length - 1}
+                      onClick={() => moveModule(index, 1)}
+                      aria-label="Move right"
+                    >
+                      <IconChevronRight size={13} />
+                    </button>
+                    <button
+                      type="button"
+                      className="overview-mini-btn danger"
+                      onClick={() => removeModule(id)}
+                      aria-label="Remove"
+                    >
+                      <IconX size={13} />
+                    </button>
+                  </div>
+                </div>
+              )}
+              <button
+                className="overview-card"
+                type="button"
+                onClick={() => {
+                  if (!editing) onOpenPage(card.target);
+                }}
+              >
+                <div className="overview-card-title">
+                  <span className="feature-icon overview-icon">{card.icon}</span>
+                  <h3>{card.title}</h3>
+                </div>
+                <div className="overview-fields">
+                  {card.fields}
+                </div>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      {editing && availableToAdd.length > 0 && (
+        <div className="overview-add-tray" aria-label="Add module">
+          {availableToAdd.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="overview-add-chip"
+              onClick={() => addModule(item.id)}
+            >
+              <IconPlus size={13} />
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="overview-control-grid">
         <section className="overview-control-panel overview-quick-actions" aria-label="Quick actions">

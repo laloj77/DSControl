@@ -563,3 +563,124 @@ button.overview-shortcut-chip {
 .overview-shortcut-chip:first-child:focus-visible .overview-shortcut-tooltip {
   transform: translate(0, 0);
 }
+
+.overview-customize-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.overview-customize-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-control-soft);
+  color: var(--text-secondary);
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.overview-customize-btn:hover {
+  color: var(--text-strong);
+  border-color: var(--surface-border-strong);
+}
+
+.overview-customize-btn.active {
+  color: #34c759;
+  border-color: rgba(52, 199, 89, 0.45);
+  background: rgba(52, 199, 89, 0.12);
+}
+
+.overview-card-wrap {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.overview-card-wrap.dragging {
+  opacity: 0.45;
+}
+
+.overview-page.editing .overview-card {
+  cursor: grab;
+  border-style: dashed;
+  border-color: var(--surface-border-strong);
+}
+
+.overview-card-edit-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 2px;
+}
+
+.overview-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+  cursor: grab;
+}
+
+.overview-card-edit-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.overview-mini-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-control-soft);
+  color: var(--text-secondary);
+  display: inline-grid;
+  place-items: center;
+}
+
+.overview-mini-btn:hover:not(:disabled) {
+  color: var(--text-strong);
+  border-color: var(--surface-border-strong);
+}
+
+.overview-mini-btn.danger:hover:not(:disabled) {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.overview-add-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--card-radius);
+  border: 1px dashed var(--surface-border-strong);
+  background: color-mix(in srgb, var(--surface-raised) 65%, transparent);
+}
+
+.overview-add-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-control-soft);
+  color: var(--text-secondary);
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+}
+
+.overview-add-chip:hover {
+  color: var(--text-strong);
+  border-color: var(--accent-border-strong);
+}

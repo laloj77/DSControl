@@ -958,6 +958,13 @@
     "{{0}}h {{1}}m": "{{0}}시간 {{1}}분",
     "{{0}}s left": "{{0}}초 남음",
     "· USB direct": "· USB 직접 연결",
-    "Battery": "배터리"
+    "Battery": "배터리",
+    "Add module": "모듈 추가",
+    "Done": "완료",
+    "Edit": "편집",
+    "Functions": "기능",
+    "Move left": "왼쪽으로 이동",
+    "Move right": "오른쪽으로 이동",
+    "Remove": "제거"
   }
 }
