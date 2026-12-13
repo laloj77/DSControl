@@ -229,6 +229,15 @@
   box-shadow: none;
 }
 
+.settings-page .firmware-action-btn {
+  height: 22px;
+  min-height: 0;
+  padding: 0 8px;
+  gap: 4px;
+  font-size: var(--font-size-subtitle);
+  border-radius: 4px;
+}
+
 .settings-page :is(.heading-action, .secondary-action):not(.danger):not(.active):not(:disabled) {
   background: var(--surface-control);
 }
