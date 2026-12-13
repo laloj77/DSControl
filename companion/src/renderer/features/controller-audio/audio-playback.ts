@@ -281,6 +281,7 @@ let micListenTimer: number | null = null;
 let micListenResolve: (() => void) | null = null;
 let micListenRaf: number | null = null;
 let micListenContext: AudioContext | null = null;
+let micListenMeterStream: MediaStream | null = null;
 
 export function stopMicLiveListen(): void {
   if (micListenRaf !== null) {
@@ -291,6 +292,8 @@ export function stopMicLiveListen(): void {
     void micListenContext.close().catch(() => {});
     micListenContext = null;
   }
+  micListenMeterStream?.getTracks().forEach((track) => track.stop());
+  micListenMeterStream = null;
   if (micListenTimer !== null) {
     window.clearTimeout(micListenTimer);
   }
@@ -355,24 +358,39 @@ export async function playMicLiveListen(durationMs: number, onLevel?: (level: nu
         await ctx.resume();
       }
       micListenContext = ctx;
-      const source = ctx.createMediaStreamSource(stream);
+      const meterStream = stream.clone();
+      micListenMeterStream = meterStream;
+      const source = ctx.createMediaStreamSource(meterStream);
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.4;
       const silentGain = ctx.createGain();
       silentGain.gain.value = 0;
       source.connect(analyser);
       analyser.connect(silentGain);
       silentGain.connect(ctx.destination);
-      const data = new Float32Array(analyser.fftSize);
+      const timeData = new Float32Array(analyser.fftSize);
+      const freqData = new Uint8Array(analyser.frequencyBinCount);
       const tick = () => {
         if (!micListenContext) return;
-        analyser.getFloatTimeDomainData(data);
+        analyser.getFloatTimeDomainData(timeData);
+        analyser.getByteFrequencyData(freqData);
         let sumSquares = 0;
-        for (let i = 0; i < data.length; i += 1) {
-          sumSquares += data[i] * data[i];
+        let peak = 0;
+        for (let i = 0; i < timeData.length; i += 1) {
+          const sample = timeData[i];
+          sumSquares += sample * sample;
+          const abs = Math.abs(sample);
+          if (abs > peak) peak = abs;
         }
-        const rms = Math.sqrt(sumSquares / data.length);
-        onLevel(Math.min(1, Math.pow(rms * 10, 0.75)));
+        let freqAvg = 0;
+        for (let i = 0; i < freqData.length; i += 1) {
+          freqAvg += freqData[i];
+        }
+        freqAvg = freqAvg / (freqData.length * 255);
+        const rms = Math.sqrt(sumSquares / timeData.length);
+        const level = Math.max(Math.pow(rms * 14, 0.7), peak * 6, freqAvg * 4);
+        onLevel(Math.min(1, level));
         micListenRaf = window.requestAnimationFrame(tick);
       };
       micListenRaf = window.requestAnimationFrame(tick);
