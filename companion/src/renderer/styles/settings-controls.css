@@ -355,6 +355,15 @@
   opacity: 1;
 }
 
+.firmware-action-btn {
+  height: 24px;
+  min-height: 0;
+  padding: 0 9px;
+  gap: 5px;
+  font-size: var(--font-size-subtitle);
+  border-radius: 6px;
+}
+
 .settings-menu-controls {
   flex: 0 0 auto;
   display: grid;
