@@ -662,3 +662,7 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+.audio-buffer-slider-row {
+  padding-left: 34px;
+}
