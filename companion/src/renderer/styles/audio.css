@@ -590,7 +590,7 @@
   gap: 10px;
 }
 
-.audio-compact-range {
+.audio-compact-sliders .audio-compact-range {
   flex: 1 1 auto;
   max-width: none;
 }
@@ -604,13 +604,13 @@
   padding-left: 34px;
 }
 
-.audio-buffer-range-control {
+.audio-compact-sliders .audio-buffer-range-control {
   flex: 1 1 auto;
   max-width: none;
   width: 100%;
 }
 
-.audio-buffer-slider-row {
+.audio-compact-sliders .audio-buffer-slider-row {
   display: block;
   width: 100%;
   box-sizing: border-box;
