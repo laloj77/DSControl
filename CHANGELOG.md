@@ -2,6 +2,19 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.4.0] - 2026-12-13
+
+### Added
+- **Editable Dashboard:** toggleable *Edit / Done / Reset* mode with smooth live drag-and-drop reordering, trash-can removal, an *Add module* tray with 10 modules (*Connection*, *Audio*, *Wireless*, *Haptics*, *Adaptive Triggers*, *Lighting*, *Stick Deadzones*, *Button Remapping*, *Chords*, *Settings*), and `localStorage` persistence.
+- `DashboardPinButton` component (integrated in *Stick Deadzones*) to pin/unpin modules directly to the Dashboard.
+
+### Changed
+- Removed forced minimum heights on option module cards so each card sizes cleanly to its content.
+
+### Fixed
+- Fixed bottom panel overlap on the Dashboard when customizing modules.
+- Fixed a renderer crash when adding the *Settings* card to the Dashboard.
+
 ## [v0.3.9] - 2026-12-13
 
 ### Changed
