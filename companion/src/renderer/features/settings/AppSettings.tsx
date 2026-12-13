@@ -144,6 +144,7 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
 export function NotificationSettings({ model, actions, matchingSettingIds }: SettingsCategoryProps) {
   const { settings } = model;
   return <>
+    <h3 className="settings-category-heading">Notifications</h3>
     <SearchableSetting id="controller-notifications" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Controller Status"
