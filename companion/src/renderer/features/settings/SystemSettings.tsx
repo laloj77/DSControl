@@ -30,8 +30,8 @@ export function FirmwareSettings({ model, actions, matchingSettingIds }: Setting
         <div className="settings-menu-copy">
           <strong>Erase Pico Flash</strong>
         </div>
-        <button type="button" className="heading-action danger" disabled={model.busy} onClick={actions.nukePicoFlash}>
-          <IconRadioactive size={14} />
+        <button type="button" className="heading-action danger firmware-action-btn" disabled={model.busy} onClick={actions.nukePicoFlash}>
+          <IconRadioactive size={12} />
           {pendingAction === 'pico-firmware-nuke' ? 'Nuking…' : 'Nuke'}
         </button>
       </div>
@@ -39,8 +39,8 @@ export function FirmwareSettings({ model, actions, matchingSettingIds }: Setting
         <div className="settings-menu-copy">
           <strong>Reboot Pico into UF2 mode</strong>
         </div>
-        <button type="button" className="heading-action" disabled={model.busy} onClick={actions.mountPicoBootloader}>
-          <IconUsb size={14} />
+        <button type="button" className="heading-action firmware-action-btn" disabled={model.busy} onClick={actions.mountPicoBootloader}>
+          <IconUsb size={12} />
           {pendingAction === 'pico-firmware-mount' ? 'Mounting…' : 'Mount'}
         </button>
       </div>
@@ -48,8 +48,8 @@ export function FirmwareSettings({ model, actions, matchingSettingIds }: Setting
         <div className="settings-menu-copy">
           <strong>Select UF2 firmware</strong>
         </div>
-        <button type="button" className="heading-action" disabled={model.busy} onClick={actions.flashPicoFirmware}>
-          <IconUpload size={14} />
+        <button type="button" className="heading-action firmware-action-btn" disabled={model.busy} onClick={actions.flashPicoFirmware}>
+          <IconUpload size={12} />
           {pendingAction === 'pico-firmware-flash' ? 'Flashing…' : 'Flash'}
         </button>
       </div>
