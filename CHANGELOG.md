@@ -2,6 +2,13 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.4.6] - 2026-12-13
+
+### Changed
+- Restored the numeric system tray battery icon with 5-state color coding (gray disconnected, blue charging, green ≥ 50%, yellow 21%–49%, red ≤ 20%).
+- Added *General* and *Notifications* section headings in *Settings → General*.
+- Renamed *Connection & Power* to *Power & Firmware*, hid its redundant top heading, moved *Bridge LED* into *Firmware*, and removed *Last Restart*.
+
 ## [v0.4.5] - 2026-12-13
 
 ### Added
