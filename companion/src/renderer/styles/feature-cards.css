@@ -4,13 +4,12 @@
   gap: var(--card-gap);
   min-height: 0;
   height: auto;
-  align-items: stretch;
+  align-items: start;
 }
 
 .feature-card {
   --feature-status-grid-rows: var(--feature-card-header-height) 76px var(--action-height) var(--action-height) minmax(40px, 1fr);
   min-width: 0;
-  min-height: var(--feature-card-min-height);
   padding: var(--card-padding);
   border-color: var(--section-border);
   background: var(--surface-card);

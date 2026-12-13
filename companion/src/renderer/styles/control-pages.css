@@ -38,7 +38,7 @@
   /* Pages fill the workspace with even gutters, like Kitsune Input's. */
   width: 100%;
   display: grid;
-  grid-template-rows: auto minmax(var(--feature-card-height), auto);
+  grid-template-rows: auto auto;
   align-content: start;
   gap: 18px;
   min-height: 0;
@@ -117,7 +117,7 @@
 
 /* The DualSense strip is one more row above the header; the cards keep the tall row. */
 .control-page:has(> .studio-tab-strip) {
-  grid-template-rows: auto auto minmax(var(--feature-card-height), auto);
+  grid-template-rows: auto auto auto;
 }
 
 /* On the DualSense pages, as in Kitsune Input's Controller Studio, the strip sits flat on the page. */
