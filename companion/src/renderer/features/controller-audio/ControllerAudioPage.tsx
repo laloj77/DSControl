@@ -134,26 +134,6 @@ export function ControllerAudioPage({
           </div>
           <div className="audio-heading-actions">
             <DashboardPinButton moduleId="audio" />
-            <div className="chords-field chords-inline-field audio-speaker-gain-field">
-              <span>Speaker Gain</span>
-              <CustomSelect
-                value={speakerGainLevel}
-                options={SPEAKER_GAIN_OPTIONS}
-                disabled={!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null}
-                ariaLabel="Speaker gain"
-                className="audio-speaker-gain-select"
-                closeOnSelect={true}
-                onChange={setSpeakerGainLevel}
-                renderValue={(_label, value) => (
-                  <span>{value}</span>
-                )}
-                renderOption={(label) => (
-                  <span className="speaker-gain-option">
-                    <strong>{label}</strong>
-                  </span>
-                )}
-              />
-            </div>
           </div>
         </div>
         <div className="feature-card-grid">
@@ -399,6 +379,35 @@ export function ControllerAudioPage({
                         />
                       </div>
                     </label>
+                </div>
+              </div>
+              <div
+                className={`audio-gain-control ${!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null ? 'disabled' : ''}`}
+                style={{ '--range-fill': `${(Math.min(4, Math.max(0, speakerGainLevel)) / 4) * 100}%` } as CSSProperties}
+              >
+                <div className="audio-gain-header">
+                  <span>Speaker Gain</span>
+                </div>
+                <div className="audio-buffer-slider-row">
+                  <div className="range-control audio-buffer-range-control">
+                    <input
+                      type="range"
+                      min="0"
+                      max="4"
+                      step="1"
+                      value={Math.min(4, Math.max(0, speakerGainLevel))}
+                      aria-label="Speaker gain"
+                      disabled={!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null}
+                      onChange={(event) => setSpeakerGainLevel(Number(event.currentTarget.value))}
+                    />
+                    <div className="audio-gain-labels" aria-hidden="true">
+                      <span>Off</span>
+                      <span>1</span>
+                      <span>2</span>
+                      <span>3</span>
+                      <span>4</span>
+                    </div>
+                  </div>
                 </div>
               </div>
           </section>

@@ -684,3 +684,29 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+.audio-gain-control {
+  display: grid;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.audio-gain-control.disabled {
+  opacity: 0.58;
+}
+
+.audio-gain-header {
+  padding-left: 34px;
+  font-size: var(--font-size-body);
+  font-weight: 780;
+  color: var(--text-primary);
+}
+
+.audio-gain-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 2px 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-strong);
+  color: var(--text-secondary);
+}
