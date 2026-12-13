@@ -115,26 +115,26 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
         <div className="settings-menu-copy">
           <strong>Theme</strong>
         </div>
-        <div className="pico-firmware-dual-action" role="group" aria-label="UI theme">
+        <div className="pico-firmware-dual-action" role="group" aria-label="UI theme" style={{ gap: 4 }}>
           <button
             type="button"
-            className={`heading-action ${settings.uiThemePreset === 'light' ? 'active' : ''}`}
+            className={`theme-icon-btn ${settings.uiThemePreset === 'light' ? 'active' : ''}`}
             aria-label="Light theme"
             aria-pressed={settings.uiThemePreset === 'light'}
             disabled={model.busy}
             onClick={() => actions.setTheme('light')}
           >
-            <IconSun size={16} aria-hidden="true" />
+            <IconSun size={13} aria-hidden="true" />
           </button>
           <button
             type="button"
-            className={`heading-action ${settings.uiThemePreset !== 'light' ? 'active' : ''}`}
+            className={`theme-icon-btn ${settings.uiThemePreset !== 'light' ? 'active' : ''}`}
             aria-label="Dark theme"
             aria-pressed={settings.uiThemePreset !== 'light'}
             disabled={model.busy}
             onClick={() => actions.setTheme('dark')}
           >
-            <IconMoon size={16} aria-hidden="true" />
+            <IconMoon size={13} aria-hidden="true" />
           </button>
         </div>
       </div>
