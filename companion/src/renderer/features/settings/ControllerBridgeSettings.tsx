@@ -174,7 +174,7 @@ export function ShortcutSettings({ model, actions, matchingSettingIds }: Setting
     <SearchableSetting id="edge-profile-switching" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Block Edge Profile Switching"
-        description="Reserve LFN/RFN + face buttons for chords when a DualSense Edge connects to this bridge"
+        description="Reserve LFN/RFN + face buttons for chords when a DualSense Edge connects"
         checked={settings.edgeProfileSwitchingBlocked}
         disabled={!model.connected || model.busy}
         onToggle={actions.toggleEdgeProfileSwitching}

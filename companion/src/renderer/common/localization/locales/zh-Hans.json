@@ -626,7 +626,7 @@
     "Rename trigger profile": "重命名扳机配置文件",
     "Renderer stopped": "渲染器已停止",
     "Replace": "替代",
-    "Reserve LFN/RFN + face buttons for chords when a DualSense Edge connects to this bridge": "DualSense Edge 连接到此桥接器时，将 LFn/RFn + 正面按键保留给组合键",
+    "Reserve LFN/RFN + face buttons for chords when a DualSense Edge connects": "DualSense Edge 连接到此桥接器时，将 LFn/RFn + 正面按键保留给组合键",
     "Reset": "重置",
     "Reset Triggers": "重置扳机",
     "Response": "响应",

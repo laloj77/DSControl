@@ -626,7 +626,7 @@
     "Rename trigger profile": "트리거 프로필 이름 변경",
     "Renderer stopped": "렌더러 중지됨",
     "Replace": "대체",
-    "Reserve LFN/RFN + face buttons for chords when a DualSense Edge connects to this bridge": "DualSense Edge가 이 브리지에 연결되면 LFn/RFn + 전면 버튼을 조합키용으로 예약",
+    "Reserve LFN/RFN + face buttons for chords when a DualSense Edge connects": "DualSense Edge가 이 브리지에 연결되면 LFn/RFn + 전면 버튼을 조합키용으로 예약",
     "Reset": "초기화",
     "Reset Triggers": "트리거 초기화",
     "Response": "반응",
