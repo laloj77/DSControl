@@ -307,7 +307,7 @@ export function ControllerAudioPage({
                     aria-checked={duplexMicEnabled}
                     aria-label={duplexMicEnabled ? 'Disable microphone' : 'Enable microphone'}
                     className={`switch ${duplexMicEnabled ? 'on' : ''}`}
-                    disabled={micToggleDisabled}
+                    disabled={!controllerControlsAvailable || pendingAction !== null}
                     onClick={toggleDuplexMicEnabled}
                   >
                     <span />
