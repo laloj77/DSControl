@@ -158,17 +158,15 @@ export function ShortcutSettings({ model, actions, matchingSettingIds }: Setting
     </SearchableSetting>
     <SearchableSetting id="volume-shortcut" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
-        label="Volume Shortcut"
-        description="Change the controller speaker volume from the controller"
-        tooltip={(
-          <span className="settings-shortcut-tooltip-copy">
-            <span>Controller volume up/down with</span>
+        label={(
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span>Change controller speaker volume with</span>
             <ShortcutGlyphs
               label="PlayStation Home and D-pad Up or D-pad Down"
               glyphs={[[[psHomeGlyphUrl, GLYPH_LABELS.home]], [[dpadUpGlyphUrl, GLYPH_LABELS.dpadUp], [dpadDownGlyphUrl, GLYPH_LABELS.dpadDown]]]}
             />
           </span>
-        )}
+        ) as unknown as string}
         checked={settings.speakerVolumeShortcutEnabled}
         disabled={!model.connected || model.busy}
         highlighted={model.focusTarget === 'volume-shortcut' || model.focusTarget === 'shortcuts'}
