@@ -420,25 +420,6 @@ export function ControllerAudioPage({
                 </div>
               </div>
           </section>
-          <section className="feature-card test-card">
-            <div className="feature-card-title">
-              <span className="feature-icon"><IconTestPipe size={20} /></span>
-              <div className="title-copy">
-                <h3>Testing</h3>
-                <p>{showMicrophoneControl ? 'Listen to the controller microphone for five seconds.' : headphones ? 'Play a short sample through the controller headphones.' : 'Play a short sample through the controller speaker.'}</p>
-              </div>
-            </div>
-            <div className="feature-status test-status audio-test-status">
-              <span className={`status-badge ${activeAudioTestStatusTone}`} title={activeAudioTestStatusLabel}>
-                <span className={`dot ${activeAudioTestStatusTone}`} />
-                <strong>{activeAudioTestStatusLabel}</strong>
-              </span>
-              <span className={`status-badge ${audioPathTone}`} title={audioPathTooltip}>
-                <span className={`dot ${audioPathTone}`} />
-                <strong>{audioPathLabel}</strong>
-              </span>
-            </div>
-          </section>
         </div>
     </div>
   );
