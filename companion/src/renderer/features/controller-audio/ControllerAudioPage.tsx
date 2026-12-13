@@ -410,7 +410,7 @@ export function ControllerAudioPage({
             <button
               className="primary-action"
               type="button"
-              disabled={activeAudioTestUnavailable}
+              disabled={!connected || !controllerControlsAvailable || activeAudioTestUnavailable}
               onClick={showMicrophoneControl ? runTestMic : runTestSpeaker}
             >
               {showMicrophoneControl ? <Mic size={15} /> : <Play size={15} />}
