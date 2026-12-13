@@ -106,16 +106,7 @@ export function LightsSettings({ model, actions, matchingSettingIds }: SettingsC
   const { settings } = model;
   return <>
     <h3 className="settings-menu-section-label">Lights &amp; Indicators</h3>
-    <SettingsBridgeNotice model={model} ids={['pico-led', 'player-slot-led', 'lightbar-restore']} matchingSettingIds={matchingSettingIds} />
-    <SearchableSetting id="pico-led" matchingSettingIds={matchingSettingIds}>
-      <ToggleRow
-        label="Bridge LED"
-        description="Light the Pico status LED"
-        checked={settings.ledEnabled}
-        disabled={!model.connected || model.busy}
-        onToggle={actions.toggleLed}
-      />
-    </SearchableSetting>
+    <SettingsBridgeNotice model={model} ids={['player-slot-led', 'lightbar-restore']} matchingSettingIds={matchingSettingIds} />
     <SearchableSetting id="player-slot-led" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Player LEDs"
