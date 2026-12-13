@@ -270,9 +270,9 @@ export function ControllerAudioPage({
                       min="0"
                       max="100"
                       step={MIC_VOLUME_STEP}
-                      value={micVolumeValue}
+                      value={snapshot.settings.micMuted ? 0 : micVolumeValue}
                       disabled={!connected || !duplexMicEnabled || micVolumeCommitPending}
-                      style={{ '--range-fill': `${micVolumeValue}%` } as CSSProperties}
+                      style={{ '--range-fill': `${snapshot.settings.micMuted ? 0 : micVolumeValue}%` } as CSSProperties}
                       aria-label="Microphone level"
                       onPointerDown={() => {
                         micVolumeEditingRef.current = true;
