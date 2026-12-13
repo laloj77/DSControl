@@ -601,7 +601,11 @@
 }
 
 .audio-compact-sliders .audio-buffer-header {
-  padding-left: 34px;
+  padding-left: 0;
+}
+
+.audio-compact-sliders .audio-buffer-title {
+  color: #ffffff;
 }
 
 .audio-compact-sliders .audio-buffer-range-control {
@@ -696,10 +700,10 @@
 }
 
 .audio-gain-header {
-  padding-left: 34px;
+  padding-left: 0;
   font-size: var(--font-size-body);
   font-weight: 780;
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .audio-gain-labels {
