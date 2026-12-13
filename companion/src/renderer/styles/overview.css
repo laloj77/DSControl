@@ -711,3 +711,20 @@ button.overview-shortcut-chip {
   color: var(--text-strong);
   border-color: var(--accent-border-strong);
 }
+
+.overview-inline-edit-btn {
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-control-soft);
+  color: var(--text-strong);
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.overview-inline-edit-btn:hover {
+  border-color: var(--accent-border-strong);
+  background: var(--accent-selected);
+}

@@ -185,7 +185,16 @@ export function OverviewPage({
             <>
               <div>
                 <span>Status</span>
-                <strong>{snapshot.settings.hapticsEnabled ? 'On' : 'Off'}</strong>
+                <button
+                  type="button"
+                  className="overview-inline-edit-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void window.bridge.setHapticsEnabled(!snapshot.settings.hapticsEnabled);
+                  }}
+                >
+                  {snapshot.settings.hapticsEnabled ? 'On' : 'Off'}
+                </button>
               </div>
               <div>
                 <span>Intensity</span>
@@ -225,7 +234,16 @@ export function OverviewPage({
               </div>
               <div>
                 <span>Player LEDs</span>
-                <strong>{snapshot.settings.playerSlotLedEnabled ? 'On' : 'Off'}</strong>
+                <button
+                  type="button"
+                  className="overview-inline-edit-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void window.bridge.setPlayerSlotLedEnabled(!snapshot.settings.playerSlotLedEnabled);
+                  }}
+                >
+                  {snapshot.settings.playerSlotLedEnabled ? 'On' : 'Off'}
+                </button>
               </div>
             </>
           )
@@ -261,7 +279,16 @@ export function OverviewPage({
               </div>
               <div>
                 <span>Status</span>
-                <strong>{snapshot.settings.buttonRemappingEnabled ? 'On' : 'Off'}</strong>
+                <button
+                  type="button"
+                  className="overview-inline-edit-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void window.bridge.setButtonRemappingEnabled(!snapshot.settings.buttonRemappingEnabled);
+                  }}
+                >
+                  {snapshot.settings.buttonRemappingEnabled ? 'On' : 'Off'}
+                </button>
               </div>
             </>
           )
@@ -279,12 +306,27 @@ export function OverviewPage({
               </div>
               <div>
                 <span>Status</span>
-                <strong>{snapshot.settings.chordsEnabled ? 'On' : 'Off'}</strong>
+                <button
+                  type="button"
+                  className="overview-inline-edit-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void window.bridge.setChordsEnabled(!snapshot.settings.chordsEnabled);
+                  }}
+                >
+                  {snapshot.settings.chordsEnabled ? 'On' : 'Off'}
+                </button>
               </div>
             </>
           )
         };
-      case 'settings':
+      case 'settings': {
+        const themeMode = snapshot.settings.themeMode ?? 'dark';
+        const themeLabel = themeMode === 'light' ? 'Light' : themeMode === 'system' ? 'System' : 'Dark';
+        const nextTheme = themeMode === 'light' ? 'dark' : 'light';
+        const langs = ['auto', 'en', 'es-ES', 'es-419', 'fr', 'it', 'pt-BR', 'pl', 'ko', 'zh-Hans'] as const;
+        const currentLang = (snapshot.settings as { language?: string }).language ?? 'auto';
+        const nextLang = langs[(langs.indexOf(currentLang as typeof langs[number]) + 1) % langs.length];
         return {
           target: 'settings' as ControlTab,
           icon: <IconSettings size={18} />,
@@ -293,15 +335,34 @@ export function OverviewPage({
             <>
               <div>
                 <span>Language</span>
-                <strong>{(snapshot.settings.language ?? 'auto').toUpperCase()}</strong>
+                <button
+                  type="button"
+                  className="overview-inline-edit-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void window.bridge.setLanguage(nextLang as never);
+                  }}
+                >
+                  {currentLang.toUpperCase()}
+                </button>
               </div>
               <div>
                 <span>Theme</span>
-                <strong>{snapshot.settings.themeMode ?? 'dark'}</strong>
+                <button
+                  type="button"
+                  className="overview-inline-edit-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void window.bridge.setThemeMode(nextTheme);
+                  }}
+                >
+                  {themeLabel}
+                </button>
               </div>
             </>
           )
         };
+      }
     }
   };
 
