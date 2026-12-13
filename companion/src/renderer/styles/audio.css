@@ -584,15 +584,32 @@
   gap: 4px;
 }
 
-.audio-compact-slider-row {
-  display: flex;
+.audio-compact-slider-row,
+.audio-buffer-inline-row {
+  display: grid;
+  grid-template-columns: 108px 160px auto;
   align-items: center;
   gap: 10px;
 }
 
+.audio-compact-slider-row .audio-mute-icon-btn {
+  justify-self: end;
+}
+
+.audio-buffer-inline-row .audio-buffer-title {
+  justify-self: start;
+  font-size: var(--font-size-xs);
+}
+
+.audio-buffer-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .audio-compact-range {
-  flex: 1 1 auto;
-  max-width: 220px;
+  width: 160px;
+  max-width: 160px;
 }
 
 .audio-mute-icon-btn {
