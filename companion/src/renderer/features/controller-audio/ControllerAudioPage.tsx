@@ -16,7 +16,7 @@ import { InlineSelect as CustomSelect } from '../../components/InlineSelect';
 import { AudioHapticsConfigLabel } from '../../common/AudioHapticsConfigLabel';
 import { stopMicLiveListen } from './audio-playback';
 import type { ControllerAudioController } from './use-controller-audio-controller';
-import { AUDIO_BUFFER_LENGTH_MAX, AUDIO_BUFFER_LENGTH_MIN, MIC_VOLUME_PRESETS, MIC_VOLUME_STEP, SPEAKER_GAIN_OPTIONS, SPEAKER_VOLUME_PRESETS, SPEAKER_VOLUME_STEP, audioBufferDelayLabel, audioBufferPercent, audioBufferZoneLabel, audioBufferZoneTone, audioBufferZoneTooltip, clampAudioBufferLength, snapMicVolume, snapSpeakerVolume } from './model';
+import { AUDIO_BUFFER_LENGTH_MAX, AUDIO_BUFFER_LENGTH_MIN, MIC_VOLUME_STEP, SPEAKER_GAIN_OPTIONS, SPEAKER_VOLUME_STEP, audioBufferDelayLabel, audioBufferPercent, audioBufferZoneLabel, audioBufferZoneTone, audioBufferZoneTooltip, clampAudioBufferLength, snapMicVolume, snapSpeakerVolume } from './model';
 
 export interface ControllerAudioPageProps {
   readonly active: boolean;
@@ -262,52 +262,23 @@ export function ControllerAudioPage({
               </label>
             </div>
             {showMicrophoneControl ? (
-              <>
-                <div className="segmented-row">
-                  {MIC_VOLUME_PRESETS.map(([label, value]) => (
-                    <button
-                      key={label}
-                      type="button"
-                      className={micVolumeValue === value ? 'active' : ''}
-                      disabled={!connected || !duplexMicEnabled || micVolumeCommitPending}
-                      onClick={() => setMicPreset(Number(value))}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <div className="mic-option-grid">
-                  <button
-                    type="button"
-                    className={snapshot.settings.micMuted ? 'active danger' : ''}
-                    aria-pressed={snapshot.settings.micMuted}
-                    disabled={!connected || !duplexMicEnabled || pendingAction !== null}
-                    onClick={toggleMicMute}
-                  >
-                    <VolumeX size={15} />
-                    Mute
-                  </button>
-                </div>
-              </>
+              <div className="mic-option-grid">
+                <button
+                  type="button"
+                  className={snapshot.settings.micMuted ? 'active danger' : ''}
+                  aria-pressed={snapshot.settings.micMuted}
+                  disabled={!connected || !duplexMicEnabled || pendingAction !== null}
+                  onClick={toggleMicMute}
+                >
+                  <VolumeX size={15} />
+                  Mute
+                </button>
+              </div>
             ) : (
-              <>
-                <div className="segmented-row">
-                  {SPEAKER_VOLUME_PRESETS.map(([label, value]) => (
-                    <button
-                      key={label}
-                      type="button"
-                      className={speakerVolumeValue === value ? 'active' : ''}
-                      disabled={!connected || !speakerVolumeSupported || !snapshot.settings.speakerEnabled || speakerVolumeCommitPending}
-                      onClick={() => setSpeakerPreset(Number(value))}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <div className="audio-secondary-controls">
-                  <div
-                    className={`audio-buffer-control framed-slider ${audioBufferLengthControlDisabled ? 'disabled' : ''}`}
-                    style={{ '--range-fill': `${audioBufferPercent(audioBufferLengthValue)}%` } as CSSProperties}
+              <div className="audio-secondary-controls">
+                <div
+                  className={`audio-buffer-control framed-slider ${audioBufferLengthControlDisabled ? 'disabled' : ''}`}
+                  style={{ '--range-fill': `${audioBufferPercent(audioBufferLengthValue)}%` } as CSSProperties}
                   >
                     <div className="audio-buffer-header">
                       <AudioHapticsConfigLabel
@@ -380,7 +351,6 @@ export function ControllerAudioPage({
                     </label>
                   </div>
                 </div>
-              </>
             )}
           </section>
           <section className="feature-card test-card">
