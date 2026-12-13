@@ -48,7 +48,7 @@
     "Assign reusable functions to controller buttons and starter chords.": "Atribua funções reutilizáveis aos botões do controle e aos acordes com botão inicial.",
     "Assignments": "Atribuições",
     "Audio": "Áudio",
-    "Audio Buffer Length": "Duração do buffer de áudio",
+    "Audio Buffer": "Buffer de áudio",
     "Audio Debug": "Depuração de áudio",
     "Audio Events": "Eventos de áudio",
     "Audio Haptics": "Resposta tátil por áudio",

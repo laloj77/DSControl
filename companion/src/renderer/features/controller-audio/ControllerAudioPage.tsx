@@ -196,7 +196,7 @@ export function ControllerAudioPage({
                       }
                     }}
                   >
-                    {speakerVolumeValue === 0 ? <VolumeX size={18} /> : <OutputIcon size={18} />}
+                    {speakerVolumeValue === 0 ? <VolumeX size={15} /> : <OutputIcon size={15} />}
                   </button>
                   <div className="range-control audio-compact-range">
                     <input
@@ -262,7 +262,7 @@ export function ControllerAudioPage({
                     disabled={!connected || !duplexMicEnabled || pendingAction !== null}
                     onClick={toggleMicMute}
                   >
-                    {snapshot.settings.micMuted ? <MicOff size={18} /> : <Mic size={18} />}
+                    {snapshot.settings.micMuted ? <MicOff size={15} /> : <Mic size={15} />}
                   </button>
                   <div className="range-control audio-compact-range">
                     <input
@@ -340,7 +340,7 @@ export function ControllerAudioPage({
                     <div className="audio-buffer-header">
                       <AudioHapticsConfigLabel
                         id="audio-buffer-length-tooltip"
-                        label="Audio Buffer Length"
+                        label="Audio Buffer"
                         tooltip="Sets the DualSense audio buffer value. Lower values reduce haptic delay but increase stutter risk; higher values improve speaker stability at the cost of latency."
                         className="audio-buffer-title"
                       />
