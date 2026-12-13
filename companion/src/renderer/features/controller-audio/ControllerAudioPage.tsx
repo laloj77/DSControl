@@ -242,7 +242,7 @@ export function ControllerAudioPage({
                     aria-label={snapshot.settings.speakerEnabled ? 'Disable speaker' : 'Enable speaker'}
                     className={`switch ${snapshot.settings.speakerEnabled ? 'on' : ''}`}
                     disabled={!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null}
-                    onClick={toggleSpeaker}
+                    onClick={toggleSpeakerEnabled}
                   >
                     <span />
                   </button>
@@ -308,7 +308,7 @@ export function ControllerAudioPage({
                     aria-label={duplexMicEnabled ? 'Disable microphone' : 'Enable microphone'}
                     className={`switch ${duplexMicEnabled ? 'on' : ''}`}
                     disabled={micToggleDisabled}
-                    onClick={toggleDuplexMic}
+                    onClick={toggleDuplexMicEnabled}
                   >
                     <span />
                   </button>
