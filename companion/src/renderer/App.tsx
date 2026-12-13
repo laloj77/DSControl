@@ -412,7 +412,7 @@ export function App() {
             <ControllerShortcutsPage
               active={activeControlTab === 'shortcuts'}
               navigation={dualSenseNavigation}
-              settings={settings}
+              settings={settingsPage}
             />
           </DeferredPage>
 
