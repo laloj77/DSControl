@@ -745,3 +745,20 @@
 .audio-page .feature-card-grid {
   grid-template-columns: minmax(0, 420px);
 }
+
+.audio-mic-level-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+  margin-left: 4px;
+}
+
+.audio-mic-level-bar {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 999px;
+  background: #39d77d;
+  transform-origin: center;
+  transition: transform 60ms linear;
+}

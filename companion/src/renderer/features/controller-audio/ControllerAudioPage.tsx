@@ -56,6 +56,7 @@ export function ControllerAudioPage({
     speakerTestLocked,
     setSpeakerTestLocked,
     micTestLocked,
+    micLiveLevel,
     micTestError,
     speakerVolumeCommitPending,
     micVolumeCommitPending,
@@ -287,6 +288,15 @@ export function ControllerAudioPage({
                   <div className="audio-mic-testing-indicator">
                     <span className="dot" aria-hidden="true" />
                     <span>Listening...</span>
+                    <span className="audio-mic-level-bars" aria-hidden="true">
+                      {[0.55, 0.85, 1, 0.75, 0.45].map((weight, index) => (
+                        <span
+                          key={index}
+                          className="audio-mic-level-bar"
+                          style={{ transform: `scaleY(${Math.max(0.18, Math.min(1, micLiveLevel * weight * 1.25))})` }}
+                        />
+                      ))}
+                    </span>
                   </div>
                 )}
               </div>

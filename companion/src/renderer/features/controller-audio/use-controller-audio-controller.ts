@@ -43,6 +43,7 @@ export function useControllerAudioController(runtime: AppRuntime, { lightbarComm
   const [speakerOutputAvailable, setSpeakerOutputAvailable] = useState<boolean | null>(null);
   const [speakerTestError, setSpeakerTestError] = useState<string | null>(null);
   const [micTestLocked, setMicTestLocked] = useState(false);
+  const [micLiveLevel, setMicLiveLevel] = useState(0);
   const [micTestError, setMicTestError] = useState<string | null>(null);
   const windowVisible = useDocumentVisible();
 
@@ -352,7 +353,7 @@ export function useControllerAudioController(runtime: AppRuntime, { lightbarComm
           setMicVolumeValue(snapMicVolume(next.settings.micVolumePercent));
           micVolumeEditingRef.current = false;
         }
-        await playMicLiveListen(TEST_MIC_LISTEN_MS);
+        await playMicLiveListen(TEST_MIC_LISTEN_MS, setMicLiveLevel);
       } catch (error) {
         const message = error instanceof Error ? error.message : BRIDGE_MIC_ENDPOINT_UNAVAILABLE;
         setMicTestError(message);
@@ -363,6 +364,7 @@ export function useControllerAudioController(runtime: AppRuntime, { lightbarComm
         micVolumeEditingRef.current = false;
         setPendingAction(null);
         setMicTestLocked(false);
+        setMicLiveLevel(0);
       }
     })();
   }
@@ -417,6 +419,7 @@ export function useControllerAudioController(runtime: AppRuntime, { lightbarComm
     speakerTestError,
     setSpeakerTestError,
     micTestLocked,
+    micLiveLevel,
     setMicTestLocked,
     micTestError,
     setMicTestError,

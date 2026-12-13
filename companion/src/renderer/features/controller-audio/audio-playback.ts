@@ -279,8 +279,18 @@ let micListenAudio: HTMLAudioElement | null = null;
 let micListenStream: MediaStream | null = null;
 let micListenTimer: number | null = null;
 let micListenResolve: (() => void) | null = null;
+let micListenRaf: number | null = null;
+let micListenContext: AudioContext | null = null;
 
 export function stopMicLiveListen(): void {
+  if (micListenRaf !== null) {
+    window.cancelAnimationFrame(micListenRaf);
+    micListenRaf = null;
+  }
+  if (micListenContext) {
+    void micListenContext.close().catch(() => {});
+    micListenContext = null;
+  }
   if (micListenTimer !== null) {
     window.clearTimeout(micListenTimer);
   }
@@ -322,7 +332,7 @@ export async function openBridgeMicStream(): Promise<MediaStream> {
   });
 }
 
-export async function playMicLiveListen(durationMs: number): Promise<void> {
+export async function playMicLiveListen(durationMs: number, onLevel?: (level: number) => void): Promise<void> {
   stopMicLiveListen();
   const stream = await openBridgeMicStream();
   const audio = new Audio();
@@ -336,6 +346,32 @@ export async function playMicLiveListen(durationMs: number): Promise<void> {
   } catch (error) {
     stopMicLiveListen();
     throw error;
+  }
+
+  if (onLevel && typeof AudioContext !== 'undefined') {
+    try {
+      const ctx = new AudioContext();
+      micListenContext = ctx;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 128;
+      source.connect(analyser);
+      const data = new Uint8Array(analyser.fftSize);
+      const tick = () => {
+        if (!micListenContext) return;
+        analyser.getByteTimeDomainData(data);
+        let peak = 0;
+        for (let i = 0; i < data.length; i += 1) {
+          const v = Math.abs(data[i] - 128) / 128;
+          if (v > peak) peak = v;
+        }
+        onLevel(Math.min(1, peak * 2.5));
+        micListenRaf = window.requestAnimationFrame(tick);
+      };
+      micListenRaf = window.requestAnimationFrame(tick);
+    } catch {
+      // Ignore analyser setup failures; audio playback still works.
+    }
   }
 
   await new Promise<void>((resolve) => {
