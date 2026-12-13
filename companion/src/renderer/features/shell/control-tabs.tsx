@@ -7,6 +7,7 @@ import {
   IconDeviceGamepad2,
   IconDeviceGamepad3,
   IconFlask2,
+  IconKeyboard,
   IconLayoutDashboard,
   IconReplace,
   IconSettings,
@@ -27,6 +28,7 @@ export type ControlTab =
   | 'triggers'
   | 'trigger-lab'
   | 'lighting'
+  | 'shortcuts'
   | 'deadzones'
   | 'remapping'
   | 'chords'
@@ -58,6 +60,7 @@ export const CONTROL_TAB_DEFINITIONS = {
   triggers: { id: 'triggers', label: 'Adaptive Triggers', Icon: IconDeviceGamepad2 },
   'trigger-lab': { id: 'trigger-lab', label: 'Trigger Lab', Icon: IconFlask2 },
   lighting: { id: 'lighting', label: 'Lighting', Icon: IconSunHigh },
+  shortcuts: { id: 'shortcuts', label: 'Shortcuts', Icon: IconKeyboard },
   deadzones: { id: 'deadzones', label: 'Stick Deadzones', Icon: IconViewfinder },
   remapping: { id: 'remapping', label: 'Button Remapping', Icon: IconDeviceGamepad3 },
   chords: { id: 'chords', label: 'Chords', Icon: IconReplace },
@@ -131,7 +134,7 @@ export const CONTROL_TABS: readonly ControlTabDefinition[] = [
  * one sidebar entry, with a strip above each page to move between them. Each
  * section keeps its own tab ID, so links into Audio or Haptics still work.
  */
-export const DUALSENSE_SECTIONS = ['audio', 'haptics', 'triggers', 'lighting'] as const satisfies readonly ControlTab[];
+export const DUALSENSE_SECTIONS = ['audio', 'haptics', 'triggers', 'lighting', 'shortcuts'] as const satisfies readonly ControlTab[];
 export type DualSenseSection = typeof DUALSENSE_SECTIONS[number];
 
 export function isDualSenseSection(tab: ControlTab): tab is DualSenseSection {

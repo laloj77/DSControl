@@ -573,3 +573,61 @@
   opacity: 0.46;
   cursor: not-allowed;
 }
+
+.audio-compact-sliders {
+  display: grid;
+  gap: 12px;
+}
+
+.audio-compact-slider-block {
+  display: grid;
+  gap: 4px;
+}
+
+.audio-compact-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.audio-compact-range {
+  flex: 1 1 auto;
+  max-width: 220px;
+}
+
+.audio-mute-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 120ms ease, background 120ms ease;
+}
+
+.audio-mute-icon-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-control-hover);
+}
+
+.audio-mute-icon-btn.muted {
+  color: var(--danger);
+}
+
+.audio-mute-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.audio-slider-live-percent {
+  padding-left: 38px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-strong);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}

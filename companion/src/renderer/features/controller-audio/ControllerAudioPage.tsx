@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { DashboardPinButton } from '../overview/dashboard-pins';
 import {
   IconAlertHexagon,
@@ -39,6 +39,9 @@ export function ControllerAudioPage({
   pendingAction
 }: ControllerAudioPageProps) {
   const activeControlTab = active ? 'audio' : '';
+  const [speakerVolumeDragging, setSpeakerVolumeDragging] = useState(false);
+  const [micVolumeDragging, setMicVolumeDragging] = useState(false);
+  const lastSpeakerVolumeRef = useRef(100);
   const {
     speakerVolumeSupported,
     speakerVolumeValue,
@@ -172,33 +175,96 @@ export function ControllerAudioPage({
         </div>
         <div className="feature-card-grid">
           <section className="feature-card preset-card">
-            <div className="dual-selector studio-mode-tabs audio-mode-selector" role="tablist" aria-label="Audio control mode">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={!showMicrophoneControl}
-                className={!showMicrophoneControl ? 'active' : ''}
-                onClick={() => setShowMicrophoneControl(false)}
-              >
-                <OutputIcon size={18} />
-                {outputControlLabel}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={showMicrophoneControl}
-                className={showMicrophoneControl ? 'active' : ''}
-                onClick={() => setShowMicrophoneControl(true)}
-              >
-                <Mic size={18} />
-                Mic
-              </button>
-            </div>
-            <div className="framed-slider">
-              <label className="slider-row">
-                <span>0%</span>
-                <div className="range-control">
-                  {showMicrophoneControl ? (
+            <div className="framed-slider audio-compact-sliders">
+              <div className="audio-compact-slider-block">
+                <div className="audio-compact-slider-row">
+                  <button
+                    type="button"
+                    className={`audio-mute-icon-btn ${speakerVolumeValue === 0 ? 'muted' : ''}`}
+                    aria-label={speakerVolumeValue === 0 ? 'Unmute speaker' : 'Mute speaker'}
+                    title={speakerVolumeValue === 0 ? 'Unmute speaker' : 'Mute speaker'}
+                    disabled={!connected || !speakerVolumeSupported || !snapshot.settings.speakerEnabled}
+                    onClick={() => {
+                      if (speakerVolumeValue > 0) {
+                        lastSpeakerVolumeRef.current = speakerVolumeValue;
+                        setSpeakerVolumeValue(0);
+                        void commitSpeakerVolume(0);
+                      } else {
+                        const restored = lastSpeakerVolumeRef.current > 0 ? lastSpeakerVolumeRef.current : 100;
+                        setSpeakerVolumeValue(restored);
+                        void commitSpeakerVolume(restored);
+                      }
+                    }}
+                  >
+                    {speakerVolumeValue === 0 ? <VolumeX size={18} /> : <OutputIcon size={18} />}
+                  </button>
+                  <div className="range-control audio-compact-range">
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step={SPEAKER_VOLUME_STEP}
+                      value={speakerVolumeValue}
+                      disabled={!connected || !speakerVolumeSupported || !snapshot.settings.speakerEnabled}
+                      style={{ '--range-fill': `${speakerVolumeValue}%` } as CSSProperties}
+                      aria-label="Speaker level"
+                      onPointerDown={() => {
+                        speakerVolumeEditingRef.current = true;
+                        setSpeakerVolumeDragging(true);
+                      }}
+                      onChange={(event) => setSpeakerVolumeValue(snapSpeakerVolume(Number(event.currentTarget.value)))}
+                      onPointerUp={() => {
+                        setSpeakerVolumeDragging(false);
+                        void commitSpeakerVolume();
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          speakerVolumeEditingRef.current = true;
+                          setSpeakerVolumeDragging(true);
+                        }
+                      }}
+                      onKeyUp={(event) => {
+                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          setSpeakerVolumeDragging(false);
+                          void commitSpeakerVolume();
+                        }
+                      }}
+                      onBlur={() => {
+                        setSpeakerVolumeDragging(false);
+                        void commitSpeakerVolume();
+                      }}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={snapshot.settings.speakerEnabled}
+                    aria-label={snapshot.settings.speakerEnabled ? 'Disable speaker' : 'Enable speaker'}
+                    className={`switch ${snapshot.settings.speakerEnabled ? 'on' : ''}`}
+                    disabled={!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null}
+                    onClick={toggleSpeaker}
+                  >
+                    <span />
+                  </button>
+                </div>
+                {speakerVolumeDragging && (
+                  <div className="audio-slider-live-percent">{speakerVolumeValue}%</div>
+                )}
+              </div>
+
+              <div className="audio-compact-slider-block">
+                <div className="audio-compact-slider-row">
+                  <button
+                    type="button"
+                    className={`audio-mute-icon-btn ${snapshot.settings.micMuted ? 'muted' : ''}`}
+                    aria-label={snapshot.settings.micMuted ? 'Unmute microphone' : 'Mute microphone'}
+                    title={snapshot.settings.micMuted ? 'Unmute microphone' : 'Mute microphone'}
+                    disabled={!connected || !duplexMicEnabled || pendingAction !== null}
+                    onClick={toggleMicMute}
+                  >
+                    {snapshot.settings.micMuted ? <MicOff size={18} /> : <Mic size={18} />}
+                  </button>
+                  <div className="range-control audio-compact-range">
                     <input
                       type="range"
                       min="0"
@@ -210,56 +276,47 @@ export function ControllerAudioPage({
                       aria-label="Microphone level"
                       onPointerDown={() => {
                         micVolumeEditingRef.current = true;
+                        setMicVolumeDragging(true);
                       }}
                       onChange={(event) => setMicVolumeValue(snapMicVolume(Number(event.currentTarget.value)))}
-                      onPointerUp={() => void commitMicVolume()}
+                      onPointerUp={() => {
+                        setMicVolumeDragging(false);
+                        void commitMicVolume();
+                      }}
                       onKeyDown={(event) => {
                         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
                           micVolumeEditingRef.current = true;
+                          setMicVolumeDragging(true);
                         }
                       }}
                       onKeyUp={(event) => {
                         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          setMicVolumeDragging(false);
                           void commitMicVolume();
                         }
                       }}
-                      onBlur={() => void commitMicVolume()}
+                      onBlur={() => {
+                        setMicVolumeDragging(false);
+                        void commitMicVolume();
+                      }}
                     />
-                  ) : (
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      step={SPEAKER_VOLUME_STEP}
-                      value={speakerVolumeValue}
-                      disabled={!connected || !speakerVolumeSupported || !snapshot.settings.speakerEnabled}
-                      style={{ '--range-fill': `${speakerVolumeValue}%` } as CSSProperties}
-                      onPointerDown={() => {
-                        speakerVolumeEditingRef.current = true;
-                      }}
-                      onChange={(event) => setSpeakerVolumeValue(snapSpeakerVolume(Number(event.currentTarget.value)))}
-                      onPointerUp={() => void commitSpeakerVolume()}
-                      onKeyDown={(event) => {
-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
-                          speakerVolumeEditingRef.current = true;
-                        }
-                      }}
-                      onKeyUp={(event) => {
-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
-                          void commitSpeakerVolume();
-                        }
-                      }}
-                      onBlur={() => void commitSpeakerVolume()}
-                    />
-                  )}
-                  <div className="range-ticks" aria-hidden="true">
-                    {PERCENT_SLIDER_TICKS.map((value) => (
-                      <span key={value} className={sliderTickClass(value, 100)} />
-                    ))}
                   </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={duplexMicEnabled}
+                    aria-label={duplexMicEnabled ? 'Disable microphone' : 'Enable microphone'}
+                    className={`switch ${duplexMicEnabled ? 'on' : ''}`}
+                    disabled={micToggleDisabled}
+                    onClick={toggleDuplexMic}
+                  >
+                    <span />
+                  </button>
                 </div>
-                <strong>{showMicrophoneControl ? micVolumeValue : speakerVolumeValue}%</strong>
-              </label>
+                {micVolumeDragging && (
+                  <div className="audio-slider-live-percent">{micVolumeValue}%</div>
+                )}
+              </div>
             </div>
             {showMicrophoneControl ? (
               <div className="mic-option-grid">

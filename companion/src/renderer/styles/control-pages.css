@@ -60,7 +60,7 @@
 
 .studio-tab-strip {
   width: 100%;
-  min-height: 38px;
+  min-height: 28px;
   border: 1px solid var(--section-border);
   border-radius: var(--control-radius);
   display: grid;
@@ -74,16 +74,17 @@
 
 .studio-tab-strip button {
   min-width: 0;
+  padding: 4px 8px;
   border: 0;
   border-right: 1px solid var(--surface-divider);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 5px;
   color: var(--sidebar-link);
   background: transparent;
   font: inherit;
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-strong);
   cursor: pointer;
   transition: color 140ms ease, background 140ms ease, box-shadow 140ms ease;
@@ -121,13 +122,13 @@
 }
 
 /* On the DualSense pages, as in Kitsune Input's Controller Studio, the strip sits flat on the page. */
-.control-page:is(.audio-page, .haptics-page, .triggers-page, .lighting-page) .studio-tab-strip {
+.control-page:is(.audio-page, .haptics-page, .triggers-page, .lighting-page, .shortcuts-page) .studio-tab-strip {
   border-radius: 6px;
   background: var(--surface-section);
   box-shadow: none;
 }
 
-.control-page:is(.audio-page, .haptics-page, .triggers-page, .lighting-page) .studio-tab-strip button {
+.control-page:is(.audio-page, .haptics-page, .triggers-page, .lighting-page, .shortcuts-page) .studio-tab-strip button {
   font-weight: var(--font-weight-medium);
 }
 

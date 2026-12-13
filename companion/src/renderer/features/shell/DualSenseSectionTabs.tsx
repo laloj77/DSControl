@@ -1,4 +1,4 @@
-import { type TablerIcon, IconSunHigh, IconDeviceGamepad2, IconVolume } from '@tabler/icons-react';
+import { type TablerIcon, IconKeyboard, IconSunHigh, IconDeviceGamepad2, IconVolume } from '@tabler/icons-react';
 import { IconHapticsController } from '../../common/icons/IconHapticsController';
 import type { DualSenseSection } from './control-tabs';
 
@@ -6,7 +6,8 @@ const SECTIONS: readonly { id: DualSenseSection; label: string; Icon: TablerIcon
   { id: 'audio', label: 'Audio', Icon: IconVolume },
   { id: 'haptics', label: 'Haptics', Icon: IconHapticsController as TablerIcon },
   { id: 'triggers', label: 'Triggers', Icon: IconDeviceGamepad2 },
-  { id: 'lighting', label: 'Lighting', Icon: IconSunHigh }
+  { id: 'lighting', label: 'Lighting', Icon: IconSunHigh },
+  { id: 'shortcuts', label: 'Shortcuts', Icon: IconKeyboard }
 ];
 
 /**
@@ -52,7 +53,7 @@ export function DualSenseSectionTabs({ activeSection, onSelect }: {
             )?.focus());
           }}
         >
-          <Icon size={18} aria-hidden="true" />
+          <Icon size={14} aria-hidden="true" />
           <span>{label}</span>
         </button>
       ))}

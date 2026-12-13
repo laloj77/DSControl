@@ -49,6 +49,7 @@ import { OverviewPage, useOverviewController } from './features/overview';
 import { useStickDeadzonesController } from './features/stick-deadzones/use-stick-deadzones-controller';
 import { useDevicesController } from './features/devices/use-devices-controller';
 import { ControllerLightingPage, useControllerLightingController } from './features/controller-lighting';
+import { ControllerShortcutsPage } from './features/settings/ControllerShortcutsPage';
 import { ControllerAudioPage, useControllerAudioController } from './features/controller-audio';
 import { AdaptiveTriggersPage, useAdaptiveTriggersController } from './features/adaptive-triggers';
 import { TriggerLabProfileDialog, useTriggerLabController } from './features/trigger-lab';
@@ -404,6 +405,14 @@ export function App() {
               connected={connected}
               controllerControlsAvailable={controllerControlsAvailable}
               pendingAction={pendingAction}
+            />
+          </DeferredPage>
+
+          <DeferredPage active={activeControlTab === 'shortcuts'}>
+            <ControllerShortcutsPage
+              active={activeControlTab === 'shortcuts'}
+              navigation={dualSenseNavigation}
+              settings={settings}
             />
           </DeferredPage>
 
