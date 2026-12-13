@@ -59,7 +59,7 @@ export const CONTROL_TAB_DEFINITIONS = {
   'audio-haptics': { id: 'audio-haptics', label: 'Audio Haptics', Icon: IconDeviceAudioTape },
   triggers: { id: 'triggers', label: 'Adaptive Triggers', Icon: IconDeviceGamepad2 },
   'trigger-lab': { id: 'trigger-lab', label: 'Trigger Lab', Icon: IconFlask2 },
-  lighting: { id: 'lighting', label: 'Lighting', Icon: IconSunHigh },
+  lighting: { id: 'lighting', label: 'LEDs', Icon: IconSunHigh },
   shortcuts: { id: 'shortcuts', label: 'Shortcuts', Icon: IconKeyboard },
   deadzones: { id: 'deadzones', label: 'Stick Deadzones', Icon: IconViewfinder },
   remapping: { id: 'remapping', label: 'Button Remapping', Icon: IconDeviceGamepad3 },

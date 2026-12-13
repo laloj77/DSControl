@@ -132,6 +132,10 @@
   font-weight: var(--font-weight-medium);
 }
 
+.control-page:is(.audio-page, .haptics-page, .triggers-page, .lighting-page, .shortcuts-page) .feature-card-grid {
+  max-width: 740px;
+}
+
 .overview-page {
   height: 100%;
   min-height: 0;

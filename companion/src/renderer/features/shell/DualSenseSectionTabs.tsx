@@ -6,7 +6,7 @@ const SECTIONS: readonly { id: DualSenseSection; label: string; Icon: TablerIcon
   { id: 'audio', label: 'Audio', Icon: IconVolume },
   { id: 'haptics', label: 'Haptics', Icon: IconHapticsController as TablerIcon },
   { id: 'triggers', label: 'Triggers', Icon: IconDeviceGamepad2 },
-  { id: 'lighting', label: 'Lighting', Icon: IconSunHigh },
+  { id: 'lighting', label: 'LEDs', Icon: IconSunHigh },
   { id: 'shortcuts', label: 'Shortcuts', Icon: IconKeyboard }
 ];
 
