@@ -590,10 +590,19 @@
   gap: 10px;
 }
 
-.audio-compact-range,
+.audio-compact-range {
+  flex: 1 1 auto;
+}
+
 .audio-buffer-range-control {
   flex: 1 1 auto;
-  max-width: 160px;
+  max-width: none;
+  width: 100%;
+}
+
+.audio-buffer-slider-row {
+  padding-left: 34px;
+  padding-right: 78px;
 }
 
 .audio-mute-icon-btn {
