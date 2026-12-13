@@ -1,7 +1,7 @@
 import {
   type TablerIcon,
   IconBluetooth,
-  IconBulb,
+  IconSunHigh,
   IconCpu,
   IconDeviceAudioTape,
   IconDeviceGamepad2,
@@ -57,7 +57,7 @@ export const CONTROL_TAB_DEFINITIONS = {
   'audio-haptics': { id: 'audio-haptics', label: 'Audio Haptics', Icon: IconDeviceAudioTape },
   triggers: { id: 'triggers', label: 'Adaptive Triggers', Icon: IconDeviceGamepad2 },
   'trigger-lab': { id: 'trigger-lab', label: 'Trigger Lab', Icon: IconFlask2 },
-  lighting: { id: 'lighting', label: 'Lighting', Icon: IconBulb },
+  lighting: { id: 'lighting', label: 'Lighting', Icon: IconSunHigh },
   deadzones: { id: 'deadzones', label: 'Stick Deadzones', Icon: IconViewfinder },
   remapping: { id: 'remapping', label: 'Button Remapping', Icon: IconDeviceGamepad3 },
   chords: { id: 'chords', label: 'Chords', Icon: IconReplace },

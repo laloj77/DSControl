@@ -8,7 +8,7 @@ import {
   IconBluetooth,
   IconBolt as Zap,
   IconBrandXbox,
-  IconBulb,
+  IconSunHigh,
   IconCheck,
   IconDeviceGamepad2,
   IconDeviceGamepad3,
@@ -224,7 +224,7 @@ export function OverviewPage({
       case 'lighting':
         return {
           target: 'lighting' as ControlTab,
-          icon: <IconBulb size={18} />,
+          icon: <IconSunHigh size={18} />,
           title: 'Lighting',
           fields: (
             <>

@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { IconBulb, IconPalette as Palette } from '@tabler/icons-react';
+import { IconSunHigh, IconPalette as Palette } from '@tabler/icons-react';
 import type { BridgeSnapshot } from '@shared/types';
 import { PERCENT_SLIDER_TICKS, sliderTickClass } from '../../common/slider-ticks';
 import {
@@ -84,7 +84,7 @@ export function ControllerLightingPage({
               disabled={!controllerControlsAvailable || !lightbarSupported || pendingAction !== null}
               onClick={toggleLightbarEnabled}
             >
-              <IconBulb size={20} />
+              <IconSunHigh size={20} />
             </button>
             <div>
               <h2>Lighting</h2>

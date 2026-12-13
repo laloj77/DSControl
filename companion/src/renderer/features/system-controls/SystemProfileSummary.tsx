@@ -1,6 +1,6 @@
 import {
   IconAdjustmentsHorizontal as Settings2,
-  IconBulb,
+  IconSunHigh,
   IconSparkles as Sparkles,
   IconVolume as Volume2
 } from '@tabler/icons-react';
@@ -61,7 +61,7 @@ export function SystemProfileSummary({
 
       <div className="system-profile-summary-group">
         <div className="system-profile-summary-heading">
-          <IconBulb size={15} />
+          <IconSunHigh size={15} />
           <h3>Lighting</h3>
         </div>
         <dl>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import {
-  IconArrowLeft, IconBell, IconBulb, IconInfoCircle, IconKeyboard, IconPalette, IconPlug,
+  IconArrowLeft, IconBell, IconSunHigh, IconInfoCircle, IconKeyboard, IconPalette, IconPlug,
   IconSettings, IconTools, IconUsb
 } from '@tabler/icons-react';
 import { SETTINGS_NAV_GROUPS, SETTINGS_SECTIONS, type SettingsSectionId } from './settings-navigation';
@@ -10,7 +10,7 @@ import './settings-sidebar.css';
 const SECTION_ICONS = {
   general: IconSettings,
   'connection-power': IconPlug,
-  lights: IconBulb,
+  lights: IconSunHigh,
   shortcuts: IconKeyboard,
   'pc-wake': IconUsb
 } satisfies Record<SettingsSectionId, ComponentType<{ readonly size?: number }>>;
