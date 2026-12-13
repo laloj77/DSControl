@@ -116,7 +116,7 @@ export function ControllerAudioPage({
         {navigation}
         <div className="feature-card-grid">
           <section className="feature-card preset-card">
-            <div className="framed-slider audio-compact-sliders">
+            <div className="audio-compact-sliders">
               <div className="audio-compact-slider-block">
                 <div className="audio-compact-slider-row">
                   <button
