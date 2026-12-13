@@ -15,6 +15,7 @@ export function GeneralSettings({ model, actions, matchingSettingIds }: Settings
   const localization = useLocalization();
   const { settings } = model;
   return <>
+    <h3 className="settings-category-heading">General</h3>
     <SearchableSetting id="language" matchingSettingIds={matchingSettingIds}>
       <div className={`settings-menu-row ${model.focusTarget === 'language' ? 'settings-menu-row-highlight' : ''}`}>
         <div className="settings-menu-copy">
