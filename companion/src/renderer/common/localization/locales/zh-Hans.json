@@ -963,8 +963,8 @@
     "Done": "完成",
     "Edit": "编辑",
     "Functions": "功能",
-    "Move left": "向左移动",
-    "Move right": "向右移动",
-    "Remove": "移除"
+    "Remove": "移除",
+    "Pin to Dashboard": "固定到仪表板",
+    "Unpin from Dashboard": "从仪表板取消固定"
   }
 }

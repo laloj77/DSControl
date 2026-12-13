@@ -10,8 +10,6 @@ import {
   IconBrandXbox,
   IconBulb,
   IconCheck,
-  IconChevronLeft,
-  IconChevronRight,
   IconDeviceGamepad2,
   IconDeviceGamepad3,
   IconGripVertical,
@@ -21,9 +19,9 @@ import {
   IconRotateClockwise,
   IconSettings,
   IconSparkles,
+  IconTrash,
   IconViewfinder,
   IconVolume as Volume2,
-  IconX,
   IconZzz
 } from '@tabler/icons-react';
 import type { BridgeSnapshot } from '@shared/types';
@@ -45,6 +43,12 @@ import type { SettingsFocusTarget } from '../settings/settings-navigation';
 import type { ControlTab } from '../shell/control-tabs';
 import type { ShellNotificationFocusTarget } from '../shell/ShellNotifications';
 import type { SystemController } from '../system-controls/use-system-controller';
+import {
+  ALL_DASHBOARD_MODULES,
+  DEFAULT_DASHBOARD_MODULES,
+  useDashboardModules,
+  type DashboardModuleId
+} from './dashboard-pins';
 import { overviewStatus } from './model';
 import { OverviewRangeRow } from './OverviewRangeRow';
 import type { OverviewController } from './use-overview-controller';
@@ -62,48 +66,6 @@ export interface OverviewPageProps {
   readonly onOpenPage: (tab: ControlTab) => void;
   readonly onSettingsFocusRequest: (target: SettingsFocusTarget) => void;
   readonly onNotificationFocusRequest: (target: ShellNotificationFocusTarget) => void;
-}
-
-type DashboardModuleId =
-  | 'connection'
-  | 'audio'
-  | 'wireless'
-  | 'haptics'
-  | 'triggers'
-  | 'lighting'
-  | 'deadzones'
-  | 'remapping'
-  | 'chords'
-  | 'settings';
-
-const DEFAULT_DASHBOARD_MODULES: readonly DashboardModuleId[] = ['connection', 'audio', 'wireless'];
-const DASHBOARD_STORAGE_KEY = 'dscontrol.dashboard.modules.v1';
-const ALL_DASHBOARD_MODULES: readonly { readonly id: DashboardModuleId; readonly label: string }[] = [
-  { id: 'connection', label: 'Connection' },
-  { id: 'audio', label: 'Audio' },
-  { id: 'wireless', label: 'Wireless' },
-  { id: 'haptics', label: 'Haptics' },
-  { id: 'triggers', label: 'Adaptive Triggers' },
-  { id: 'lighting', label: 'Lighting' },
-  { id: 'deadzones', label: 'Stick Deadzones' },
-  { id: 'remapping', label: 'Button Remapping' },
-  { id: 'chords', label: 'Chords' },
-  { id: 'settings', label: 'Settings' }
-];
-
-function loadDashboardModules(): DashboardModuleId[] {
-  try {
-    const raw = window.localStorage.getItem(DASHBOARD_STORAGE_KEY);
-    if (!raw) return [...DEFAULT_DASHBOARD_MODULES];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [...DEFAULT_DASHBOARD_MODULES];
-    const valid = parsed.filter((id): id is DashboardModuleId =>
-      ALL_DASHBOARD_MODULES.some((m) => m.id === id)
-    );
-    return valid.length > 0 ? valid : [...DEFAULT_DASHBOARD_MODULES];
-  } catch {
-    return [...DEFAULT_DASHBOARD_MODULES];
-  }
 }
 
 /** Status cards, quick actions and sliders, and the active settings summary. */
@@ -127,28 +89,9 @@ export function OverviewPage({
   const lightbarSupported = Boolean(snapshot.status?.firmwareFlags.lightbarControl);
   const lightbarSliderMax = controllerPowerSavingActive ? CONTROLLER_POWER_SAVING_CAP_PERCENT : 100;
 
-  const [modules, setModules] = useState<DashboardModuleId[]>(loadDashboardModules);
+  const [modules, setModules] = useDashboardModules();
   const [editing, setEditing] = useState(false);
   const [draggedId, setDraggedId] = useState<DashboardModuleId | null>(null);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(DASHBOARD_STORAGE_KEY, JSON.stringify(modules));
-    } catch {
-      // Ignore storage errors in restricted contexts.
-    }
-  }, [modules]);
-
-  const moveModule = (index: number, delta: -1 | 1) => {
-    const nextIndex = index + delta;
-    if (nextIndex < 0 || nextIndex >= modules.length) return;
-    setModules((prev) => {
-      const copy = [...prev];
-      const [item] = copy.splice(index, 1);
-      copy.splice(nextIndex, 0, item);
-      return copy;
-    });
-  };
 
   const removeModule = (id: DashboardModuleId) => {
     setModules((prev) => prev.filter((item) => item !== id));
@@ -158,8 +101,8 @@ export function OverviewPage({
     setModules((prev) => (prev.includes(id) ? prev : [...prev, id]));
   };
 
-  const handleDropOn = (targetId: DashboardModuleId) => {
-    if (!draggedId || draggedId === targetId) return;
+  const handleDragEnter = (targetId: DashboardModuleId) => {
+    if (!editing || !draggedId || draggedId === targetId) return;
     setModules((prev) => {
       const from = prev.indexOf(draggedId);
       const to = prev.indexOf(targetId);
@@ -169,7 +112,6 @@ export function OverviewPage({
       copy.splice(to, 0, item);
       return copy;
     });
-    setDraggedId(null);
   };
 
   const availableToAdd = ALL_DASHBOARD_MODULES.filter((m) => !modules.includes(m.id));
@@ -395,7 +337,7 @@ export function OverviewPage({
       </div>
 
       <div className="overview-card-grid">
-        {modules.map((id, index) => {
+        {modules.map((id) => {
           const card = renderModuleCard(id);
           return (
             <div
@@ -403,10 +345,11 @@ export function OverviewPage({
               className={`overview-card-wrap ${draggedId === id ? 'dragging' : ''}`}
               draggable={editing}
               onDragStart={() => setDraggedId(id)}
+              onDragEnter={() => handleDragEnter(id)}
               onDragOver={(e) => {
                 if (editing) e.preventDefault();
               }}
-              onDrop={() => handleDropOn(id)}
+              onDrop={() => setDraggedId(null)}
               onDragEnd={() => setDraggedId(null)}
             >
               {editing && (
@@ -417,29 +360,11 @@ export function OverviewPage({
                   <div className="overview-card-edit-actions">
                     <button
                       type="button"
-                      className="overview-mini-btn"
-                      disabled={index === 0}
-                      onClick={() => moveModule(index, -1)}
-                      aria-label="Move left"
-                    >
-                      <IconChevronLeft size={13} />
-                    </button>
-                    <button
-                      type="button"
-                      className="overview-mini-btn"
-                      disabled={index === modules.length - 1}
-                      onClick={() => moveModule(index, 1)}
-                      aria-label="Move right"
-                    >
-                      <IconChevronRight size={13} />
-                    </button>
-                    <button
-                      type="button"
                       className="overview-mini-btn danger"
                       onClick={() => removeModule(id)}
                       aria-label="Remove"
                     >
-                      <IconX size={13} />
+                      <IconTrash size={13} />
                     </button>
                   </div>
                 </div>

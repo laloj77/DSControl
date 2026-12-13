@@ -5,6 +5,7 @@ import type { BridgeSnapshot } from '@shared/types';
 import { sliderTickClass } from '../../common/slider-ticks';
 import { radialDeadzonePreview, stickPositionPercent } from './radial-deadzone-preview';
 import type { StickDeadzonesController } from './use-stick-deadzones-controller';
+import { DashboardPinButton } from '../overview/dashboard-pins';
 
 const RADIAL_DEADZONE_PRESETS = [0, 5, 10, 20] as const;
 const RADIAL_DEADZONE_TICKS = Array.from({ length: 11 }, (_, index) => index * 5);
@@ -26,6 +27,9 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
       aria-labelledby="control-tab-deadzones"
       aria-hidden={!active}
     >
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <DashboardPinButton moduleId="deadzones" />
+      </div>
       <div className="feature-card-grid deadzones-grid">
         {(['left', 'right'] as const).map((side) => {
           const value = controller.values[side];

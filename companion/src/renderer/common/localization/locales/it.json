@@ -963,8 +963,8 @@
     "Done": "Fatto",
     "Edit": "Modifica",
     "Functions": "Funzioni",
-    "Move left": "Sposta a sinistra",
-    "Move right": "Sposta a destra",
-    "Remove": "Rimuovi"
+    "Remove": "Rimuovi",
+    "Pin to Dashboard": "Fissa nella Dashboard",
+    "Unpin from Dashboard": "Rimuovi dalla Dashboard"
   }
 }

@@ -963,8 +963,8 @@
     "Done": "Listo",
     "Edit": "Editar",
     "Functions": "Funciones",
-    "Move left": "Mover a la izquierda",
-    "Move right": "Mover a la derecha",
-    "Remove": "Eliminar"
+    "Remove": "Eliminar",
+    "Pin to Dashboard": "Fijar en el Dashboard",
+    "Unpin from Dashboard": "Desfijar del Dashboard"
   }
 }
