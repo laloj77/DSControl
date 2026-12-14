@@ -160,6 +160,14 @@ export function AdaptiveTriggersPage({
         ) : (
         <div className="feature-card-grid">
           <section className="feature-card preset-card">
+            <div className="feature-card-title title-only">
+              <div className="title-copy">
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <IconDeviceGamepad2 size={16} />
+                  <span>Adaptive Triggers</span>
+                </h3>
+              </div>
+            </div>
             <div className="audio-compact-sliders">
               <div className="audio-compact-slider-block">
                 <div className="audio-compact-slider-row">
