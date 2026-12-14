@@ -6,7 +6,7 @@ export type LightbarPaletteCell = {
   name: string;
 };
 
-export const LIGHTBAR_BRIGHTNESS_STEP = 10;
+export const LIGHTBAR_BRIGHTNESS_STEP = 1;
 
 export const LIGHTBAR_SWATCHES = [
   '#ffff00',

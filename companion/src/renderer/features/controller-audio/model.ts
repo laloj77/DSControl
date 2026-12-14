@@ -1,7 +1,7 @@
 // Speaker, microphone, and audio buffer settings for the Audio page.
 
-export const SPEAKER_VOLUME_STEP = 10;
-export const MIC_VOLUME_STEP = 10;
+export const SPEAKER_VOLUME_STEP = 1;
+export const MIC_VOLUME_STEP = 1;
 export const AUDIO_BUFFER_LENGTH_MIN = 16;
 export const AUDIO_BUFFER_LENGTH_MAX = 128;
 export const AUDIO_BUFFER_LENGTH_HIGH_STUTTER_MAX = 44;

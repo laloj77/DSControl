@@ -2,7 +2,7 @@ import type { TriggerTestMode, TriggerTestTarget } from '@shared/protocol';
 import type { BridgeSnapshot } from '@shared/types';
 import { capControllerPowerSavingValue } from '../../common/controller-power-saving';
 
-export const TRIGGER_EFFECT_STEP = 10;
+export const TRIGGER_EFFECT_STEP = 1;
 
 export const TEST_TRIGGER_LOCK_MS = 2800;
 

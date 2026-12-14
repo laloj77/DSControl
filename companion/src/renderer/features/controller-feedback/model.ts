@@ -5,7 +5,7 @@ import {
   controllerPowerSavingActiveFromSnapshot
 } from '../../common/controller-power-saving';
 
-export const HAPTICS_STEP = 20;
+export const HAPTICS_STEP = 1;
 export const STANDARD_FEEDBACK_GAIN_PERCENT = 200;
 export const BOOSTED_FEEDBACK_GAIN_PERCENT = 500;
 export const TEST_HAPTICS_LOCK_MS = 5000;
