@@ -456,14 +456,13 @@ export function ControllerFeedbackPage({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-pill-btn ${testLocked && activeTestTarget === 'haptics' ? 'active' : ''}`}
+                    className={`audio-test-icon-btn ${testLocked && activeTestTarget === 'haptics' ? 'active' : ''}`}
                     aria-label={testLocked && activeTestTarget === 'haptics' ? 'Stop Test' : 'Test Haptics'}
                     title={testLocked && activeTestTarget === 'haptics' ? 'Stop Test' : 'Test Haptics'}
                     disabled={!connected || (testLocked ? activeTestTarget !== 'haptics' : (!controllerControlsAvailable || !snapshot.settings.hapticsEnabled))}
                     onClick={testLocked && activeTestTarget === 'haptics' ? stopFeedbackTest : () => { setActiveTestTarget('haptics'); runFeedbackTest(false); }}
                   >
-                    <span className="test-pill-dot" aria-hidden="true" />
-                    <span>{testLocked && activeTestTarget === 'haptics' ? 'Stop' : 'Test'}</span>
+                    {testLocked && activeTestTarget === 'haptics' ? <Stop size={11} /> : <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>}
                   </button>
                   <button
                     type="button"
@@ -533,14 +532,13 @@ export function ControllerFeedbackPage({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-pill-btn ${testLocked && activeTestTarget === 'rumble' ? 'active' : ''}`}
+                    className={`audio-test-icon-btn ${testLocked && activeTestTarget === 'rumble' ? 'active' : ''}`}
                     aria-label={testLocked && activeTestTarget === 'rumble' ? 'Stop Test' : 'Test Rumble'}
                     title={testLocked && activeTestTarget === 'rumble' ? 'Stop Test' : 'Test Rumble'}
                     disabled={!connected || (testLocked ? activeTestTarget !== 'rumble' : (!controllerControlsAvailable || !snapshot.settings.classicRumbleEnabled))}
                     onClick={testLocked && activeTestTarget === 'rumble' ? stopFeedbackTest : () => { setActiveTestTarget('rumble'); runFeedbackTest(true); }}
                   >
-                    <span className="test-pill-dot" aria-hidden="true" />
-                    <span>{testLocked && activeTestTarget === 'rumble' ? 'Stop' : 'Test'}</span>
+                    {testLocked && activeTestTarget === 'rumble' ? <Stop size={11} /> : <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>}
                   </button>
                   <button
                     type="button"
@@ -666,14 +664,13 @@ export function ControllerFeedbackPage({
                       <span className="trigger-test-mode-label">{label}</span>
                       <button
                         type="button"
-                        className={`audio-test-pill-btn ${triggers.triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
+                        className={`audio-test-icon-btn ${triggers.triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
                         aria-label={`Test Triggers: ${label}`}
                         title={`Test Triggers: ${label}`}
                         disabled={triggers.testTriggersUnavailable}
                         onClick={() => triggers.runTestAdaptiveTriggers(value)}
                       >
-                        <span className="test-pill-dot" aria-hidden="true" />
-                        <span>Test</span>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
                       </button>
                     </div>
                   ))}

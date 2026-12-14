@@ -205,14 +205,13 @@ export function ControllerAudioCard({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-pill-btn ${speakerTestLocked ? 'active' : ''}`}
+                    className={`audio-test-icon-btn ${speakerTestLocked ? 'active' : ''}`}
                     aria-label={speakerTestLocked ? 'Stop Test' : (headphones ? 'Test Headphones' : 'Test Speaker')}
                     title={speakerTestLocked ? 'Stop Test' : (headphones ? 'Test Headphones' : 'Test Speaker')}
                     disabled={!connected || (!speakerTestLocked && (!controllerControlsAvailable || !snapshot.settings.speakerEnabled))}
                     onClick={speakerTestLocked ? () => setSpeakerTestLocked(false) : runTestSpeaker}
                   >
-                    <span className="test-pill-dot" aria-hidden="true" />
-                    <span>{speakerTestLocked ? 'Stop' : 'Test'}</span>
+                    {speakerTestLocked ? <Stop size={11} /> : <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>}
                   </button>
                   <button
                     type="button"
@@ -288,14 +287,13 @@ export function ControllerAudioCard({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-pill-btn ${micTestLocked ? 'active' : ''}`}
+                    className={`audio-test-icon-btn ${micTestLocked ? 'active' : ''}`}
                     aria-label={micTestLocked ? 'Stop Test' : 'Test Mic'}
                     title={micTestLocked ? 'Stop Test' : 'Test Mic'}
                     disabled={!connected || (!micTestLocked && (!controllerControlsAvailable || !duplexMicEnabled))}
                     onClick={micTestLocked ? stopMicLiveListen : runTestMic}
                   >
-                    <span className="test-pill-dot" aria-hidden="true" />
-                    <span>{micTestLocked ? 'Stop' : 'Test'}</span>
+                    {micTestLocked ? <Stop size={11} /> : <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>}
                   </button>
                   <button
                     type="button"

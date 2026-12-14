@@ -244,14 +244,13 @@ export function AdaptiveTriggersPage({
                     <span className="trigger-test-mode-label">{label}</span>
                     <button
                       type="button"
-                      className={`audio-test-pill-btn ${triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
+                      className={`audio-test-icon-btn ${triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
                       aria-label={`Test Triggers: ${label}`}
                       title={`Test Triggers: ${label}`}
                       disabled={testTriggersUnavailable}
                       onClick={() => runTestAdaptiveTriggers(value)}
                     >
-                      <span className="test-pill-dot" aria-hidden="true" />
-                      <span>Test</span>
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
                     </button>
                   </div>
                 ))}

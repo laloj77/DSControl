@@ -678,25 +678,27 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   padding: 0;
-  border: 1px solid var(--section-border);
-  border-radius: 6px;
-  background: var(--surface-control);
-  color: var(--ink-muted);
+  flex-shrink: 0;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 7px;
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
   cursor: pointer;
-  transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
 }
 
 .audio-test-icon-btn:hover:not(:disabled) {
-  color: var(--ink);
-  background: var(--surface-control-hover);
+  color: #ffffff;
+  background: rgba(59, 130, 246, 0.25);
 }
 
 .audio-test-icon-btn.active {
   color: var(--danger);
   border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.16);
 }
 
 .audio-test-icon-btn:disabled {
