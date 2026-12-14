@@ -562,7 +562,7 @@ export function ControllerFeedbackPage({
             <button
               className="primary-action"
               type="button"
-              disabled={activeFeedbackTestUnavailable}
+              disabled={!connected || !controllerControlsAvailable || (!snapshot.settings.hapticsEnabled && !snapshot.settings.classicRumbleEnabled) || testLocked || pendingAction !== null}
               aria-describedby={feedbackTestError ? 'feedback-test-error' : undefined}
               onClick={runFeedbackTest}
             >
