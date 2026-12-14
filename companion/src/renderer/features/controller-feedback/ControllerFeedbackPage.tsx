@@ -5,6 +5,7 @@ import {
   IconDeviceMobileVibration as Vibrate,
   IconFlame,
   IconPlayerPlay as Play,
+  IconPlayerStop as Stop,
   IconTestPipe
 } from '@tabler/icons-react';
 import { IconHapticsController as Sparkles } from '../../common/icons/IconHapticsController';
@@ -425,6 +426,16 @@ export function ControllerFeedbackPage({
                   </div>
                   <button
                     type="button"
+                    className={`audio-test-icon-btn ${testLocked ? 'active' : ''}`}
+                    aria-label={testLocked ? 'Stop Test' : 'Test Haptics'}
+                    title={testLocked ? 'Stop Test' : 'Test Haptics'}
+                    disabled={!connected || (!testLocked && (!controllerControlsAvailable || !snapshot.settings.hapticsEnabled))}
+                    onClick={testLocked ? stopFeedbackTest : () => runFeedbackTest(false)}
+                  >
+                    {testLocked ? <Stop size={14} /> : <Play size={14} />}
+                  </button>
+                  <button
+                    type="button"
                     role="switch"
                     aria-checked={snapshot.settings.hapticsEnabled}
                     aria-label="Toggle haptics"
@@ -491,6 +502,16 @@ export function ControllerFeedbackPage({
                   </div>
                   <button
                     type="button"
+                    className={`audio-test-icon-btn ${testLocked ? 'active' : ''}`}
+                    aria-label={testLocked ? 'Stop Test' : 'Test Rumble'}
+                    title={testLocked ? 'Stop Test' : 'Test Rumble'}
+                    disabled={!connected || (!testLocked && (!controllerControlsAvailable || !snapshot.settings.classicRumbleEnabled))}
+                    onClick={testLocked ? stopFeedbackTest : () => runFeedbackTest(true)}
+                  >
+                    {testLocked ? <Stop size={14} /> : <Play size={14} />}
+                  </button>
+                  <button
+                    type="button"
                     role="switch"
                     aria-checked={snapshot.settings.classicRumbleEnabled}
                     aria-label="Toggle rumble"
@@ -546,46 +567,6 @@ export function ControllerFeedbackPage({
                   <span />
                 </button>
               </div>
-            </div>
-          </section>
-          <section className="feature-card test-card">
-            <div className="feature-card-title">
-              <span className="feature-icon"><IconTestPipe size={20} /></span>
-              <div className="title-copy">
-                <h3>Testing</h3>
-                <p>Run a short test to feel the current settings.</p>
-              </div>
-            </div>
-            {feedbackTestError ? (
-              <p id="feedback-test-error" className="feedback-test-error" role="alert">{feedbackTestError}</p>
-            ) : null}
-            <button
-              className="primary-action"
-              type="button"
-              disabled={!connected || !controllerControlsAvailable || (!snapshot.settings.hapticsEnabled && !snapshot.settings.classicRumbleEnabled) || testLocked || pendingAction !== null}
-              aria-describedby={feedbackTestError ? 'feedback-test-error' : undefined}
-              onClick={runFeedbackTest}
-            >
-              <Play size={15} />
-              {showClassicRumbleControl
-                ? connected && testLocked
-                  ? 'Testing'
-                  : 'Test Rumble'
-              : connected && testLocked
-                  ? 'Testing'
-                : connected && snapshot.status?.testHapticsCooldown
-                  ? 'Cooling Down'
-                  : 'Test Haptics'}
-            </button>
-            <button className="secondary-action" type="button" disabled={!testLocked} onClick={stopFeedbackTest}>
-              <span className="stop-glyph" aria-hidden="true" />
-              Stop Test
-            </button>
-            <div className={`feature-status test-status ${activeFeedbackStatusTone}`}>
-              <span className="status-badge">
-                <span className={`dot ${activeFeedbackStatusTone}`} />
-                <strong>{activeFeedbackStatusLabel}</strong>
-              </span>
             </div>
           </section>
         </div>

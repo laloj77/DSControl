@@ -213,8 +213,8 @@ export function useControllerFeedbackController(runtime: AppRuntime, input: Cont
     return window.bridge.testHaptics();
   }
 
-  function runFeedbackTest() {
-    const rumble = showClassicRumbleControl;
+  function runFeedbackTest(rumbleOverride?: boolean) {
+    const rumble = rumbleOverride ?? showClassicRumbleControl;
     let started = false;
     setTestLocked(true);
     setTestError(null);
