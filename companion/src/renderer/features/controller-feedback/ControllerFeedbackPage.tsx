@@ -547,26 +547,6 @@ export function ControllerFeedbackPage({
                   <span />
                 </button>
               </div>
-              <div
-                className="inline-switch feedback-boost-control haptics-boost-control"
-                title={feedbackBoostEnabled ? 'Feedback boost: up to 500%' : 'Enable feedback boost up to 500%'}
-              >
-                <span className="feedback-boost-label">
-                  <IconFlame size={16} aria-hidden="true" />
-                  Boost
-                </span>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={feedbackBoostEnabled}
-                  aria-label={feedbackBoostEnabled ? 'Disable feedback boost' : 'Enable feedback boost'}
-                  className={`switch ${feedbackBoostEnabled ? 'on' : ''}`}
-                  disabled={!connected || pendingAction !== null || feedbackBoostCommitPending}
-                  onClick={toggleFeedbackBoostEnabled}
-                >
-                  <span />
-                </button>
-              </div>
             </div>
           </section>
         </div>
