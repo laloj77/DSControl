@@ -205,13 +205,14 @@ export function ControllerAudioCard({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-icon-btn ${speakerTestLocked ? 'active' : ''}`}
+                    className={`audio-test-pill-btn ${speakerTestLocked ? 'active' : ''}`}
                     aria-label={speakerTestLocked ? 'Stop Test' : (headphones ? 'Test Headphones' : 'Test Speaker')}
                     title={speakerTestLocked ? 'Stop Test' : (headphones ? 'Test Headphones' : 'Test Speaker')}
                     disabled={!connected || (!speakerTestLocked && (!controllerControlsAvailable || !snapshot.settings.speakerEnabled))}
                     onClick={speakerTestLocked ? () => setSpeakerTestLocked(false) : runTestSpeaker}
                   >
-                    {speakerTestLocked ? <Stop size={14} /> : <Play size={14} />}
+                    <span className="test-pill-dot" aria-hidden="true" />
+                    <span>{speakerTestLocked ? 'Stop' : 'Test'}</span>
                   </button>
                   <button
                     type="button"
@@ -287,13 +288,14 @@ export function ControllerAudioCard({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-icon-btn ${micTestLocked ? 'active' : ''}`}
+                    className={`audio-test-pill-btn ${micTestLocked ? 'active' : ''}`}
                     aria-label={micTestLocked ? 'Stop Test' : 'Test Mic'}
                     title={micTestLocked ? 'Stop Test' : 'Test Mic'}
                     disabled={!connected || (!micTestLocked && (!controllerControlsAvailable || !duplexMicEnabled))}
                     onClick={micTestLocked ? stopMicLiveListen : runTestMic}
                   >
-                    {micTestLocked ? <Stop size={14} /> : <Play size={14} />}
+                    <span className="test-pill-dot" aria-hidden="true" />
+                    <span>{micTestLocked ? 'Stop' : 'Test'}</span>
                   </button>
                   <button
                     type="button"

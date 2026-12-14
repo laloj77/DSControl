@@ -456,13 +456,14 @@ export function ControllerFeedbackPage({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-icon-btn ${testLocked && activeTestTarget === 'haptics' ? 'active' : ''}`}
+                    className={`audio-test-pill-btn ${testLocked && activeTestTarget === 'haptics' ? 'active' : ''}`}
                     aria-label={testLocked && activeTestTarget === 'haptics' ? 'Stop Test' : 'Test Haptics'}
                     title={testLocked && activeTestTarget === 'haptics' ? 'Stop Test' : 'Test Haptics'}
                     disabled={!connected || (testLocked ? activeTestTarget !== 'haptics' : (!controllerControlsAvailable || !snapshot.settings.hapticsEnabled))}
                     onClick={testLocked && activeTestTarget === 'haptics' ? stopFeedbackTest : () => { setActiveTestTarget('haptics'); runFeedbackTest(false); }}
                   >
-                    {testLocked && activeTestTarget === 'haptics' ? <Stop size={14} /> : <Play size={14} />}
+                    <span className="test-pill-dot" aria-hidden="true" />
+                    <span>{testLocked && activeTestTarget === 'haptics' ? 'Stop' : 'Test'}</span>
                   </button>
                   <button
                     type="button"
@@ -532,13 +533,14 @@ export function ControllerFeedbackPage({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-icon-btn ${testLocked && activeTestTarget === 'rumble' ? 'active' : ''}`}
+                    className={`audio-test-pill-btn ${testLocked && activeTestTarget === 'rumble' ? 'active' : ''}`}
                     aria-label={testLocked && activeTestTarget === 'rumble' ? 'Stop Test' : 'Test Rumble'}
                     title={testLocked && activeTestTarget === 'rumble' ? 'Stop Test' : 'Test Rumble'}
                     disabled={!connected || (testLocked ? activeTestTarget !== 'rumble' : (!controllerControlsAvailable || !snapshot.settings.classicRumbleEnabled))}
                     onClick={testLocked && activeTestTarget === 'rumble' ? stopFeedbackTest : () => { setActiveTestTarget('rumble'); runFeedbackTest(true); }}
                   >
-                    {testLocked && activeTestTarget === 'rumble' ? <Stop size={14} /> : <Play size={14} />}
+                    <span className="test-pill-dot" aria-hidden="true" />
+                    <span>{testLocked && activeTestTarget === 'rumble' ? 'Stop' : 'Test'}</span>
                   </button>
                   <button
                     type="button"
@@ -664,13 +666,14 @@ export function ControllerFeedbackPage({
                       <span className="trigger-test-mode-label">{label}</span>
                       <button
                         type="button"
-                        className={`audio-test-icon-btn ${triggers.triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
+                        className={`audio-test-pill-btn ${triggers.triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
                         aria-label={`Test Triggers: ${label}`}
                         title={`Test Triggers: ${label}`}
                         disabled={triggers.testTriggersUnavailable}
                         onClick={() => triggers.runTestAdaptiveTriggers(value)}
                       >
-                        <Play size={14} />
+                        <span className="test-pill-dot" aria-hidden="true" />
+                        <span>Test</span>
                       </button>
                     </div>
                   ))}

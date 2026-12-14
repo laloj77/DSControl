@@ -877,3 +877,50 @@
 .haptics-page .lighting-compact-card {
   align-self: start;
 }
+
+.audio-test-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dce4f0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.audio-test-pill-btn .test-pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34c759;
+  flex-shrink: 0;
+}
+
+.audio-test-pill-btn:hover:not(:disabled) {
+  background: rgba(52, 199, 89, 0.14);
+  border-color: rgba(52, 199, 89, 0.45);
+  color: #ffffff;
+}
+
+.audio-test-pill-btn.active {
+  border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.14);
+  color: #ffffff;
+}
+
+.audio-test-pill-btn.active .test-pill-dot {
+  background: var(--danger);
+}
+
+.audio-test-pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
