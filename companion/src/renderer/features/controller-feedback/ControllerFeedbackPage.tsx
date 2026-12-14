@@ -35,6 +35,8 @@ import { ControllerAudioCard } from '../controller-audio/ControllerAudioPage';
 import type { ControllerAudioController } from '../controller-audio/use-controller-audio-controller';
 import { ControllerLightingCard } from '../controller-lighting/ControllerLightingPage';
 import type { ControllerLightingController } from '../controller-lighting/use-controller-lighting-controller';
+import { ControllerShortcutsCard } from '../settings/ControllerShortcutsPage';
+import type { SettingsController } from '../settings/use-settings-controller';
 import type { TriggerLabController } from '../trigger-lab/use-trigger-lab-controller';
 import { HAPTICS_STEP, snapHapticsValue } from './model';
 import type { ControllerFeedbackController } from './use-controller-feedback-controller';
@@ -51,6 +53,7 @@ export interface ControllerFeedbackPageProps {
   readonly lighting?: ControllerLightingController;
   readonly triggers?: AdaptiveTriggersController;
   readonly triggerLab?: TriggerLabController;
+  readonly settings?: SettingsController;
   readonly snapshot: BridgeSnapshot;
   readonly connected: boolean;
   readonly controllerControlsAvailable: boolean;
@@ -68,6 +71,7 @@ export function ControllerFeedbackPage({
   lighting,
   triggers,
   triggerLab,
+  settings,
   snapshot,
   connected,
   controllerControlsAvailable,
@@ -687,7 +691,7 @@ export function ControllerFeedbackPage({
             </section>
           )}
           </div>
-          {(audio || lighting) && (
+          {(audio || lighting || settings) && (
             <div className="haptics-right-column">
               {audio && (
                 <ControllerAudioCard
@@ -698,14 +702,21 @@ export function ControllerFeedbackPage({
                   pendingAction={pendingAction}
                 />
               )}
-              {lighting && (
-                <ControllerLightingCard
-                  controller={lighting}
-                  snapshot={snapshot}
-                  connected={connected}
-                  controllerControlsAvailable={controllerControlsAvailable}
-                  pendingAction={pendingAction}
-                />
+              {(lighting || settings) && (
+                <div className="haptics-right-lower">
+                  {lighting && (
+                    <ControllerLightingCard
+                      controller={lighting}
+                      snapshot={snapshot}
+                      connected={connected}
+                      controllerControlsAvailable={controllerControlsAvailable}
+                      pendingAction={pendingAction}
+                    />
+                  )}
+                  {settings && (
+                    <ControllerShortcutsCard settings={settings} />
+                  )}
+                </div>
               )}
             </div>
           )}

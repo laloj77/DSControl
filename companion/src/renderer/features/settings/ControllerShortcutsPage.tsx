@@ -2,10 +2,13 @@ import type { ReactNode } from 'react';
 import { ShortcutSettings } from './ControllerBridgeSettings';
 import type { SettingsController } from './use-settings-controller';
 
-export interface ControllerShortcutsPageProps {
+export interface ControllerShortcutsCardProps {
+  readonly settings: SettingsController;
+}
+
+export interface ControllerShortcutsPageProps extends ControllerShortcutsCardProps {
   readonly active: boolean;
   readonly navigation: ReactNode;
-  readonly settings: SettingsController;
 }
 
 export function ControllerShortcutsPage({ active, navigation, settings }: ControllerShortcutsPageProps) {
@@ -19,7 +22,15 @@ export function ControllerShortcutsPage({ active, navigation, settings }: Contro
     >
       {navigation}
       <div className="feature-card-grid">
-        <section className="feature-card">
+        <ControllerShortcutsCard settings={settings} />
+      </div>
+    </div>
+  );
+}
+
+export function ControllerShortcutsCard({ settings }: ControllerShortcutsCardProps) {
+  return (
+        <section className="feature-card shortcuts-compact-card">
           <div className="settings-list">
             <ShortcutSettings
               model={settings.model}
@@ -28,7 +39,5 @@ export function ControllerShortcutsPage({ active, navigation, settings }: Contro
             />
           </div>
         </section>
-      </div>
-    </div>
   );
 }

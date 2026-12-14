@@ -856,9 +856,19 @@
   align-items: stretch;
 }
 
+.control-page.haptics-page {
+  padding-top: 6px;
+}
+
 .haptics-left-column,
 .haptics-right-column {
   display: contents;
+}
+
+.haptics-right-lower {
+  display: grid;
+  gap: 14px;
+  align-self: start;
 }
 
 .haptics-page .lighting-compact-card {

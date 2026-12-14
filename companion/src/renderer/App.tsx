@@ -360,13 +360,13 @@ export function App() {
             <ControllerFeedbackPage
               active={activeControlTab === 'haptics' || audioHapticsOpen}
               audioHapticsOpen={audioHapticsOpen}
-              navigation={dualSenseNavigation}
               feedback={feedback}
               lab={audioHapticsLab}
               audio={audio}
               lighting={lighting}
               triggers={triggers}
               triggerLab={triggerLab}
+              settings={settingsPage}
               snapshot={snapshot}
               connected={connected}
               controllerControlsAvailable={controllerControlsAvailable}
