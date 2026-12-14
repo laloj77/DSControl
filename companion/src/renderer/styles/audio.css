@@ -665,7 +665,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.haptics-page .audio-compact-range {
+.haptics-page .audio-compact-range,
+.lighting-page .audio-compact-range,
+.triggers-page .audio-compact-range {
   max-width: 160px;
 }
 

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { IconSunHigh, IconPalette as Palette } from '@tabler/icons-react';
 import type { BridgeSnapshot } from '@shared/types';
 import { PERCENT_SLIDER_TICKS, sliderTickClass } from '../../common/slider-ticks';
@@ -33,6 +33,7 @@ export function ControllerLightingPage({
   controllerControlsAvailable,
   pendingAction
 }: ControllerLightingPageProps) {
+  const [brightnessDragging, setBrightnessDragging] = useState(false);
   const {
     lightbarSupported,
     lightbarOverrideSupported,
@@ -81,43 +82,64 @@ export function ControllerLightingPage({
                 <p>Set the controller light bar brightness</p>
               </div>
             </div>
-            <div className="framed-slider">
-              <label className="slider-row">
-                <span>0%</span>
-                <div className="range-control">
-                  <input
-                    type="range"
-                    min="0"
-                    max={percentSliderMax}
-                    step={LIGHTBAR_BRIGHTNESS_STEP}
-                    value={lightbarBrightnessValue}
-                    disabled={!connected || !lightbarSupported || !snapshot.settings.lightbarEnabled}
-                    style={{ '--range-fill': `${(lightbarBrightnessValue / percentSliderMax) * 100}%` } as CSSProperties}
-                    onPointerDown={() => {
-                      lightbarBrightnessEditingRef.current = true;
-                    }}
-                    onChange={(event) => setLightbarBrightnessValue(snapLightbarBrightness(Number(event.currentTarget.value)))}
-                    onPointerUp={() => void commitLightbar()}
-                    onKeyDown={(event) => {
-                      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+            <div className="audio-compact-sliders">
+              <div className="audio-compact-slider-block">
+                <div className="audio-compact-slider-row">
+                  <span className="audio-mute-icon-btn" aria-hidden="true">
+                    <IconSunHigh size={15} />
+                  </span>
+                  <div className="range-control audio-compact-range">
+                    <input
+                      type="range"
+                      min="0"
+                      max={percentSliderMax}
+                      step={LIGHTBAR_BRIGHTNESS_STEP}
+                      value={lightbarBrightnessValue}
+                      disabled={!connected || !lightbarSupported || !snapshot.settings.lightbarEnabled}
+                      style={{ '--range-fill': `${(lightbarBrightnessValue / percentSliderMax) * 100}%` } as CSSProperties}
+                      onPointerDown={() => {
                         lightbarBrightnessEditingRef.current = true;
-                      }
-                    }}
-                    onKeyUp={(event) => {
-                      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                        setBrightnessDragging(true);
+                      }}
+                      onChange={(event) => setLightbarBrightnessValue(snapLightbarBrightness(Number(event.currentTarget.value)))}
+                      onPointerUp={() => {
+                        setBrightnessDragging(false);
                         void commitLightbar();
-                      }
-                    }}
-                    onBlur={() => void commitLightbar()}
-                  />
-                  <div className="range-ticks" aria-hidden="true">
-                    {PERCENT_SLIDER_TICKS.map((value) => (
-                      <span key={value} className={sliderTickClass(value, 100)} />
-                    ))}
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          lightbarBrightnessEditingRef.current = true;
+                          setBrightnessDragging(true);
+                        }
+                      }}
+                      onKeyUp={(event) => {
+                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          setBrightnessDragging(false);
+                          void commitLightbar();
+                        }
+                      }}
+                      onBlur={() => {
+                        setBrightnessDragging(false);
+                        void commitLightbar();
+                      }}
+                    />
                   </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={snapshot.settings.lightbarEnabled}
+                    aria-label="Enable lighting"
+                    className={`switch ${snapshot.settings.lightbarEnabled ? 'on' : ''}`}
+                    disabled={!controllerControlsAvailable || !lightbarSupported || pendingAction !== null}
+                    onClick={toggleLightbarEnabled}
+                  >
+                    <span />
+                  </button>
                 </div>
-                <strong>{lightbarBrightnessValue}%</strong>
-              </label>
+                {brightnessDragging && (
+                  <div className="audio-slider-live-percent">{lightbarBrightnessValue}%</div>
+                )}
+              </div>
             </div>
           </section>
           <section className="feature-card behavior-card">

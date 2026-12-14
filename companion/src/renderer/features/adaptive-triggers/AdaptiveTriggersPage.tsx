@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { DashboardPinButton } from '../overview/dashboard-pins';
 import {
   IconDeviceGamepad2,
@@ -46,6 +46,7 @@ export function AdaptiveTriggersPage({
   controllerControlsAvailable,
   pendingAction
 }: AdaptiveTriggersPageProps) {
+  const [intensityDragging, setIntensityDragging] = useState(false);
   const {
     adaptiveTriggersSupported,
     adaptiveTriggersEnabled,
@@ -165,45 +166,66 @@ export function AdaptiveTriggersPage({
                 <p>Set the overall strength of adaptive trigger effects</p>
               </div>
             </div>
-            <div className="framed-slider">
-              <label className="slider-row">
-                <span>0%</span>
-                <div className="range-control">
-                  <input
-                    type="range"
-                    min="0"
-                    max={percentSliderMax}
-                    step={TRIGGER_EFFECT_STEP}
-                    value={triggerEffectIntensityValue}
-                    disabled={!connected || !adaptiveTriggersSupported || !snapshot.settings.adaptiveTriggersEnabled}
-                    style={{ '--range-fill': `${(triggerEffectIntensityValue / percentSliderMax) * 100}%` } as CSSProperties}
-                    onPointerDown={() => {
-                      triggerEffectEditingRef.current = true;
-                    }}
-                    onChange={(event) => (
-                      setTriggerEffectIntensityValue(snapTriggerEffectIntensity(Number(event.currentTarget.value)))
-                    )}
-                    onPointerUp={() => void commitTriggerEffectIntensity()}
-                    onKeyDown={(event) => {
-                      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+            <div className="audio-compact-sliders">
+              <div className="audio-compact-slider-block">
+                <div className="audio-compact-slider-row">
+                  <span className="audio-mute-icon-btn" aria-hidden="true">
+                    <IconDeviceGamepad2 size={15} />
+                  </span>
+                  <div className="range-control audio-compact-range">
+                    <input
+                      type="range"
+                      min="0"
+                      max={percentSliderMax}
+                      step={TRIGGER_EFFECT_STEP}
+                      value={triggerEffectIntensityValue}
+                      disabled={!connected || !adaptiveTriggersSupported || !snapshot.settings.adaptiveTriggersEnabled}
+                      style={{ '--range-fill': `${(triggerEffectIntensityValue / percentSliderMax) * 100}%` } as CSSProperties}
+                      onPointerDown={() => {
                         triggerEffectEditingRef.current = true;
-                      }
-                    }}
-                    onKeyUp={(event) => {
-                      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                        setIntensityDragging(true);
+                      }}
+                      onChange={(event) => (
+                        setTriggerEffectIntensityValue(snapTriggerEffectIntensity(Number(event.currentTarget.value)))
+                      )}
+                      onPointerUp={() => {
+                        setIntensityDragging(false);
                         void commitTriggerEffectIntensity();
-                      }
-                    }}
-                    onBlur={() => void commitTriggerEffectIntensity()}
-                  />
-                  <div className="range-ticks" aria-hidden="true">
-                    {PERCENT_SLIDER_TICKS.map((value) => (
-                      <span key={value} className={sliderTickClass(value, 100)} />
-                    ))}
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          triggerEffectEditingRef.current = true;
+                          setIntensityDragging(true);
+                        }
+                      }}
+                      onKeyUp={(event) => {
+                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          setIntensityDragging(false);
+                          void commitTriggerEffectIntensity();
+                        }
+                      }}
+                      onBlur={() => {
+                        setIntensityDragging(false);
+                        void commitTriggerEffectIntensity();
+                      }}
+                    />
                   </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={snapshot.settings.adaptiveTriggersEnabled}
+                    aria-label="Enable adaptive triggers"
+                    className={`switch ${snapshot.settings.adaptiveTriggersEnabled ? 'on' : ''}`}
+                    disabled={!controllerControlsAvailable || !adaptiveTriggersSupported || pendingAction !== null}
+                    onClick={toggleAdaptiveTriggersEnabled}
+                  >
+                    <span />
+                  </button>
                 </div>
-                <strong>{triggerEffectIntensityValue}%</strong>
-              </label>
+                {intensityDragging && (
+                  <div className="audio-slider-live-percent">{triggerEffectIntensityValue}%</div>
+                )}
+              </div>
             </div>
           </section>
           <section className="feature-card test-card">
