@@ -216,25 +216,28 @@ export function useControllerFeedbackController(runtime: AppRuntime, input: Cont
 
   function runFeedbackTest(rumbleOverride?: boolean) {
     const rumble = rumbleOverride ?? showClassicRumbleControl;
-    let started = false;
+    const totalSeconds = Math.max(1, Math.min(30, testDurationSeconds));
     setTestLocked(true);
     setTestError(null);
     void runAction(rumble ? 'test-rumble' : 'test', async () => {
+      let lastSnapshot = snapshot;
       try {
-        const next = await startFeedbackTest(rumble);
-        started = true;
-        return next;
+        for (let sec = 0; sec < totalSeconds; sec += 1) {
+          lastSnapshot = await startFeedbackTest(rumble);
+          if (sec + 1 < totalSeconds) {
+            await new Promise<void>((resolve) => {
+              window.setTimeout(resolve, 1000);
+            });
+          }
+        }
+        return lastSnapshot;
       } catch (error) {
         // The bridge refused the test; say why and let the user retry at once.
         setTestError(feedbackTestErrorMessage(error));
         throw error;
       }
     }).finally(() => {
-      if (started) {
-        window.setTimeout(() => setTestLocked(false), Math.max(1, Math.min(30, testDurationSeconds)) * 1000);
-      } else {
-        setTestLocked(false);
-      }
+      setTestLocked(false);
     });
   }
 
