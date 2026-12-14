@@ -678,12 +678,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 17px;
-  height: 17px;
+  width: 14px;
+  height: 14px;
   padding: 0;
   flex-shrink: 0;
   border: 1px solid rgba(59, 130, 246, 0.35);
-  border-radius: 5px;
+  border-radius: 4px;
   background: rgba(59, 130, 246, 0.12);
   color: #93c5fd;
   cursor: pointer;
@@ -691,8 +691,8 @@
 }
 
 .audio-test-icon-btn svg {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 .audio-test-icon-btn:hover:not(:disabled) {
