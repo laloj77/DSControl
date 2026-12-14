@@ -783,28 +783,28 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   padding-top: 4px;
 }
 
 .lighting-minimal-swatches .swatch-btn,
 .lighting-minimal-swatches .swatch-custom {
-  width: 20px;
-  height: 20px;
-  min-width: 20px;
-  min-height: 20px;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
   border-radius: 50%;
 }
 
 .lighting-minimal-swatches .swatch-btn {
   padding: 0;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   background: var(--swatch);
 }
 
 .lighting-minimal-swatches .swatch-btn.active {
   border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25);
 }
 
 .test-duration-row {
