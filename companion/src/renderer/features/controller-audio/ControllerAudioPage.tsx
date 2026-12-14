@@ -404,6 +404,19 @@ export function ControllerAudioPage({
                   </div>
                 </div>
               </div>
+              <label className="test-duration-row">
+                <span>Test duration (s)</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={audio.testDurationSeconds}
+                  onChange={(event) => {
+                    const next = Math.max(1, Math.min(30, Number(event.currentTarget.value) || 1));
+                    audio.setTestDurationSeconds(next);
+                  }}
+                />
+              </label>
           </section>
         </div>
     </div>

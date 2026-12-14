@@ -160,12 +160,6 @@ export function AdaptiveTriggersPage({
         ) : (
         <div className="feature-card-grid">
           <section className="feature-card preset-card">
-            <div className="feature-card-title title-only">
-              <div className="title-copy">
-                <h3>Intensity</h3>
-                <p>Set the overall strength of adaptive trigger effects</p>
-              </div>
-            </div>
             <div className="audio-compact-sliders">
               <div className="audio-compact-slider-block">
                 <div className="audio-compact-slider-row">
@@ -212,16 +206,6 @@ export function AdaptiveTriggersPage({
                   </div>
                   <button
                     type="button"
-                    className={`audio-test-icon-btn ${triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
-                    aria-label="Test Triggers"
-                    title="Test Triggers"
-                    disabled={testTriggersUnavailable}
-                    onClick={runTestAdaptiveTriggers}
-                  >
-                    <Play size={14} />
-                  </button>
-                  <button
-                    type="button"
                     role="switch"
                     aria-checked={snapshot.settings.adaptiveTriggersEnabled}
                     aria-label="Enable adaptive triggers"
@@ -231,37 +215,51 @@ export function AdaptiveTriggersPage({
                   >
                     <span />
                   </button>
+                  <button
+                    type="button"
+                    className="audio-test-icon-btn"
+                    aria-label="Reset Triggers"
+                    title="Reset Triggers"
+                    disabled={!connected || !adaptiveTriggersSupported || adaptiveTriggerOutputActive || pendingAction !== null}
+                    onClick={resetAdaptiveTriggers}
+                  >
+                    <RefreshCcw size={14} />
+                  </button>
                 </div>
                 {intensityDragging && (
                   <div className="audio-slider-live-percent">{triggerEffectIntensityValue}%</div>
                 )}
               </div>
-              <div className="select-row wide-select trigger-test-mode-control">
-                <CustomSelect
-                  value={snapshot.settings.triggerTestMode}
-                  disabled={
-                    !connected
-                    || !adaptiveTriggersSupported
-                    || !snapshot.settings.adaptiveTriggersEnabled
-                    || adaptiveTriggerOutputActive
-                    || pendingAction !== null
-                  }
-                  options={TRIGGER_TEST_MODE_OPTIONS}
-                  ariaLabel="Trigger test type"
-                  onChange={setTriggerTestMode}
+              <div className="trigger-test-modes-list">
+                {TRIGGER_TEST_MODE_OPTIONS.map((option) => (
+                  <div key={option.value} className="trigger-test-mode-row">
+                    <span className="trigger-test-mode-label">{option.label}</span>
+                    <button
+                      type="button"
+                      className={`audio-test-icon-btn ${triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
+                      aria-label={`Test Triggers: ${option.label}`}
+                      title={`Test Triggers: ${option.label}`}
+                      disabled={testTriggersUnavailable}
+                      onClick={() => runTestAdaptiveTriggers(option.value)}
+                    >
+                      <Play size={14} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <label className="test-duration-row">
+                <span>Test duration (s)</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={triggers.testDurationSeconds}
+                  onChange={(event) => {
+                    const next = Math.max(1, Math.min(30, Number(event.currentTarget.value) || 1));
+                    triggers.setTestDurationSeconds(next);
+                  }}
                 />
-              </div>
-              <div className="trigger-action-row">
-                <button
-                  className="secondary-action"
-                  type="button"
-                  disabled={!connected || !adaptiveTriggersSupported || adaptiveTriggerOutputActive || pendingAction !== null}
-                  onClick={resetAdaptiveTriggers}
-                >
-                  <RefreshCcw size={14} />
-                  Reset Triggers
-                </button>
-              </div>
+              </label>
             </div>
           </section>
         </div>

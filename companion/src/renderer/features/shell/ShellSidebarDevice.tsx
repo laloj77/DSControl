@@ -25,7 +25,7 @@ export function ShellSidebarDevice({ device, bridgeSelector, onOpenDevices }: {
   return (
     <div className="sidebar-device-controls">
       <div
-        className={`hero-main device-status-${device.tone}`}
+        className={`hero-main device-status-${device.tone} ${device.powerLabel === 'Charging' ? 'is-charging' : ''}`}
         role={devicesAvailable ? 'button' : undefined}
         tabIndex={devicesAvailable ? 0 : undefined}
         aria-label={devicesAvailable ? 'Open Devices' : undefined}

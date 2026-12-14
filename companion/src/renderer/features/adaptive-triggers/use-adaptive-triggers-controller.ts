@@ -91,7 +91,9 @@ export function useAdaptiveTriggersController(runtime: AppRuntime) {
     void commitTriggerEffectIntensity(snappedValue);
   }
 
-  function runTestAdaptiveTriggers() {
+  const [testDurationSeconds, setTestDurationSeconds] = useState(5);
+
+  function runTestAdaptiveTriggers(modeOverride?: TriggerTestMode) {
     setTriggerTestLocked(true);
     void runAction('triggers', async () => {
       if (
@@ -101,9 +103,9 @@ export function useAdaptiveTriggersController(runtime: AppRuntime) {
       ) {
         await window.bridge.setTriggerEffectIntensity(triggerEffectIntensityValue);
       }
-      return window.bridge.testAdaptiveTriggers(snapshot?.settings.triggerTestMode ?? 'feedback', triggerTarget);
+      return window.bridge.testAdaptiveTriggers(modeOverride ?? snapshot?.settings.triggerTestMode ?? 'feedback', triggerTarget);
     }).finally(() => {
-      window.setTimeout(() => setTriggerTestLocked(false), TEST_TRIGGER_LOCK_MS);
+      window.setTimeout(() => setTriggerTestLocked(false), Math.max(1, testDurationSeconds) * 1000);
     });
   }
 
@@ -143,6 +145,8 @@ export function useAdaptiveTriggersController(runtime: AppRuntime) {
     commitTriggerEffectIntensity,
     setTriggerIntensityPreset,
     runTestAdaptiveTriggers,
+    testDurationSeconds,
+    setTestDurationSeconds,
     setTriggerTestMode,
     toggleAdaptiveTriggersEnabled,
     syncSnapshot

@@ -76,12 +76,6 @@ export function ControllerLightingPage({
         {navigation}
         <div className="feature-card-grid lighting-grid">
           <section className="feature-card preset-card">
-            <div className="feature-card-title title-only">
-              <div className="title-copy">
-                <h3>Brightness</h3>
-                <p>Set the controller light bar brightness</p>
-              </div>
-            </div>
             <div className="audio-compact-sliders">
               <div className="audio-compact-slider-block">
                 <div className="audio-compact-slider-row">
@@ -140,35 +134,7 @@ export function ControllerLightingPage({
                   <div className="audio-slider-live-percent">{lightbarBrightnessValue}%</div>
                 )}
               </div>
-            </div>
-          </section>
-          <section className="feature-card behavior-card">
-            <div className="feature-card-title">
-              <span className="feature-icon"><Palette size={20} /></span>
-              <div className="title-copy">
-                <h3>Behavior</h3>
-                <p>Set light bar behavior</p>
-              </div>
-            </div>
-            <div className="behavior-toggle-row">
-              <div>
-                <strong>Light Bar Override</strong>
-                <p>Use app-controlled lighting instead of the default controller behavior</p>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={snapshot.settings.lightbarOverrideEnabled}
-                className={`switch ${snapshot.settings.lightbarOverrideEnabled ? 'on' : ''}`}
-                disabled={!connected || !lightbarOverrideSupported || !snapshot.settings.lightbarEnabled}
-                onClick={toggleLightbarOverride}
-              >
-                <span />
-              </button>
-            </div>
-            <div className="light-color-panel">
-              <strong>Light Color</strong>
-              <div className="behavior-swatches" aria-label="Light bar color">
+              <div className="behavior-swatches lighting-minimal-swatches" aria-label="Light bar color">
                 {LIGHTBAR_SWATCHES.map((color) => (
                   <button
                     key={color}
@@ -239,16 +205,6 @@ export function ControllerLightingPage({
                   )}
                 </div>
               </div>
-              <div className="light-color-meta">
-                <strong>{lightbarColorName(lightbarColor)}</strong>
-                <span>{normalizedLightbarColor.toUpperCase()}</span>
-              </div>
-            </div>
-            <div className="feature-status lighting-status">
-              <span className={`status-badge ${lightbarStateActive ? 'good' : 'idle'}`}>
-                <span className={`dot ${lightbarStateActive ? 'good' : 'idle'}`} />
-                <strong>{lightbarStateLabel}</strong>
-              </span>
             </div>
           </section>
         </div>

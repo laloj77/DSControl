@@ -353,7 +353,7 @@ export function useControllerAudioController(runtime: AppRuntime, { lightbarComm
           setMicVolumeValue(snapMicVolume(next.settings.micVolumePercent));
           micVolumeEditingRef.current = false;
         }
-        await playMicLiveListen(TEST_MIC_LISTEN_MS, setMicLiveLevel);
+        await playMicLiveListen(Math.max(1, testDurationSeconds) * 1000, setMicLiveLevel);
       } catch (error) {
         const message = error instanceof Error ? error.message : BRIDGE_MIC_ENDPOINT_UNAVAILABLE;
         setMicTestError(message);
@@ -398,6 +398,8 @@ export function useControllerAudioController(runtime: AppRuntime, { lightbarComm
     }
   }
 
+  const [testDurationSeconds, setTestDurationSeconds] = useState(5);
+
   return {
     personaTransitionActive,
     speakerVolumeSupported,
@@ -423,6 +425,8 @@ export function useControllerAudioController(runtime: AppRuntime, { lightbarComm
     setMicTestLocked,
     micTestError,
     setMicTestError,
+    testDurationSeconds,
+    setTestDurationSeconds,
     speakerVolumeCommitPending,
     setSpeakerVolumeCommitPending,
     micVolumeCommitPending,

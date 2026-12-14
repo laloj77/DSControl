@@ -63,6 +63,8 @@ export function ControllerFeedbackPage({
     showClassicRumbleControl,
     setShowClassicRumbleControl,
     testLocked,
+    testDurationSeconds,
+    setTestDurationSeconds,
     hapticsCommitPending,
     classicRumbleV1CommitPending,
     feedbackBoostCommitPending,
@@ -522,6 +524,17 @@ export function ControllerFeedbackPage({
                   >
                     <span />
                   </button>
+                  <button
+                    type="button"
+                    className={`audio-test-icon-btn haptics-v1-inline-btn ${classicRumbleV1Enabled ? 'active' : ''}`}
+                    aria-pressed={classicRumbleV1Enabled}
+                    aria-label={classicRumbleV1Enabled ? 'Disable v1 rumble mode' : 'Enable v1 rumble mode'}
+                    title={classicRumbleV1Enabled ? 'Classic rumble: v1 compatibility mode' : 'Classic rumble: v2 default mode'}
+                    disabled={!connected || pendingAction !== null || classicRumbleV1CommitPending}
+                    onClick={toggleClassicRumbleV1Enabled}
+                  >
+                    v1
+                  </button>
                 </div>
                 {classicRumbleDragging && (
                   <div className="audio-slider-live-percent">
@@ -529,25 +542,16 @@ export function ControllerFeedbackPage({
                   </div>
                 )}
               </div>
-            </div>
-            <div className="haptics-intensity-switches">
-              <div
-                className="inline-switch feedback-boost-control haptics-rumble-v1-control"
-                title={classicRumbleV1Enabled ? 'Classic rumble: v1 compatibility mode' : 'Classic rumble: v2 default mode'}
-              >
-                <span className="feedback-boost-label">v1 Rumble</span>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={classicRumbleV1Enabled}
-                  aria-label={classicRumbleV1Enabled ? 'Disable v1 rumble mode' : 'Enable v1 rumble mode'}
-                  className={`switch ${classicRumbleV1Enabled ? 'on' : ''}`}
-                  disabled={!connected || pendingAction !== null || classicRumbleV1CommitPending}
-                  onClick={toggleClassicRumbleV1Enabled}
-                >
-                  <span />
-                </button>
-              </div>
+              <label className="test-duration-row">
+                <span>Test duration (s)</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={testDurationSeconds}
+                  onChange={(event) => setTestDurationSeconds(Math.max(1, Math.min(30, Number(event.currentTarget.value) || 1)))}
+                />
+              </label>
             </div>
           </section>
         </div>

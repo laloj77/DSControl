@@ -512,3 +512,23 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+.hero-main.is-charging {
+  border-color: rgba(245, 196, 81, 0.72);
+  animation: hero-charging-pulse 2.4s ease-in-out infinite;
+}
+
+.hero-main.is-charging .device-power-indicator {
+  color: #f5c451;
+}
+
+@keyframes hero-charging-pulse {
+  0%, 100% {
+    border-color: rgba(245, 196, 81, 0.85);
+    box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.18), 0 0 14px rgba(245, 196, 81, 0.14);
+  }
+  50% {
+    border-color: rgba(245, 196, 81, 0.35);
+    box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.05), 0 0 4px rgba(245, 196, 81, 0.04);
+  }
+}

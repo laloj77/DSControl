@@ -35,6 +35,7 @@ export function useControllerFeedbackController(runtime: AppRuntime, input: Cont
   const [classicRumbleValue, setClassicRumbleValue] = useState(100);
   const [showClassicRumbleControl, setShowClassicRumbleControl] = useState(false);
   const [testLocked, setTestLocked] = useState(false);
+  const [testDurationSeconds, setTestDurationSeconds] = useState(5);
   // Why the last test of the selected mode failed; cleared by the next test or a mode switch.
   const [testError, setTestError] = useState<string | null>(null);
   const [hapticsCommitPending, setHapticsCommitPending] = useState(false);
@@ -230,7 +231,7 @@ export function useControllerFeedbackController(runtime: AppRuntime, input: Cont
       }
     }).finally(() => {
       if (started) {
-        window.setTimeout(() => setTestLocked(false), TEST_HAPTICS_LOCK_MS);
+        window.setTimeout(() => setTestLocked(false), Math.max(1, Math.min(30, testDurationSeconds)) * 1000);
       } else {
         setTestLocked(false);
       }
@@ -299,6 +300,8 @@ export function useControllerFeedbackController(runtime: AppRuntime, input: Cont
     showClassicRumbleControl,
     setShowClassicRumbleControl,
     testLocked,
+    testDurationSeconds,
+    setTestDurationSeconds,
     hapticsCommitPending,
     classicRumbleV1CommitPending,
     feedbackBoostCommitPending,
