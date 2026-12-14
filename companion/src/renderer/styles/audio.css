@@ -580,6 +580,7 @@
 }
 
 .audio-compact-slider-block {
+  position: relative;
   display: grid;
   gap: 4px;
 }
@@ -652,11 +653,20 @@
 }
 
 .audio-slider-live-percent {
-  padding-left: 38px;
+  position: absolute;
+  left: 34px;
+  top: 100%;
+  margin-top: 1px;
+  pointer-events: none;
+  z-index: 10;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-strong);
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.haptics-page .audio-compact-range {
+  max-width: 160px;
 }
 
 .audio-test-icon-btn {
