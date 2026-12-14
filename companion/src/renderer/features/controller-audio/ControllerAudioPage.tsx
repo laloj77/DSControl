@@ -410,10 +410,10 @@ export function ControllerAudioPage({
                   type="number"
                   min={1}
                   max={30}
-                  value={audio.testDurationSeconds}
+                  value={controller.testDurationSeconds}
                   onChange={(event) => {
                     const next = Math.max(1, Math.min(30, Number(event.currentTarget.value) || 1));
-                    audio.setTestDurationSeconds(next);
+                    controller.setTestDurationSeconds(next);
                   }}
                 />
               </label>
