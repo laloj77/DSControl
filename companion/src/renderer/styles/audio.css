@@ -818,12 +818,12 @@
 }
 
 .test-duration-select {
-  padding: 5px 10px;
+  padding: 3px 7px;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: #1a1f29;
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   color-scheme: dark;
@@ -832,7 +832,7 @@
 .test-duration-select option {
   background: #1a1f29;
   color: #f5f7fa;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 .haptics-v1-inline-btn {
