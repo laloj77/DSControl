@@ -192,6 +192,69 @@
   transform: rotate(45deg);
 }
 
+.lighting-page .preset-card {
+  overflow: visible;
+}
+
+.behavior-swatches.lighting-minimal-swatches {
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.behavior-swatches.lighting-minimal-swatches > button,
+.behavior-swatches.lighting-minimal-swatches .custom-color-anchor,
+.behavior-swatches.lighting-minimal-swatches .custom-color-swatch {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.behavior-swatches.lighting-minimal-swatches > button {
+  border: 1.5px solid rgba(241, 245, 255, 0.22);
+  box-shadow: none;
+}
+
+.behavior-swatches.lighting-minimal-swatches > button.active,
+.behavior-swatches.lighting-minimal-swatches .custom-color-swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--accent-border-strong);
+}
+
+.behavior-swatches.lighting-minimal-swatches .custom-color-swatch::before {
+  border-radius: 50%;
+}
+
+.behavior-swatches.lighting-minimal-swatches .custom-color-fill {
+  inset: 2px;
+  border-radius: 50%;
+}
+
+.behavior-swatches.lighting-minimal-swatches .custom-color-swatch svg {
+  width: 10px;
+  height: 10px;
+}
+
+.behavior-swatches.lighting-minimal-swatches .custom-color-popover {
+  top: calc(100% + 8px);
+  bottom: auto;
+  left: 0;
+  right: auto;
+}
+
+.behavior-swatches.lighting-minimal-swatches .custom-color-popover::before {
+  top: -6px;
+  bottom: auto;
+  left: 4px;
+  right: auto;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 1px solid rgba(102, 126, 156, 0.62);
+  border-top: 1px solid rgba(102, 126, 156, 0.62);
+}
+
 .custom-color-popover-head,
 .custom-color-picker-row {
   display: flex;

@@ -620,7 +620,7 @@
   width: 100%;
   box-sizing: border-box;
   padding-left: 34px;
-  padding-right: 64px;
+  padding-right: 82px;
 }
 
 .audio-mute-icon-btn {
@@ -702,6 +702,9 @@
 }
 
 .audio-gain-control {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
   display: grid;
   gap: 6px;
   padding-top: 4px;
@@ -773,35 +776,6 @@
   border-radius: 999px;
   background: #39d77d;
   transition: height 55ms ease-out;
-}
-
-.lighting-minimal-swatches {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  padding-top: 4px;
-}
-
-.lighting-minimal-swatches > button,
-.lighting-minimal-swatches .custom-color-swatch {
-  width: 14px;
-  height: 14px;
-  min-width: 14px;
-  min-height: 14px;
-  padding: 0;
-  border-radius: 50%;
-}
-
-.lighting-minimal-swatches > button {
-  border: 1.5px solid transparent;
-  background: var(--swatch-color);
-}
-
-.lighting-minimal-swatches > button.active,
-.lighting-minimal-swatches .custom-color-swatch.active {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25);
 }
 
 .test-duration-row {
