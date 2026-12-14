@@ -8,7 +8,7 @@ import {
 export const HAPTICS_STEP = 20;
 export const STANDARD_FEEDBACK_GAIN_PERCENT = 200;
 export const BOOSTED_FEEDBACK_GAIN_PERCENT = 500;
-export const TEST_HAPTICS_LOCK_MS = 1100;
+export const TEST_HAPTICS_LOCK_MS = 5000;
 export const FEEDBACK_TEST_FALLBACK_ERROR = 'The feedback test could not run. Please try again.';
 export const HAPTICS_PRESETS: Array<[string, number]> = [
   ['Low', 50],
