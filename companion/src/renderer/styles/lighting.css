@@ -211,6 +211,7 @@
 }
 
 .behavior-swatches.lighting-minimal-swatches {
+  grid-row: auto;
   gap: 8px;
   padding-top: 4px;
 }
