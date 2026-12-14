@@ -9,6 +9,7 @@ import {
   IconPlayerPlay as Play,
   IconPlayerStop as Stop,
   IconTestPipe,
+  IconVolume as Volume2,
   IconVolumeOff as VolumeX
 } from '@tabler/icons-react';
 import type { BridgeSnapshot } from '@shared/types';
