@@ -849,20 +849,23 @@
   color: var(--text);
 }
 
-.haptics-page .feature-card-grid {
-  grid-template-columns: minmax(0, 320px) minmax(0, 275px);
-  grid-template-rows: auto auto;
-  grid-auto-flow: column;
-  align-items: stretch;
-}
-
 .control-page.haptics-page {
   padding-top: 6px;
+  grid-template-rows: auto;
+}
+
+.haptics-page .feature-card-grid {
+  grid-template-columns: minmax(0, 320px) minmax(0, 275px);
+  grid-template-rows: auto;
+  grid-auto-flow: row;
+  align-items: start;
 }
 
 .haptics-left-column,
 .haptics-right-column {
-  display: contents;
+  display: grid;
+  gap: 14px;
+  align-content: start;
 }
 
 .haptics-right-lower {
