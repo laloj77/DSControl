@@ -2,6 +2,21 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.4.7] - 2026-12-14
+
+### Added
+- Unified **Controller** view combining *Haptics* and *Adaptive Triggers* (left column) with *Audio*, *Lighting*, and *Shortcuts* (right column), removing the redundant top tab strip.
+- Test duration selector (`3 s`, `5 s`, `7 s`, `10 s`, `15 s`) for *Haptics*, *Classic Rumble*, and *Adaptive Triggers* with real hardware repeat timing.
+- Three neon logo-inspired lightbar color presets (*Neon Cyan* `#00F5FF`, *Neon Pink* `#FF2BD6`, and *Neon Orange* `#FF5C00`).
+- Slow gold pulse border and gold charging icon on the connected controller sidebar card while charging.
+
+### Changed
+- Continuous `1%` slider stepping across *Audio*, *Haptics*, *Classic Rumble*, *Adaptive Triggers*, and *Lighting* with compact `7px` glow-ring thumbs and centered live percentage readouts above each bar.
+- Replaced *Speaker Gain* slider with a compact `1–5` dropdown and moved *Audio Buffer* higher.
+- Redesigned *Lighting* with compact `16px` circular color swatches, a downward-opening custom color picker popover, and an interactive brightness mute/restore icon button.
+- Unified all test actions (*Speaker*, *Mic*, *Haptics*, *Classic Rumble*, and *Adaptive Triggers* modes) with compact `17×17px` blue-accent Play/Stop buttons.
+- Refined *Shortcuts* card header casing and removed its top banner, plus made *Firmware / Mount / Erase / Flash* and *Theme* controls more compact.
+
 ## [v0.4.6] - 2026-12-13
 
 ### Changed
