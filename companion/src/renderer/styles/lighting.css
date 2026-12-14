@@ -194,11 +194,15 @@
 
 .lighting-page .preset-card {
   overflow: visible;
-  padding: 12px 14px;
+  padding: 9px 14px 10px;
+}
+
+.lighting-page .preset-card .feature-card-title {
+  margin-bottom: 4px;
 }
 
 .lighting-page .audio-compact-sliders {
-  gap: 8px;
+  gap: 5px;
 }
 
 .behavior-swatches.lighting-minimal-swatches {
