@@ -73,38 +73,6 @@ export function ControllerLightingPage({
       aria-hidden={!active}
     >
         {navigation}
-        <div className="feature-heading studio-feature-heading">
-          <div className="studio-heading-copy">
-            <button
-              type="button"
-              className={`feature-icon lighting-enable-button icon-large ${snapshot.settings.lightbarEnabled ? 'active' : ''} ${controllerPowerSavingActive && snapshot.settings.lightbarEnabled ? 'power-saving-active' : ''}`}
-              aria-pressed={snapshot.settings.lightbarEnabled}
-              aria-label="Enable lighting"
-              title="Enable lighting"
-              disabled={!controllerControlsAvailable || !lightbarSupported || pendingAction !== null}
-              onClick={toggleLightbarEnabled}
-            >
-              <IconSunHigh size={20} />
-            </button>
-            <div>
-              <h2>Lighting</h2>
-              <p>Customize the controller light bar and override behavior</p>
-            </div>
-          </div>
-          <div className="inline-switch">
-            <span>Enabled</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={snapshot.settings.lightbarEnabled}
-              className={`switch ${snapshot.settings.lightbarEnabled ? 'on' : ''}`}
-              disabled={!controllerControlsAvailable || !lightbarSupported || pendingAction !== null}
-              onClick={toggleLightbarEnabled}
-            >
-              <span />
-            </button>
-          </div>
-        </div>
         <div className="feature-card-grid lighting-grid">
           <section className="feature-card preset-card">
             <div className="feature-card-title title-only">

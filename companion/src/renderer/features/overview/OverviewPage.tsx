@@ -581,65 +581,6 @@ export function OverviewPage({
           </div>
         </section>
       </div>
-
-      <section className="overview-status-panel" aria-label="Active settings summary">
-        <div className="overview-status-group">
-          <div className="overview-status-heading">
-            <IconDeviceGamepad2 size={15} />
-            <span>Shortcuts</span>
-          </div>
-          <div className="overview-chip-row">
-            {status.shortcutItems.length > 0 ? (
-              status.shortcutItems.map((item) => (
-                <button
-                  className="overview-chip overview-shortcut-chip active"
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSettingsFocusRequest(item.id === 'sleep' ? 'sleep-shortcut' : 'volume-shortcut')}
-                >
-                  {item.label}
-                  {item.id === 'sleep' ? (
-                    <span className="settings-shortcut-tooltip shortcut-glyph-tooltip overview-shortcut-tooltip" role="tooltip">
-                      <span>Put controller to sleep with</span>
-                      <span className="shortcut-glyph-row" aria-label="PlayStation Home and Triangle">
-                        <span className="shortcut-glyph-key">
-                          <img src={psHomeGlyphUrl} alt="PlayStation Home" />
-                        </span>
-                        <span className="shortcut-plus" aria-hidden="true">+</span>
-                        <span className="shortcut-glyph-key">
-                          <img src={triangleGlyphUrl} alt="Triangle" />
-                        </span>
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="settings-shortcut-tooltip shortcut-glyph-tooltip overview-shortcut-tooltip" role="tooltip">
-                      <span>Controller volume up/down with</span>
-                      <span className="shortcut-glyph-row" aria-label="PlayStation Home and D-pad Up or D-pad Down">
-                        <span className="shortcut-glyph-key">
-                          <img src={psHomeGlyphUrl} alt="PlayStation Home" />
-                        </span>
-                        <span className="shortcut-plus" aria-hidden="true">+</span>
-                        <span className="shortcut-glyph-pair">
-                          <span className="shortcut-glyph-key">
-                            <img src={dpadUpGlyphUrl} alt="D-pad Up" />
-                          </span>
-                          <span className="shortcut-glyph-key">
-                            <img src={dpadDownGlyphUrl} alt="D-pad Down" />
-                          </span>
-                        </span>
-                      </span>
-                    </span>
-                  )}
-                </button>
-              ))
-            ) : (
-              <button className="overview-chip muted" type="button" onClick={() => onSettingsFocusRequest('shortcuts')}>
-                None enabled
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

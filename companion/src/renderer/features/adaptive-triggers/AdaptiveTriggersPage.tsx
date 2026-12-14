@@ -88,6 +88,7 @@ export function AdaptiveTriggersPage({
       aria-hidden={!active}
     >
         {!triggerLabOpen && navigation}
+        {triggerLabOpen && (
         <div className="feature-heading studio-feature-heading">
           <DashboardPinButton moduleId="triggers" />
           <div className="studio-heading-copy">
@@ -149,6 +150,7 @@ export function AdaptiveTriggersPage({
             </div>
           </div>
         </div>
+        )}
         {triggerLabOpen ? (
           <div className="feature-card-grid trigger-lab-grid">
             <TriggerLabCard side="l2" {...labCardProps} />
