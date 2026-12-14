@@ -212,6 +212,16 @@ export function AdaptiveTriggersPage({
                   </div>
                   <button
                     type="button"
+                    className={`audio-test-icon-btn ${triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
+                    aria-label="Test Triggers"
+                    title="Test Triggers"
+                    disabled={testTriggersUnavailable}
+                    onClick={runTestAdaptiveTriggers}
+                  >
+                    <Play size={14} />
+                  </button>
+                  <button
+                    type="button"
                     role="switch"
                     aria-checked={snapshot.settings.adaptiveTriggersEnabled}
                     aria-label="Enable adaptive triggers"
@@ -226,17 +236,6 @@ export function AdaptiveTriggersPage({
                   <div className="audio-slider-live-percent">{triggerEffectIntensityValue}%</div>
                 )}
               </div>
-            </div>
-          </section>
-          <section className="feature-card test-card">
-            <div className="feature-card-title">
-              <span className="feature-icon"><IconTestPipe size={20} /></span>
-              <div className="title-copy">
-                <h3>Testing</h3>
-                <p>Choose a trigger effect and run a short test</p>
-              </div>
-            </div>
-            <div className="test-options">
               <div className="select-row wide-select trigger-test-mode-control">
                 <CustomSelect
                   value={snapshot.settings.triggerTestMode}
@@ -252,46 +251,17 @@ export function AdaptiveTriggersPage({
                   onChange={setTriggerTestMode}
                 />
               </div>
-              <div className="target-row">
-                <div className="segmented-row compact">
-                  {TRIGGER_TARGET_OPTIONS.map(([label, value]) => (
-                    <button
-                      key={value}
-                      type="button"
-                      className={triggerTarget === value ? 'active' : ''}
-                      disabled={!connected || !adaptiveTriggersSupported || adaptiveTriggerOutputActive}
-                      onClick={() => setTriggerTarget(value)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
+              <div className="trigger-action-row">
+                <button
+                  className="secondary-action"
+                  type="button"
+                  disabled={!connected || !adaptiveTriggersSupported || adaptiveTriggerOutputActive || pendingAction !== null}
+                  onClick={resetAdaptiveTriggers}
+                >
+                  <RefreshCcw size={14} />
+                  Reset Triggers
+                </button>
               </div>
-            </div>
-            <div className="trigger-action-row">
-              <button className="primary-action" type="button" disabled={testTriggersUnavailable} onClick={runTestAdaptiveTriggers}>
-                <Play size={15} />
-                {connected && adaptiveTriggerOutputActive
-                  ? 'Game Triggers Active'
-                  : connected && (triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy)
-                    ? 'Testing'
-                    : 'Test Triggers'}
-              </button>
-              <button
-                className="secondary-action"
-                type="button"
-                disabled={!connected || !adaptiveTriggersSupported || adaptiveTriggerOutputActive || pendingAction !== null}
-                onClick={resetAdaptiveTriggers}
-              >
-                <RefreshCcw size={14} />
-                Reset Triggers
-              </button>
-            </div>
-            <div className={`feature-status test-status ${triggerStatusTone}`}>
-              <span className="status-badge">
-                <span className={`dot ${triggerStatusTone}`} />
-                <strong>{triggerStatusLabel}</strong>
-              </span>
             </div>
           </section>
         </div>
