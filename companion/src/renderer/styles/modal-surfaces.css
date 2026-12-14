@@ -54,12 +54,15 @@
 }
 
 .shortcuts-page .settings-menu-section-label {
-  padding: 2px 0 8px;
+  padding: 0;
+  margin: 0 0 6px;
   border-top: 0;
   letter-spacing: normal;
   text-transform: none;
-  font-size: 0.92rem;
-  color: var(--text);
+  font-size: var(--font-size-body);
+  font-weight: 780;
+  line-height: normal;
+  color: #ffffff;
 }
 
 .modal-heading-copy {

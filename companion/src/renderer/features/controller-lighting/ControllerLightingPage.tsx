@@ -76,12 +76,10 @@ export function ControllerLightingPage({
         {navigation}
         <div className="feature-card-grid lighting-grid">
           <section className="feature-card preset-card">
-            <div className="feature-card-title title-only">
-              <div className="title-copy">
-                <h3>Lighting</h3>
-              </div>
-            </div>
             <div className="audio-compact-sliders">
+              <div className="audio-gain-header">
+                <span>Lighting</span>
+              </div>
               <div className="audio-compact-slider-block">
                 <div className="audio-compact-slider-row">
                   <span className="audio-mute-icon-btn" aria-hidden="true">

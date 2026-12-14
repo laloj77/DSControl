@@ -572,12 +572,10 @@ export function ControllerFeedbackPage({
           </section>
           {triggers && triggerLab && (
             <section className="feature-card preset-card">
-              <div className="feature-card-title title-only">
-                <div className="title-copy">
-                  <h3>Adaptive Triggers</h3>
-                </div>
-              </div>
               <div className="audio-compact-sliders">
+                <div className="audio-gain-header">
+                  <span>Adaptive Triggers</span>
+                </div>
                 <div className="audio-compact-slider-block">
                   <div className="audio-compact-slider-row">
                     <span className="audio-mute-icon-btn" aria-hidden="true">

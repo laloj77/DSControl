@@ -118,15 +118,10 @@ export function ControllerAudioPage({
         {navigation}
         <div className="feature-card-grid">
           <section className="feature-card preset-card">
-            <div className="feature-card-title title-only" style={{ justifyContent: 'flex-start' }}>
-              <div className="title-copy">
-                <h3 style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.92rem', margin: 0, textAlign: 'left' }}>
-                  <Volume2 size={15} />
-                  <span>Audio</span>
-                </h3>
-              </div>
-            </div>
             <div className="audio-compact-sliders">
+              <div className="audio-gain-header">
+                <span>Audio</span>
+              </div>
               <div className="audio-compact-slider-block">
                 <div className="audio-compact-slider-row">
                   <button
