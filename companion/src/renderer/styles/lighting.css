@@ -199,6 +199,8 @@
 
 .lighting-page .preset-card .feature-card-title {
   margin-bottom: 4px;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .lighting-page .audio-compact-sliders {
