@@ -118,10 +118,10 @@ export function ControllerAudioPage({
         {navigation}
         <div className="feature-card-grid">
           <section className="feature-card preset-card">
-            <div className="feature-card-title title-only">
+            <div className="feature-card-title title-only" style={{ justifyContent: 'flex-start' }}>
               <div className="title-copy">
-                <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Volume2 size={16} />
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.92rem', margin: 0, textAlign: 'left' }}>
+                  <Volume2 size={15} />
                   <span>Audio</span>
                 </h3>
               </div>
@@ -413,18 +413,6 @@ export function ControllerAudioPage({
                   </div>
                 </div>
               </div>
-              <label className="test-duration-row">
-                <span>Test duration (s)</span>
-                <select
-                  className="test-duration-select"
-                  value={controller.testDurationSeconds}
-                  onChange={(event) => controller.setTestDurationSeconds(Number(event.currentTarget.value))}
-                >
-                  {[3, 5, 7, 10, 15].map((sec) => (
-                    <option key={sec} value={sec}>{sec} s</option>
-                  ))}
-                </select>
-              </label>
           </section>
         </div>
     </div>
