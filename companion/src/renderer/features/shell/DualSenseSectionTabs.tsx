@@ -1,10 +1,9 @@
-import { type TablerIcon, IconKeyboard, IconSunHigh } from '@tabler/icons-react';
+import { type TablerIcon, IconKeyboard } from '@tabler/icons-react';
 import { IconHapticsController } from '../../common/icons/IconHapticsController';
 import type { DualSenseSection } from './control-tabs';
 
 const SECTIONS: readonly { id: DualSenseSection; label: string; Icon: TablerIcon }[] = [
   { id: 'haptics', label: 'Haptics', Icon: IconHapticsController as TablerIcon },
-  { id: 'lighting', label: 'LEDs', Icon: IconSunHigh },
   { id: 'shortcuts', label: 'Shortcuts', Icon: IconKeyboard }
 ];
 

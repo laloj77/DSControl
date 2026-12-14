@@ -852,7 +852,8 @@
   align-items: start;
 }
 
-.haptics-left-column {
+.haptics-left-column,
+.haptics-right-column {
   display: grid;
   gap: 14px;
 }

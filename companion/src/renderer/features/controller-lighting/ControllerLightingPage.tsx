@@ -13,15 +13,18 @@ import {
 } from './model';
 import type { ControllerLightingController } from './use-controller-lighting-controller';
 
-export interface ControllerLightingPageProps {
-  readonly active: boolean;
-  /** The DualSense section strip, above the page header. */
-  readonly navigation?: ReactNode;
+export interface ControllerLightingCardProps {
   readonly controller: ControllerLightingController;
   readonly snapshot: BridgeSnapshot;
   readonly connected: boolean;
   readonly controllerControlsAvailable: boolean;
   readonly pendingAction: string | null;
+}
+
+export interface ControllerLightingPageProps extends ControllerLightingCardProps {
+  readonly active: boolean;
+  /** The DualSense section strip, above the page header. */
+  readonly navigation?: ReactNode;
 }
 
 export function ControllerLightingPage({
@@ -33,6 +36,35 @@ export function ControllerLightingPage({
   controllerControlsAvailable,
   pendingAction
 }: ControllerLightingPageProps) {
+  return (
+    <div
+      className={`control-page lighting-page ${active ? 'active' : ''}`}
+      role="tabpanel"
+      id="control-panel-lighting"
+      aria-labelledby="control-tab-dualsense"
+      aria-hidden={!active}
+    >
+        {navigation}
+        <div className="feature-card-grid lighting-grid">
+          <ControllerLightingCard
+            controller={controller}
+            snapshot={snapshot}
+            connected={connected}
+            controllerControlsAvailable={controllerControlsAvailable}
+            pendingAction={pendingAction}
+          />
+        </div>
+    </div>
+  );
+}
+
+export function ControllerLightingCard({
+  controller,
+  snapshot,
+  connected,
+  controllerControlsAvailable,
+  pendingAction
+}: ControllerLightingCardProps) {
   const [brightnessDragging, setBrightnessDragging] = useState(false);
   const {
     lightbarSupported,
@@ -66,16 +98,7 @@ export function ControllerLightingPage({
   } = controller;
 
   return (
-    <div
-      className={`control-page lighting-page ${active ? 'active' : ''}`}
-      role="tabpanel"
-      id="control-panel-lighting"
-      aria-labelledby="control-tab-dualsense"
-      aria-hidden={!active}
-    >
-        {navigation}
-        <div className="feature-card-grid lighting-grid">
-          <section className="feature-card preset-card">
+          <section className="feature-card preset-card lighting-compact-card">
             <div className="audio-compact-sliders">
               <div className="audio-gain-header">
                 <span>Lighting</span>
@@ -210,7 +233,5 @@ export function ControllerLightingPage({
               </div>
             </div>
           </section>
-        </div>
-    </div>
   );
 }

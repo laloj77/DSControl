@@ -192,18 +192,21 @@
   transform: rotate(45deg);
 }
 
-.lighting-page .preset-card {
+.lighting-page .preset-card,
+.lighting-compact-card {
   overflow: visible;
   padding: 9px 14px 10px;
 }
 
-.lighting-page .preset-card .feature-card-title {
+.lighting-page .preset-card .feature-card-title,
+.lighting-compact-card .feature-card-title {
   margin-bottom: 4px;
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-.lighting-page .audio-compact-sliders {
+.lighting-page .audio-compact-sliders,
+.lighting-compact-card .audio-compact-sliders {
   gap: 5px;
 }
 

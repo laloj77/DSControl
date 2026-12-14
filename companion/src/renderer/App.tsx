@@ -364,6 +364,7 @@ export function App() {
               feedback={feedback}
               lab={audioHapticsLab}
               audio={audio}
+              lighting={lighting}
               triggers={triggers}
               triggerLab={triggerLab}
               snapshot={snapshot}
