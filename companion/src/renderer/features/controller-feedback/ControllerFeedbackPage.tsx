@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import {
   IconBrandDeezer,
   IconDeviceAudioTape,
@@ -51,6 +51,7 @@ export function ControllerFeedbackPage({
   controllerControlsAvailable,
   pendingAction
 }: ControllerFeedbackPageProps) {
+  const [hapticsDragging, setHapticsDragging] = useState(false);
   const {
     hapticsValue,
     setHapticsValue,
@@ -395,77 +396,109 @@ export function ControllerFeedbackPage({
                 Rumble
               </button>
             </div>
-            <div className="framed-slider">
-              <label className="slider-row">
-                <span>0%</span>
-                <div className="range-control">
-                  {showClassicRumbleControl ? (
-                    <input
-                      type="range"
-                      min="0"
-                      max={hapticsSliderMax}
-                      step={HAPTICS_STEP}
-                      value={classicRumbleValue}
-                      disabled={!connected || !snapshot.settings.classicRumbleEnabled}
-                      style={{ '--range-fill': `${(classicRumbleValue / hapticsSliderMax) * 100}%` } as CSSProperties}
-                      onPointerDown={() => {
-                        classicRumbleEditingRef.current = true;
-                      }}
-                      onChange={(event) => setClassicRumbleValue(snapHapticsValue(
-                        Number(event.currentTarget.value),
-                        hapticsSliderMax
-                      ))}
-                      onPointerUp={() => void commitClassicRumbleValue()}
-                      onKeyDown={(event) => {
-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+            <div className="audio-compact-sliders">
+              <div className="audio-compact-slider-block">
+                <div className="audio-compact-slider-row">
+                  <span className="audio-mute-icon-btn" aria-hidden="true">
+                    {showClassicRumbleControl ? <Vibrate size={15} /> : <Sparkles size={15} />}
+                  </span>
+                  <div className="range-control audio-compact-range">
+                    {showClassicRumbleControl ? (
+                      <input
+                        type="range"
+                        min="0"
+                        max={hapticsSliderMax}
+                        step={HAPTICS_STEP}
+                        value={classicRumbleValue}
+                        disabled={!connected || !snapshot.settings.classicRumbleEnabled}
+                        style={{ '--range-fill': `${(classicRumbleValue / hapticsSliderMax) * 100}%` } as CSSProperties}
+                        onPointerDown={() => {
                           classicRumbleEditingRef.current = true;
-                        }
-                      }}
-                      onKeyUp={(event) => {
-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          setHapticsDragging(true);
+                        }}
+                        onChange={(event) => setClassicRumbleValue(snapHapticsValue(
+                          Number(event.currentTarget.value),
+                          hapticsSliderMax
+                        ))}
+                        onPointerUp={() => {
+                          setHapticsDragging(false);
                           void commitClassicRumbleValue();
-                        }
-                      }}
-                      onBlur={() => void commitClassicRumbleValue()}
-                    />
-                  ) : (
-                    <input
-                      type="range"
-                      min="0"
-                      max={hapticsSliderMax}
-                      step={HAPTICS_STEP}
-                      value={hapticsValue}
-                      disabled={!connected || !snapshot.settings.hapticsEnabled}
-                      style={{ '--range-fill': `${(hapticsValue / hapticsSliderMax) * 100}%` } as CSSProperties}
-                      onPointerDown={() => {
-                        hapticsEditingRef.current = true;
-                      }}
-                      onChange={(event) => setHapticsValue(snapHapticsValue(
-                        Number(event.currentTarget.value),
-                        hapticsSliderMax
-                      ))}
-                      onPointerUp={() => void commitHapticsValue()}
-                      onKeyDown={(event) => {
-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                            classicRumbleEditingRef.current = true;
+                            setHapticsDragging(true);
+                          }
+                        }}
+                        onKeyUp={(event) => {
+                          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                            setHapticsDragging(false);
+                            void commitClassicRumbleValue();
+                          }
+                        }}
+                        onBlur={() => {
+                          setHapticsDragging(false);
+                          void commitClassicRumbleValue();
+                        }}
+                      />
+                    ) : (
+                      <input
+                        type="range"
+                        min="0"
+                        max={hapticsSliderMax}
+                        step={HAPTICS_STEP}
+                        value={hapticsValue}
+                        disabled={!connected || !snapshot.settings.hapticsEnabled}
+                        style={{ '--range-fill': `${(hapticsValue / hapticsSliderMax) * 100}%` } as CSSProperties}
+                        onPointerDown={() => {
                           hapticsEditingRef.current = true;
-                        }
-                      }}
-                      onKeyUp={(event) => {
-                        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                          setHapticsDragging(true);
+                        }}
+                        onChange={(event) => setHapticsValue(snapHapticsValue(
+                          Number(event.currentTarget.value),
+                          hapticsSliderMax
+                        ))}
+                        onPointerUp={() => {
+                          setHapticsDragging(false);
                           void commitHapticsValue();
-                        }
-                      }}
-                      onBlur={() => void commitHapticsValue()}
-                    />
-                  )}
-                  <div className="range-ticks" aria-hidden="true">
-                    {hapticsSliderTicks.map((value) => (
-                      <span key={value} className={sliderTickClass(value, hapticsSliderMax)} />
-                    ))}
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                            hapticsEditingRef.current = true;
+                            setHapticsDragging(true);
+                          }
+                        }}
+                        onKeyUp={(event) => {
+                          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                            setHapticsDragging(false);
+                            void commitHapticsValue();
+                          }
+                        }}
+                        onBlur={() => {
+                          setHapticsDragging(false);
+                          void commitHapticsValue();
+                        }}
+                      />
+                    )}
                   </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={activeHapticsFeatureEnabled}
+                    aria-label={activeHapticsSwitchLabel}
+                    className={`switch ${activeHapticsFeatureEnabled ? 'on' : ''}`}
+                    disabled={!controllerControlsAvailable || pendingAction !== null}
+                    onClick={showClassicRumbleControl ? toggleClassicRumbleEnabled : toggleHapticsEnabled}
+                  >
+                    <span />
+                  </button>
                 </div>
-                <strong>{showClassicRumbleControl ? classicRumbleValue : hapticsValue}%</strong>
-              </label>
+                {hapticsDragging && (
+                  <div className="audio-slider-live-percent">
+                    {showClassicRumbleControl ? classicRumbleValue : hapticsValue}%
+                  </div>
+                )}
+              </div>
             </div>
             <div className="haptics-intensity-switches">
               {showClassicRumbleControl ? (
