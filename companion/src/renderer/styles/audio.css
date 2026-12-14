@@ -858,3 +858,7 @@
 .haptics-right-column {
   display: contents;
 }
+
+.haptics-page .lighting-compact-card {
+  align-self: start;
+}
