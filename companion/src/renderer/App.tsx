@@ -80,7 +80,7 @@ export function App() {
   const [snapshot, setSnapshot] = useState<BridgeSnapshot | null>(null);
   const [activeControlTab, setActiveControlTab] = useState<ControlTab>('overview');
   // The DualSense sidebar entry reopens the section last used, like Kitsune Input's Controller Studio.
-  const [dualSenseSection, setDualSenseSection] = useState<DualSenseSection>('audio');
+  const [dualSenseSection, setDualSenseSection] = useState<DualSenseSection>('haptics');
   const [settingsReturnTab, setSettingsReturnTab] = useState<ControlTab>('overview');
   const { pendingAction, setPendingAction, beginAppAction, endAppAction } = useAppActionLock(snapshot !== null);
   const [showKitsuneInputPromotion, setShowKitsuneInputPromotion] = useState(false);
@@ -363,6 +363,7 @@ export function App() {
               navigation={dualSenseNavigation}
               feedback={feedback}
               lab={audioHapticsLab}
+              audio={audio}
               triggers={triggers}
               triggerLab={triggerLab}
               snapshot={snapshot}

@@ -31,6 +31,8 @@ import {
   snapTriggerEffectIntensity
 } from '../adaptive-triggers/model';
 import type { AdaptiveTriggersController } from '../adaptive-triggers/use-adaptive-triggers-controller';
+import { ControllerAudioCard } from '../controller-audio/ControllerAudioPage';
+import type { ControllerAudioController } from '../controller-audio/use-controller-audio-controller';
 import type { TriggerLabController } from '../trigger-lab/use-trigger-lab-controller';
 import { HAPTICS_STEP, snapHapticsValue } from './model';
 import type { ControllerFeedbackController } from './use-controller-feedback-controller';
@@ -43,6 +45,7 @@ export interface ControllerFeedbackPageProps {
   readonly navigation?: ReactNode;
   readonly feedback: ControllerFeedbackController;
   readonly lab: AudioHapticsLabController;
+  readonly audio?: ControllerAudioController;
   readonly triggers?: AdaptiveTriggersController;
   readonly triggerLab?: TriggerLabController;
   readonly snapshot: BridgeSnapshot;
@@ -58,6 +61,7 @@ export function ControllerFeedbackPage({
   navigation,
   feedback,
   lab,
+  audio,
   triggers,
   triggerLab,
   snapshot,
@@ -392,6 +396,7 @@ export function ControllerFeedbackPage({
           </div>
         ) : (
         <div className="feature-card-grid">
+          <div className="haptics-left-column">
           <section className="feature-card preset-card">
             <div className="audio-compact-sliders">
               <div className="audio-gain-header">
@@ -676,6 +681,16 @@ export function ControllerFeedbackPage({
                 </label>
               </div>
             </section>
+          )}
+          </div>
+          {audio && (
+            <ControllerAudioCard
+              controller={audio}
+              snapshot={snapshot}
+              connected={connected}
+              controllerControlsAvailable={controllerControlsAvailable}
+              pendingAction={pendingAction}
+            />
           )}
         </div>
         )}

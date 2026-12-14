@@ -20,15 +20,18 @@ import { stopMicLiveListen } from './audio-playback';
 import type { ControllerAudioController } from './use-controller-audio-controller';
 import { AUDIO_BUFFER_LENGTH_MAX, AUDIO_BUFFER_LENGTH_MIN, MIC_VOLUME_STEP, SPEAKER_GAIN_OPTIONS, SPEAKER_VOLUME_STEP, audioBufferDelayLabel, audioBufferPercent, audioBufferZoneLabel, audioBufferZoneTone, audioBufferZoneTooltip, clampAudioBufferLength, snapMicVolume, snapSpeakerVolume } from './model';
 
-export interface ControllerAudioPageProps {
-  readonly active: boolean;
-  /** The DualSense section strip, above the page header. */
-  readonly navigation?: ReactNode;
+export interface ControllerAudioCardProps {
   readonly controller: ControllerAudioController;
   readonly snapshot: BridgeSnapshot;
   readonly connected: boolean;
   readonly controllerControlsAvailable: boolean;
   readonly pendingAction: string | null;
+}
+
+export interface ControllerAudioPageProps extends ControllerAudioCardProps {
+  readonly active: boolean;
+  /** The DualSense section strip, above the page header. */
+  readonly navigation?: ReactNode;
 }
 
 export function ControllerAudioPage({
@@ -40,7 +43,35 @@ export function ControllerAudioPage({
   controllerControlsAvailable,
   pendingAction
 }: ControllerAudioPageProps) {
-  const activeControlTab = active ? 'audio' : '';
+  return (
+    <div
+      className={`control-page audio-page ${active ? 'active' : ''}`}
+      role="tabpanel"
+      id="control-panel-audio"
+      aria-labelledby="control-tab-dualsense"
+      aria-hidden={!active}
+    >
+        {navigation}
+        <div className="feature-card-grid">
+          <ControllerAudioCard
+            controller={controller}
+            snapshot={snapshot}
+            connected={connected}
+            controllerControlsAvailable={controllerControlsAvailable}
+            pendingAction={pendingAction}
+          />
+        </div>
+    </div>
+  );
+}
+
+export function ControllerAudioCard({
+  controller,
+  snapshot,
+  connected,
+  controllerControlsAvailable,
+  pendingAction
+}: ControllerAudioCardProps) {
   const [speakerVolumeDragging, setSpeakerVolumeDragging] = useState(false);
   const [micVolumeDragging, setMicVolumeDragging] = useState(false);
   const lastSpeakerVolumeRef = useRef(100);
@@ -108,15 +139,6 @@ export function ControllerAudioPage({
       : activeEnabled ? 'Disable speaker' : 'Enable speaker';
 
   return (
-    <div
-      className={`control-page audio-page ${active ? 'active' : ''}`}
-      role="tabpanel"
-      id="control-panel-audio"
-      aria-labelledby="control-tab-dualsense"
-      aria-hidden={!active}
-    >
-        {navigation}
-        <div className="feature-card-grid">
           <section className="feature-card preset-card">
             <div className="audio-compact-sliders">
               <div className="audio-gain-header">
@@ -409,7 +431,5 @@ export function ControllerAudioPage({
                 </div>
               </div>
           </section>
-        </div>
-    </div>
   );
 }

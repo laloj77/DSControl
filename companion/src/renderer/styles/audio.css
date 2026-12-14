@@ -839,5 +839,11 @@
 }
 
 .haptics-page .feature-card-grid {
-  grid-template-columns: minmax(0, 320px);
+  grid-template-columns: minmax(0, 320px) minmax(0, 275px);
+  align-items: start;
+}
+
+.haptics-left-column {
+  display: grid;
+  gap: 14px;
 }
