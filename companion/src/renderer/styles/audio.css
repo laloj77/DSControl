@@ -598,8 +598,8 @@
 
 .audio-compact-sliders .audio-buffer-control {
   padding: 0;
-  margin: -4px 0 0;
-  gap: 5px;
+  margin: -8px 0 0;
+  gap: 3px;
 }
 
 .audio-compact-sliders .audio-buffer-header {
