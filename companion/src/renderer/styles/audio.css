@@ -597,8 +597,9 @@
 }
 
 .audio-compact-sliders .audio-buffer-control {
-  padding: 6px 0 0;
-  margin: 0;
+  padding: 0;
+  margin: -4px 0 0;
+  gap: 5px;
 }
 
 .audio-compact-sliders .audio-buffer-header {
@@ -708,6 +709,14 @@
   display: grid;
   gap: 6px;
   padding-top: 4px;
+}
+
+.audio-gain-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding-top: 2px;
 }
 
 .audio-gain-control.disabled .audio-buffer-slider-row {

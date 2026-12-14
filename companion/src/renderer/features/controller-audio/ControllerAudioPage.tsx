@@ -401,35 +401,22 @@ export function ControllerAudioCard({
                     </label>
                 </div>
               </div>
-              <div
-                className={`audio-gain-control ${!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null ? 'disabled' : ''}`}
-                style={{ '--range-fill': `${((Math.min(5, Math.max(1, speakerGainLevel)) - 1) / 4) * 100}%` } as CSSProperties}
+              <label
+                className={`audio-gain-control audio-gain-select-row ${!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null ? 'disabled' : ''}`}
               >
-                <div className="audio-gain-header">
-                  <span>Speaker Gain</span>
-                </div>
-                <div className="audio-buffer-slider-row">
-                  <div className="range-control audio-buffer-range-control">
-                    <input
-                      type="range"
-                      min="1"
-                      max="5"
-                      step="1"
-                      value={Math.min(5, Math.max(1, speakerGainLevel))}
-                      aria-label="Speaker gain"
-                      disabled={!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null}
-                      onChange={(event) => setSpeakerGainLevel(Number(event.currentTarget.value))}
-                    />
-                    <div className="audio-gain-labels" aria-hidden="true">
-                      <span>1</span>
-                      <span>2</span>
-                      <span>3</span>
-                      <span>4</span>
-                      <span>5</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                <span className="audio-gain-header">Speaker Gain</span>
+                <select
+                  className="test-duration-select"
+                  aria-label="Speaker gain"
+                  value={Math.min(5, Math.max(1, speakerGainLevel))}
+                  disabled={!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null}
+                  onChange={(event) => setSpeakerGainLevel(Number(event.currentTarget.value))}
+                >
+                  {[1, 2, 3, 4, 5].map((level) => (
+                    <option key={level} value={level}>{level}</option>
+                  ))}
+                </select>
+              </label>
           </section>
   );
 }
