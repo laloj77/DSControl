@@ -774,3 +774,7 @@
   background: #39d77d;
   transition: height 55ms ease-out;
 }
+
+.audio-gain-control .audio-buffer-range-control {
+  max-width: 140px;
+}
