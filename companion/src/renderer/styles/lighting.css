@@ -1,5 +1,5 @@
 .lighting-grid {
-  grid-template-columns: minmax(0, 275px);
+  grid-template-columns: minmax(0, 235px);
 }
 
 .behavior-card {
@@ -194,6 +194,11 @@
 
 .lighting-page .preset-card {
   overflow: visible;
+  padding: 12px 14px;
+}
+
+.lighting-page .audio-compact-sliders {
+  gap: 8px;
 }
 
 .behavior-swatches.lighting-minimal-swatches {
