@@ -937,6 +937,9 @@
     "{{0}}s left": "{{0}}초 남음",
     "· USB direct": "· USB 직접 연결",
     "Test duration (s)": "테스트 시간 (초)",
-    "Test Triggers: {{0}}": "트리거 테스트: {{0}}"
+    "Test Triggers: {{0}}": "트리거 테스트: {{0}}",
+    "Neon Cyan": "네온 시안",
+    "Neon Pink": "네온 핑크",
+    "Neon Orange": "네온 오렌지"
   }
 }

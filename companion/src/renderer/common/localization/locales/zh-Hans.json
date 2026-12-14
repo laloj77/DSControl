@@ -937,6 +937,9 @@
     "{{0}}s left": "剩余 {{0}} 秒",
     "· USB direct": "· USB 直连",
     "Test duration (s)": "测试时长 (秒)",
-    "Test Triggers: {{0}}": "测试扳机: {{0}}"
+    "Test Triggers: {{0}}": "测试扳机: {{0}}",
+    "Neon Cyan": "霓虹青",
+    "Neon Pink": "霓虹粉",
+    "Neon Orange": "霓虹橙"
   }
 }

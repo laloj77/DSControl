@@ -937,6 +937,9 @@
     "{{0}}s left": "Pozostało {{0}} s",
     "· USB direct": "· bezpośrednio przez USB",
     "Test duration (s)": "Czas testu (s)",
-    "Test Triggers: {{0}}": "Testuj spusty: {{0}}"
+    "Test Triggers: {{0}}": "Testuj spusty: {{0}}",
+    "Neon Cyan": "Neonowy cyjan",
+    "Neon Pink": "Neonowy róż",
+    "Neon Orange": "Neonowy pomarańcz"
   }
 }

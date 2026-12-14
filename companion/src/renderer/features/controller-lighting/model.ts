@@ -8,14 +8,27 @@ export type LightbarPaletteCell = {
 
 export const LIGHTBAR_BRIGHTNESS_STEP = 10;
 
-export const LIGHTBAR_SWATCHES = ['#ffff00', '#0000ff', '#00ff00', '#ff0000', '#8000ff', '#ffffff'];
+export const LIGHTBAR_SWATCHES = [
+  '#ffff00',
+  '#0000ff',
+  '#00ff00',
+  '#ff0000',
+  '#8000ff',
+  '#ffffff',
+  '#00f5ff',
+  '#ff2bd6',
+  '#ff5c00'
+];
 export const LIGHTBAR_SWATCH_NAMES: Record<string, string> = {
   '#ffff00': 'Yellow',
   '#0000ff': 'Blue',
   '#00ff00': 'Green',
   '#ff0000': 'Red',
   '#8000ff': 'Violet',
-  '#ffffff': 'White'
+  '#ffffff': 'White',
+  '#00f5ff': 'Neon Cyan',
+  '#ff2bd6': 'Neon Pink',
+  '#ff5c00': 'Neon Orange'
 };
 export const LIGHTBAR_DEFAULT_CUSTOM_COLOR = '#7b61ff';
 export const LIGHTBAR_CUSTOM_PALETTE = makeLightbarCustomPalette();
