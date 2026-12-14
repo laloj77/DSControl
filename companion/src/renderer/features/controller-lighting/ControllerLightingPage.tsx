@@ -76,10 +76,10 @@ export function ControllerLightingPage({
         {navigation}
         <div className="feature-card-grid lighting-grid">
           <section className="feature-card preset-card">
-            <div className="feature-card-title title-only">
+            <div className="feature-card-title title-only" style={{ justifyContent: 'flex-start' }}>
               <div className="title-copy">
-                <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <IconSunHigh size={16} />
+                <h3 style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.92rem', margin: 0, textAlign: 'left' }}>
+                  <IconSunHigh size={15} />
                   <span>Lighting</span>
                 </h3>
               </div>

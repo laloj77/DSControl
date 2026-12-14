@@ -1,5 +1,5 @@
 .lighting-grid {
-  grid-template-columns: var(--feature-left-column) var(--feature-right-column);
+  grid-template-columns: minmax(0, 275px);
 }
 
 .behavior-card {
