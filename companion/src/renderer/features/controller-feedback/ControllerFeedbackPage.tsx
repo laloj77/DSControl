@@ -485,7 +485,7 @@ export function ControllerFeedbackPage({
                     type="button"
                     role="switch"
                     aria-checked={activeHapticsFeatureEnabled}
-                    aria-label={activeHapticsSwitchLabel}
+                    aria-label={showClassicRumbleControl ? 'Toggle rumble' : 'Toggle haptics'}
                     className={`switch ${activeHapticsFeatureEnabled ? 'on' : ''}`}
                     disabled={!controllerControlsAvailable || pendingAction !== null}
                     onClick={showClassicRumbleControl ? toggleClassicRumbleEnabled : toggleHapticsEnabled}
