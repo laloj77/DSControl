@@ -849,11 +849,12 @@
 
 .haptics-page .feature-card-grid {
   grid-template-columns: minmax(0, 320px) minmax(0, 275px);
-  align-items: start;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  align-items: stretch;
 }
 
 .haptics-left-column,
 .haptics-right-column {
-  display: grid;
-  gap: 14px;
+  display: contents;
 }
