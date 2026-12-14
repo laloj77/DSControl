@@ -810,22 +810,21 @@
 .test-duration-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 8px;
   font-size: 0.78rem;
   color: var(--text-muted);
   margin-top: 2px;
 }
 
-.test-duration-row input[type="number"] {
-  width: 56px;
-  padding: 3px 6px;
+.test-duration-select {
+  padding: 3px 8px;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text);
   font-size: 0.78rem;
-  text-align: center;
+  cursor: pointer;
 }
 
 .haptics-v1-inline-btn {

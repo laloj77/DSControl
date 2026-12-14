@@ -231,16 +231,16 @@ export function AdaptiveTriggersPage({
                 )}
               </div>
               <div className="trigger-test-modes-list">
-                {TRIGGER_TEST_MODE_OPTIONS.map((option) => (
-                  <div key={option.value} className="trigger-test-mode-row">
-                    <span className="trigger-test-mode-label">{option.label}</span>
+                {TRIGGER_TEST_MODE_OPTIONS.map(([label, value]) => (
+                  <div key={value} className="trigger-test-mode-row">
+                    <span className="trigger-test-mode-label">{label}</span>
                     <button
                       type="button"
                       className={`audio-test-icon-btn ${triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
-                      aria-label={`Test Triggers: ${option.label}`}
-                      title={`Test Triggers: ${option.label}`}
+                      aria-label={`Test Triggers: ${label}`}
+                      title={`Test Triggers: ${label}`}
                       disabled={testTriggersUnavailable}
-                      onClick={() => runTestAdaptiveTriggers(option.value)}
+                      onClick={() => runTestAdaptiveTriggers(value)}
                     >
                       <Play size={14} />
                     </button>
@@ -249,16 +249,15 @@ export function AdaptiveTriggersPage({
               </div>
               <label className="test-duration-row">
                 <span>Test duration (s)</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={30}
+                <select
+                  className="test-duration-select"
                   value={triggers.testDurationSeconds}
-                  onChange={(event) => {
-                    const next = Math.max(1, Math.min(30, Number(event.currentTarget.value) || 1));
-                    triggers.setTestDurationSeconds(next);
-                  }}
-                />
+                  onChange={(event) => triggers.setTestDurationSeconds(Number(event.currentTarget.value))}
+                >
+                  {[3, 5, 7, 10, 15].map((sec) => (
+                    <option key={sec} value={sec}>{sec} s</option>
+                  ))}
+                </select>
               </label>
             </div>
           </section>

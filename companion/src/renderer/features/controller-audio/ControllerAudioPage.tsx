@@ -406,16 +406,15 @@ export function ControllerAudioPage({
               </div>
               <label className="test-duration-row">
                 <span>Test duration (s)</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={30}
+                <select
+                  className="test-duration-select"
                   value={controller.testDurationSeconds}
-                  onChange={(event) => {
-                    const next = Math.max(1, Math.min(30, Number(event.currentTarget.value) || 1));
-                    controller.setTestDurationSeconds(next);
-                  }}
-                />
+                  onChange={(event) => controller.setTestDurationSeconds(Number(event.currentTarget.value))}
+                >
+                  {[3, 5, 7, 10, 15].map((sec) => (
+                    <option key={sec} value={sec}>{sec} s</option>
+                  ))}
+                </select>
               </label>
           </section>
         </div>
