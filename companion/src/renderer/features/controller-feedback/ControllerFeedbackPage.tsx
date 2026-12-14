@@ -574,10 +574,7 @@ export function ControllerFeedbackPage({
             <section className="feature-card preset-card">
               <div className="feature-card-title title-only">
                 <div className="title-copy">
-                  <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <IconDeviceGamepad2 size={16} />
-                    <span>Adaptive Triggers</span>
-                  </h3>
+                  <h3>Adaptive Triggers</h3>
                 </div>
               </div>
               <div className="audio-compact-sliders">
