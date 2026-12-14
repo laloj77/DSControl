@@ -775,10 +775,6 @@
   transition: height 55ms ease-out;
 }
 
-.audio-gain-control .audio-buffer-range-control {
-  max-width: 140px;
-}
-
 .lighting-minimal-swatches {
   display: flex;
   flex-wrap: wrap;
@@ -787,22 +783,23 @@
   padding-top: 4px;
 }
 
-.lighting-minimal-swatches .swatch-btn,
-.lighting-minimal-swatches .swatch-custom {
+.lighting-minimal-swatches > button,
+.lighting-minimal-swatches .custom-color-swatch {
   width: 14px;
   height: 14px;
   min-width: 14px;
   min-height: 14px;
+  padding: 0;
   border-radius: 50%;
 }
 
-.lighting-minimal-swatches .swatch-btn {
-  padding: 0;
+.lighting-minimal-swatches > button {
   border: 1.5px solid transparent;
-  background: var(--swatch);
+  background: var(--swatch-color);
 }
 
-.lighting-minimal-swatches .swatch-btn.active {
+.lighting-minimal-swatches > button.active,
+.lighting-minimal-swatches .custom-color-swatch.active {
   border-color: #ffffff;
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25);
 }
