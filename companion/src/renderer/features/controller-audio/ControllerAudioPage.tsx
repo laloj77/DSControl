@@ -377,7 +377,7 @@ export function ControllerAudioPage({
               </div>
               <div
                 className={`audio-gain-control ${!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null ? 'disabled' : ''}`}
-                style={{ '--range-fill': `${((Math.min(7, Math.max(1, speakerGainLevel)) - 1) / 6) * 100}%` } as CSSProperties}
+                style={{ '--range-fill': `${((Math.min(5, Math.max(1, speakerGainLevel)) - 1) / 4) * 100}%` } as CSSProperties}
               >
                 <div className="audio-gain-header">
                   <span>Speaker Gain</span>
@@ -387,9 +387,9 @@ export function ControllerAudioPage({
                     <input
                       type="range"
                       min="1"
-                      max="7"
+                      max="5"
                       step="1"
-                      value={Math.min(7, Math.max(1, speakerGainLevel))}
+                      value={Math.min(5, Math.max(1, speakerGainLevel))}
                       aria-label="Speaker gain"
                       disabled={!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null}
                       onChange={(event) => setSpeakerGainLevel(Number(event.currentTarget.value))}
@@ -400,8 +400,6 @@ export function ControllerAudioPage({
                       <span>3</span>
                       <span>4</span>
                       <span>5</span>
-                      <span>6</span>
-                      <span>7</span>
                     </div>
                   </div>
                 </div>
