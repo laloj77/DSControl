@@ -183,7 +183,7 @@ export const DEFAULT_SETTINGS: CompanionSettings = {
   triggerTestMode: DEFAULT_CONTROLLER_PROFILE_SETTINGS.triggerTestMode,
   speakerEnabled: DEFAULT_CONTROLLER_PROFILE_SETTINGS.speakerEnabled,
   speakerVolumePercent: DEFAULT_CONTROLLER_PROFILE_SETTINGS.speakerVolumePercent,
-  speakerGainLevel: 4,
+  speakerGainLevel: 3,
   selectedBridgePath: null,
   selectedBridgeUniqueId: null,
   bridgeIdentities: {},

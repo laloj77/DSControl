@@ -401,22 +401,6 @@ export function ControllerAudioCard({
                     </label>
                 </div>
               </div>
-              <label
-                className={`audio-gain-control audio-gain-select-row ${!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null ? 'disabled' : ''}`}
-              >
-                <span className="audio-gain-header">Speaker Gain</span>
-                <select
-                  className="test-duration-select"
-                  aria-label="Speaker gain"
-                  value={Math.min(5, Math.max(1, speakerGainLevel))}
-                  disabled={!controllerControlsAvailable || !speakerVolumeSupported || pendingAction !== null}
-                  onChange={(event) => setSpeakerGainLevel(Number(event.currentTarget.value))}
-                >
-                  {[1, 2, 3, 4, 5].map((level) => (
-                    <option key={level} value={level}>{level}</option>
-                  ))}
-                </select>
-              </label>
           </section>
   );
 }
