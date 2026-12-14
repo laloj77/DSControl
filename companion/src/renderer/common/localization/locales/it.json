@@ -940,6 +940,8 @@
     "Test Triggers: {{0}}": "Testa grilletti: {{0}}",
     "Neon Cyan": "Ciano neon",
     "Neon Pink": "Rosa neon",
-    "Neon Orange": "Arancione neon"
+    "Neon Orange": "Arancione neon",
+    "Restore brightness": "Ripristina luminosità",
+    "Turn off brightness": "Spegni luminosità"
   }
 }

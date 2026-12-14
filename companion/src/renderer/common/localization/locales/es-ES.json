@@ -940,6 +940,8 @@
     "Test Triggers: {{0}}": "Probar gatillos: {{0}}",
     "Neon Cyan": "Cian neón",
     "Neon Pink": "Rosa neón",
-    "Neon Orange": "Naranja neón"
+    "Neon Orange": "Naranja neón",
+    "Restore brightness": "Restaurar brillo",
+    "Turn off brightness": "Apagar brillo"
   }
 }

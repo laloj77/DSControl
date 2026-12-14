@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { IconSunHigh, IconPalette as Palette } from '@tabler/icons-react';
 import type { BridgeSnapshot } from '@shared/types';
 import { PERCENT_SLIDER_TICKS, sliderTickClass } from '../../common/slider-ticks';
@@ -66,6 +66,7 @@ export function ControllerLightingCard({
   pendingAction
 }: ControllerLightingCardProps) {
   const [brightnessDragging, setBrightnessDragging] = useState(false);
+  const lastBrightnessRef = useRef(100);
   const {
     lightbarSupported,
     lightbarOverrideSupported,
@@ -105,9 +106,26 @@ export function ControllerLightingCard({
               </div>
               <div className="audio-compact-slider-block">
                 <div className="audio-compact-slider-row">
-                  <span className="audio-mute-icon-btn" aria-hidden="true">
+                  <button
+                    type="button"
+                    className={`audio-mute-icon-btn ${lightbarBrightnessValue === 0 ? 'muted' : ''}`}
+                    aria-label={lightbarBrightnessValue === 0 ? 'Restore brightness' : 'Turn off brightness'}
+                    title={lightbarBrightnessValue === 0 ? 'Restore brightness' : 'Turn off brightness'}
+                    disabled={!connected || !lightbarSupported || !snapshot.settings.lightbarEnabled}
+                    onClick={() => {
+                      if (lightbarBrightnessValue > 0) {
+                        lastBrightnessRef.current = lightbarBrightnessValue;
+                        setLightbarBrightnessValue(0);
+                        void commitLightbar(lightbarColor, 0);
+                      } else {
+                        const restored = lastBrightnessRef.current > 0 ? lastBrightnessRef.current : 100;
+                        setLightbarBrightnessValue(restored);
+                        void commitLightbar(lightbarColor, restored);
+                      }
+                    }}
+                  >
                     <IconSunHigh size={15} />
-                  </span>
+                  </button>
                   <div className="range-control audio-compact-range">
                     <input
                       type="range"

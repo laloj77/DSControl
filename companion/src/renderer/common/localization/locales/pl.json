@@ -940,6 +940,8 @@
     "Test Triggers: {{0}}": "Testuj spusty: {{0}}",
     "Neon Cyan": "Neonowy cyjan",
     "Neon Pink": "Neonowy róż",
-    "Neon Orange": "Neonowy pomarańcz"
+    "Neon Orange": "Neonowy pomarańcz",
+    "Restore brightness": "Przywróć jasność",
+    "Turn off brightness": "Wyłącz jasność"
   }
 }

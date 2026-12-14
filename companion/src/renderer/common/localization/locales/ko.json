@@ -940,6 +940,8 @@
     "Test Triggers: {{0}}": "트리거 테스트: {{0}}",
     "Neon Cyan": "네온 시안",
     "Neon Pink": "네온 핑크",
-    "Neon Orange": "네온 오렌지"
+    "Neon Orange": "네온 오렌지",
+    "Restore brightness": "밝기 복원",
+    "Turn off brightness": "밝기 끄기"
   }
 }

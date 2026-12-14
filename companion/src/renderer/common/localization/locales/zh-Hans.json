@@ -940,6 +940,8 @@
     "Test Triggers: {{0}}": "测试扳机: {{0}}",
     "Neon Cyan": "霓虹青",
     "Neon Pink": "霓虹粉",
-    "Neon Orange": "霓虹橙"
+    "Neon Orange": "霓虹橙",
+    "Restore brightness": "恢复亮度",
+    "Turn off brightness": "关闭亮度"
   }
 }
