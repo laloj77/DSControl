@@ -2,10 +2,12 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import {
   IconBrandDeezer,
   IconDeviceAudioTape,
+  IconDeviceGamepad2,
   IconDeviceMobileVibration as Vibrate,
   IconFlame,
   IconPlayerPlay as Play,
   IconPlayerStop as Stop,
+  IconRefresh as RefreshCcw,
   IconTestPipe
 } from '@tabler/icons-react';
 import { IconHapticsController as Sparkles } from '../../common/icons/IconHapticsController';
@@ -23,6 +25,13 @@ import {
   AUDIO_REACTIVE_HAPTICS_RESPONSE_OPTIONS
 } from '../audio-haptics-lab/model';
 import type { AudioHapticsLabController } from '../audio-haptics-lab/use-audio-haptics-lab-controller';
+import {
+  TRIGGER_EFFECT_STEP,
+  TRIGGER_TEST_MODE_OPTIONS,
+  snapTriggerEffectIntensity
+} from '../adaptive-triggers/model';
+import type { AdaptiveTriggersController } from '../adaptive-triggers/use-adaptive-triggers-controller';
+import type { TriggerLabController } from '../trigger-lab/use-trigger-lab-controller';
 import { HAPTICS_STEP, snapHapticsValue } from './model';
 import type { ControllerFeedbackController } from './use-controller-feedback-controller';
 
@@ -34,6 +43,8 @@ export interface ControllerFeedbackPageProps {
   readonly navigation?: ReactNode;
   readonly feedback: ControllerFeedbackController;
   readonly lab: AudioHapticsLabController;
+  readonly triggers?: AdaptiveTriggersController;
+  readonly triggerLab?: TriggerLabController;
   readonly snapshot: BridgeSnapshot;
   readonly connected: boolean;
   readonly controllerControlsAvailable: boolean;
@@ -47,6 +58,8 @@ export function ControllerFeedbackPage({
   navigation,
   feedback,
   lab,
+  triggers,
+  triggerLab,
   snapshot,
   connected,
   controllerControlsAvailable,
@@ -54,6 +67,7 @@ export function ControllerFeedbackPage({
 }: ControllerFeedbackPageProps) {
   const [hapticsDragging, setHapticsDragging] = useState(false);
   const [classicRumbleDragging, setClassicRumbleDragging] = useState(false);
+  const [triggerIntensityDragging, setTriggerIntensityDragging] = useState(false);
   const [activeTestTarget, setActiveTestTarget] = useState<'haptics' | 'rumble' | null>(null);
   const {
     hapticsValue,
@@ -556,6 +570,118 @@ export function ControllerFeedbackPage({
               </label>
             </div>
           </section>
+          {triggers && triggerLab && (
+            <section className="feature-card preset-card">
+              <div className="feature-card-title title-only">
+                <div className="title-copy">
+                  <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <IconDeviceGamepad2 size={16} />
+                    <span>Adaptive Triggers</span>
+                  </h3>
+                </div>
+              </div>
+              <div className="audio-compact-sliders">
+                <div className="audio-compact-slider-block">
+                  <div className="audio-compact-slider-row">
+                    <span className="audio-mute-icon-btn" aria-hidden="true">
+                      <IconDeviceGamepad2 size={15} />
+                    </span>
+                    <div className="range-control audio-compact-range">
+                      <input
+                        type="range"
+                        min="0"
+                        max={triggers.percentSliderMax}
+                        step={TRIGGER_EFFECT_STEP}
+                        value={triggers.triggerEffectIntensityValue}
+                        disabled={!connected || !triggers.adaptiveTriggersSupported || !snapshot.settings.adaptiveTriggersEnabled}
+                        style={{ '--range-fill': `${(triggers.triggerEffectIntensityValue / triggers.percentSliderMax) * 100}%` } as CSSProperties}
+                        onPointerDown={() => {
+                          triggers.triggerEffectEditingRef.current = true;
+                          setTriggerIntensityDragging(true);
+                        }}
+                        onChange={(event) => (
+                          triggers.setTriggerEffectIntensityValue(snapTriggerEffectIntensity(Number(event.currentTarget.value)))
+                        )}
+                        onPointerUp={() => {
+                          setTriggerIntensityDragging(false);
+                          void triggers.commitTriggerEffectIntensity();
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                            triggers.triggerEffectEditingRef.current = true;
+                            setTriggerIntensityDragging(true);
+                          }
+                        }}
+                        onKeyUp={(event) => {
+                          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+                            setTriggerIntensityDragging(false);
+                            void triggers.commitTriggerEffectIntensity();
+                          }
+                        }}
+                        onBlur={() => {
+                          setTriggerIntensityDragging(false);
+                          void triggers.commitTriggerEffectIntensity();
+                        }}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={snapshot.settings.adaptiveTriggersEnabled}
+                      aria-label="Enable adaptive triggers"
+                      className={`switch ${snapshot.settings.adaptiveTriggersEnabled ? 'on' : ''}`}
+                      disabled={!controllerControlsAvailable || !triggers.adaptiveTriggersSupported || pendingAction !== null}
+                      onClick={triggers.toggleAdaptiveTriggersEnabled}
+                    >
+                      <span />
+                    </button>
+                    <button
+                      type="button"
+                      className="audio-test-icon-btn"
+                      aria-label="Reset Triggers"
+                      title="Reset Triggers"
+                      disabled={!connected || !triggers.adaptiveTriggersSupported || triggers.adaptiveTriggerOutputActive || pendingAction !== null}
+                      onClick={triggerLab.resetAdaptiveTriggers}
+                    >
+                      <RefreshCcw size={14} />
+                    </button>
+                  </div>
+                  {triggerIntensityDragging && (
+                    <div className="audio-slider-live-percent">{triggers.triggerEffectIntensityValue}%</div>
+                  )}
+                </div>
+                <div className="trigger-test-modes-list">
+                  {TRIGGER_TEST_MODE_OPTIONS.map(([label, value]) => (
+                    <div key={value} className="trigger-test-mode-row">
+                      <span className="trigger-test-mode-label">{label}</span>
+                      <button
+                        type="button"
+                        className={`audio-test-icon-btn ${triggers.triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
+                        aria-label={`Test Triggers: ${label}`}
+                        title={`Test Triggers: ${label}`}
+                        disabled={triggers.testTriggersUnavailable}
+                        onClick={() => triggers.runTestAdaptiveTriggers(value)}
+                      >
+                        <Play size={14} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <label className="test-duration-row">
+                  <span>Test duration (s)</span>
+                  <select
+                    className="test-duration-select"
+                    value={triggers.testDurationSeconds}
+                    onChange={(event) => triggers.setTestDurationSeconds(Number(event.currentTarget.value))}
+                  >
+                    {[3, 5, 7, 10, 15].map((sec) => (
+                      <option key={sec} value={sec}>{sec} s</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+            </section>
+          )}
         </div>
         )}
     </div>

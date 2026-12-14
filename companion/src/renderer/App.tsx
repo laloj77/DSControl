@@ -363,6 +363,8 @@ export function App() {
               navigation={dualSenseNavigation}
               feedback={feedback}
               lab={audioHapticsLab}
+              triggers={triggers}
+              triggerLab={triggerLab}
               snapshot={snapshot}
               connected={connected}
               controllerControlsAvailable={controllerControlsAvailable}

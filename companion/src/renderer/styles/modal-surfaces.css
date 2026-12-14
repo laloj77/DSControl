@@ -53,6 +53,15 @@
   text-transform: uppercase;
 }
 
+.shortcuts-page .settings-menu-section-label {
+  padding: 2px 0 8px;
+  border-top: 0;
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
 .modal-heading-copy {
   min-width: 0;
   display: inline-flex;
