@@ -122,27 +122,27 @@ export function ControllerDevicesPage({
                   className={`trusted-device-card ${device.tone}`}
                   aria-label={device.title}
                 >
-                  <div className="trusted-device-inline-actions" style={{ position: 'absolute', top: 12, right: 12, display: 'flex', gap: 6 }}>
+                  <div className="trusted-device-inline-actions" style={{ position: 'absolute', top: 10, right: 10, display: 'flex', gap: 5 }}>
                     <button
                       className="trusted-device-menu-button"
-                      style={{ position: 'static' }}
+                      style={{ position: 'static', width: 22, height: 22 }}
                       type="button"
                       title="Rename"
                       aria-label="Rename"
                       onClick={() => onOpenRename(device.key)}
                     >
-                      <Pencil size={15} />
+                      <Pencil size={12} />
                     </button>
                     <button
                       className="trusted-device-menu-button danger"
-                      style={{ position: 'static' }}
+                      style={{ position: 'static', width: 22, height: 22 }}
                       type="button"
                       disabled={device.forgetDisabled}
                       title={device.forgetTitle}
                       aria-label="Delete"
                       onClick={() => onOpenForgetOne(device.key)}
                     >
-                      <Trash2 size={15} />
+                      <Trash2 size={12} />
                     </button>
                   </div>
                   <div className="trusted-device-copy">
@@ -165,7 +165,7 @@ export function ControllerDevicesPage({
                     />
                   </div>
                   {settings && (
-                    <div className="trusted-device-power-settings" style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--surface-divider)' }}>
+                    <div className="trusted-device-power-settings">
                       <ConnectionPowerSettings
                         model={settings.model}
                         actions={settings.actions}
