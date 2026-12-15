@@ -461,7 +461,7 @@ export function ControllerAudioCard({
                           })}
                         </div>
                       </div>
-                      <div className="select-row">
+                      <div className="select-row" style={{ marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <span
                           className="settings-menu-copy-tooltip chord-starter-label"
                           tabIndex={0}

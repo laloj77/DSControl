@@ -945,6 +945,8 @@
 }
 
 .audio-mute-behavior-row .custom-select {
+  width: auto;
+  flex: 0 1 165px;
   min-width: 0;
   max-width: 165px;
 }
