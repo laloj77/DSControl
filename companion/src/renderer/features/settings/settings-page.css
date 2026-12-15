@@ -100,28 +100,6 @@
   margin-top: 0;
 }
 
-.settings-page.sectioned .settings-page-grid {
-  max-width: 500px;
-  padding: 0;
-  border: 1px solid var(--section-border);
-  border-radius: var(--card-radius);
-  background: var(--surface-section);
-  overflow: hidden;
-}
-
-.settings-page.sectioned .settings-category-section:not([hidden]) ~ .settings-category-section:not([hidden]) > .settings-menu-section-label:first-child,
-.settings-page.sectioned .settings-category-section .settings-menu-section-label:not(:first-child) {
-  margin-top: 0;
-  padding: 14px 16px 6px;
-}
-
-.settings-page.sectioned .settings-menu-row,
-.settings-page.sectioned .settings-menu-link-row {
-  border-left: 0;
-  border-right: 0;
-  border-radius: 0 !important;
-}
-
 .settings-page .settings-category-section:not([hidden]) ~ .settings-category-section:not([hidden]) > .settings-menu-section-label:first-child,
 .settings-page .settings-category-section .settings-menu-section-label:not(:first-child) {
   margin-top: 30px;
