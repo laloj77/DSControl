@@ -875,6 +875,11 @@
   align-content: start;
 }
 
+.haptics-right-column > .feature-card:first-child {
+  min-height: 480px;
+  overflow: visible;
+}
+
 .haptics-right-lower {
   display: grid;
   gap: 14px;
@@ -940,5 +945,6 @@
 }
 
 .audio-mute-behavior-row .custom-select {
-  max-width: 145px;
+  min-width: 170px;
+  max-width: 220px;
 }
