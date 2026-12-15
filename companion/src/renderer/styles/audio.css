@@ -868,21 +868,19 @@
   align-items: start;
 }
 
+.haptics-page .feature-card-grid {
+  align-items: stretch;
+}
+
 .haptics-left-column {
   display: grid;
   gap: 14px;
   align-content: start;
 }
 
-.haptics-right-column {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 14px;
-  height: 100%;
-}
-
-.haptics-right-column > .feature-card:first-child {
+.haptics-page .feature-card-grid > .feature-card:nth-child(2) {
   min-height: 0;
+  height: 100%;
   overflow: visible;
   display: flex;
   flex-direction: column;
@@ -890,14 +888,8 @@
   gap: 10px;
 }
 
-.haptics-right-lower {
-  display: grid;
-  gap: 14px;
-  align-self: start;
-}
-
 .haptics-page .lighting-compact-card {
-  align-self: start;
+  height: 100%;
 }
 
 .audio-test-pill-btn {
