@@ -117,8 +117,7 @@ export const CONTROL_TAB_GROUPS: readonly ControlTabGroupDefinition[] = [
     Icon: IconTool,
     tabs: [
       CONTROL_TAB_DEFINITIONS['audio-haptics'],
-      CONTROL_TAB_DEFINITIONS['trigger-lab'],
-      CONTROL_TAB_DEFINITIONS.system
+      CONTROL_TAB_DEFINITIONS['trigger-lab']
     ]
   }
 ];
