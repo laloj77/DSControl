@@ -661,7 +661,7 @@ export function ControllerFeedbackPage({
                 <div className="trigger-test-modes-list">
                   {TRIGGER_TEST_MODE_OPTIONS.map(([label, value]) => (
                     <div key={value} className="trigger-test-mode-row" style={{ justifyContent: 'flex-start', gap: 10 }}>
-                      <span className="trigger-test-mode-label">{label}</span>
+                      <span className="trigger-test-mode-label" style={{ minWidth: 110 }}>{label}</span>
                       <button
                         type="button"
                         className={`audio-test-icon-btn ${triggers.triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
