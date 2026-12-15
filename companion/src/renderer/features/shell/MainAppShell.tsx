@@ -89,15 +89,13 @@ export function MainAppShell({
       </div>
 
       <main className="app-content">
-        {activeTab === 'settings' && settingsSidebar ? settingsSidebar : (
-          <ShellSidebar
-            activeTab={activeTab}
-            device={sidebarDevice}
-            onChromeMouseDown={handleWindowChromeMouseDown}
-            onSelectTab={onSelectTab}
-            panelIdForTab={panelIdForTab}
-          />
-        )}
+        <ShellSidebar
+          activeTab={activeTab}
+          device={sidebarDevice}
+          onChromeMouseDown={handleWindowChromeMouseDown}
+          onSelectTab={onSelectTab}
+          panelIdForTab={panelIdForTab}
+        />
         <section className="control-panel flat-control-panel">
           <div className="control-pages">{pages}</div>
         </section>
