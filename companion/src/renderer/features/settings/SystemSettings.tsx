@@ -16,7 +16,7 @@ export const DS5_BRIDGE_DISCORD_URL = 'https://discord.gg/By5jhh73wr';
 export function FirmwareSettings({ model, actions, matchingSettingIds }: SettingsCategoryProps) {
   const { pendingAction } = model;
   return <>
-    <h3 className="settings-menu-section-label">Firmware</h3>
+    <h3 className="settings-menu-section-label" style={{ textTransform: 'none' }}>Firmware</h3>
     <div className="settings-menu-row">
       <div className="settings-menu-copy">
         <strong>Firmware</strong>
