@@ -1480,7 +1480,9 @@ app.on('before-quit', (event) => {
       await service?.stop();
     } finally {
       shutdownComplete = true;
-      app.quit();
+      tray?.destroy();
+      tray = null;
+      app.exit(0);
     }
   })();
 });
