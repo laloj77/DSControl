@@ -7,7 +7,6 @@ import { WakePcSettings } from './WakePcSettings';
 import type { SettingsCategoryProps } from './SettingsCategoryContentSupport';
 import { SETTINGS_CATEGORIES, type SettingsCategoryId } from './settings-navigation';
 import { SettingsSearchContext } from './settings-search-context';
-import { SettingsToolbar } from './SettingsToolbar';
 import type { SettingsPageActions, SettingsPageModel } from './types';
 import type { SettingsNavigation } from './use-settings-navigation';
 import './settings-page.css';
@@ -55,8 +54,6 @@ export function SettingsPage({ active, navigation, model, actions }: {
         aria-labelledby="settings-page-title"
         aria-hidden={!active}
       >
-        <SettingsToolbar navigation={navigation} />
-
         <div className={`settings-page-scroll-region ${scrollEdges.up ? 'can-scroll-up' : ''} ${scrollEdges.down ? 'can-scroll-down' : ''}`}>
           <div
             ref={scrollRef}
