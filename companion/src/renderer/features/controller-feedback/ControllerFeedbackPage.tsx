@@ -660,7 +660,7 @@ export function ControllerFeedbackPage({
                 </div>
                 <div className="trigger-test-modes-list">
                   {TRIGGER_TEST_MODE_OPTIONS.map(([label, value]) => (
-                    <div key={value} className="trigger-test-mode-row">
+                    <div key={value} className="trigger-test-mode-row" style={{ justifyContent: 'flex-start', gap: 10 }}>
                       <span className="trigger-test-mode-label">{label}</span>
                       <button
                         type="button"
