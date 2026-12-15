@@ -249,8 +249,8 @@ export function ControllerLightingCard({
                   )}
                 </div>
               </div>
-              <div className="lighting-extra-toggles">
-                <div className="trigger-test-mode-row">
+              <div className="lighting-extra-toggles" style={{ width: '100%' }}>
+                <div className="trigger-test-mode-row" style={{ justifyContent: 'space-between', width: '100%', paddingRight: 0 }}>
                   <span>Show the controller player indicator lights</span>
                   <button
                     type="button"
@@ -264,7 +264,7 @@ export function ControllerLightingCard({
                     <span />
                   </button>
                 </div>
-                <div className="trigger-test-mode-row">
+                <div className="trigger-test-mode-row" style={{ justifyContent: 'space-between', width: '100%', paddingRight: 0 }}>
                   <span>Apply this color over the game-assigned one</span>
                   <button
                     type="button"
