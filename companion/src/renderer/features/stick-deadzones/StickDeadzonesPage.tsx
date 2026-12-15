@@ -48,7 +48,7 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                 {side === 'left' ? 'Left' : 'Right'}
               </span>
 
-              <div className="deadzone-stick-preview" style={{ display: 'grid', gap: 10, justifyItems: 'center' }}>
+              <div className="deadzone-stick-preview" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, justifyItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                   <div
                     className="deadzone-stick-field"
