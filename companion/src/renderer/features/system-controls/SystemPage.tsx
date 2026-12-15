@@ -442,6 +442,7 @@ export interface SystemDeviceCardProps {
   readonly controller: SystemController;
   readonly snapshot: BridgeSnapshot;
   readonly connected: boolean;
+  readonly controllerConnected?: boolean;
   readonly pendingAction: string | null;
 }
 
@@ -450,6 +451,7 @@ export function SystemDeviceCard({
   controller,
   snapshot,
   connected,
+  controllerConnected = connected,
   pendingAction
 }: SystemDeviceCardProps) {
   const {
