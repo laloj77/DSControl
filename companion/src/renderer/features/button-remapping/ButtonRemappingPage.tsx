@@ -64,16 +64,13 @@ export function ButtonRemappingPage({ active, controller, pendingAction }: Butto
     >
         <section className="feature-card remapping-card">
           <div className="remapping-profile-strip">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <CustomSelect
-                value={selectedRemapProfileId}
-                disabled={pendingAction !== null}
-                options={remapProfileOptions}
-                ariaLabel="Button remapping profile"
-                onChange={selectButtonRemappingProfile}
-              />
-              <ProfileSaveStatus />
-            </div>
+            <CustomSelect
+              value={selectedRemapProfileId}
+              disabled={pendingAction !== null}
+              options={remapProfileOptions}
+              ariaLabel="Button remapping profile"
+              onChange={selectButtonRemappingProfile}
+            />
             <div className="remapping-profile-actions">
               <button
                 type="button"

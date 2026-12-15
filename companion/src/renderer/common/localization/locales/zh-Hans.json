@@ -42,6 +42,7 @@
     "Appearance": "外观",
     "Application language": "应用语言",
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "应用低通滤波器，选择将低频音频中的哪些部分转换为振动。",
+    "Assign reusable functions to controller buttons and starter chords.": "将可复用的功能分配给控制器按键和起始组合键。",
     "Assignments": "分配",
     "Audio": "音频",
     "Audio Buffer": "音频缓冲区",
@@ -932,10 +933,10 @@
     "Turn off brightness": "关闭亮度",
     "Apply this color over the game-assigned one": "在游戏分配的颜色上应用此颜色",
     "Raspberry Pi Pico Bridge": "Raspberry Pi Pico 桥接器",
+    "Joystick Settings": "摇杆设置",
     "Gain": "增益",
     "Test": "测试",
     "Test audio haptics": "测试音频触觉",
-    "Toggle audio haptics": "切换音频触觉",
-    "Joystick Settings": "摇杆设置"
+    "Toggle audio haptics": "切换音频触觉"
   }
 }

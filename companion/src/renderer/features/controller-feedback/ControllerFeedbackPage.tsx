@@ -291,7 +291,7 @@ export function ControllerFeedbackPage({
                     aria-label="Toggle audio haptics"
                     className={`switch ${audioReactiveHapticsEnabled ? 'on' : ''}`}
                     disabled={!connected || pendingAction !== null}
-                    onClick={toggleAudioReactiveHaptics}
+                    onClick={toggleAudioReactiveHapticsEnabled}
                   >
                     <span />
                   </button>

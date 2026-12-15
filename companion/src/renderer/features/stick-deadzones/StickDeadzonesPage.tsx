@@ -43,8 +43,8 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
             : null;
           const disabled = locked || controller.commitPending;
           return (
-            <div key={side} style={{ position: 'relative', display: 'grid', gap: 10, alignContent: 'start' }}>
-              <span style={{ position: 'absolute', top: 0, right: 0, fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
+            <div key={side} style={{ position: 'relative', display: 'grid', gap: 10, alignContent: 'start', justifyItems: 'center' }}>
+              <span style={{ position: 'absolute', top: 2, right: 4, fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 {side === 'left' ? 'Left' : 'Right'}
               </span>
 
@@ -81,9 +81,9 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                 </div>
               </div>
 
-              <div className={`audio-compact-slider ${disabled ? 'disabled' : ''}`} style={{ maxWidth: 220, margin: '0 auto', width: '100%' }}>
-                <div className="audio-gain-header" style={{ justifyContent: 'center' }}>
-                  <strong>{value}%</strong>
+              <div className={`audio-compact-slider ${disabled ? 'disabled' : ''}`} style={{ maxWidth: 200, width: '100%' }}>
+                <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 4 }}>
+                  <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{value}%</strong>
                 </div>
                 <div className="range-control">
                   <input

@@ -42,6 +42,7 @@
     "Appearance": "Apariencia",
     "Application language": "Idioma de la aplicación",
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "Aplica un filtro de paso bajo que determina qué parte de los graves se convierte en vibración.",
+    "Assign reusable functions to controller buttons and starter chords.": "Asigna funciones reutilizables a los botones del mando y a los acordes con botón de inicio.",
     "Assignments": "Asignaciones",
     "Audio": "Audio",
     "Audio Buffer": "Buffer de audio",
@@ -932,10 +933,10 @@
     "Turn off brightness": "Apagar brillo",
     "Apply this color over the game-assigned one": "Aplica este color sobre el asignado en el juego",
     "Raspberry Pi Pico Bridge": "Puente Raspberry Pi Pico",
+    "Joystick Settings": "Configuración Joysticks",
     "Gain": "Ganancia",
     "Test": "Probar",
     "Test audio haptics": "Probar háptica por audio",
-    "Toggle audio haptics": "Activar o desactivar háptica por audio",
-    "Joystick Settings": "Configuración Joysticks"
+    "Toggle audio haptics": "Activar o desactivar háptica por audio"
   }
 }

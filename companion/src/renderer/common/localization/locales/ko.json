@@ -42,6 +42,7 @@
     "Appearance": "화면",
     "Application language": "애플리케이션 언어",
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "저음역 오디오 중 진동으로 변환할 범위를 선택하는 로우패스 필터를 적용합니다.",
+    "Assign reusable functions to controller buttons and starter chords.": "재사용 가능한 기능을 컨트롤러 버튼과 시작 버튼 코드에 할당합니다.",
     "Assignments": "할당",
     "Audio": "오디오",
     "Audio Buffer": "오디오 버퍼",
@@ -932,10 +933,10 @@
     "Turn off brightness": "밝기 끄기",
     "Apply this color over the game-assigned one": "게임에서 지정한 색상 위에 이 색상 적용",
     "Raspberry Pi Pico Bridge": "Raspberry Pi Pico 브리지",
+    "Joystick Settings": "조이스틱 설정",
     "Gain": "게인",
     "Test": "테스트",
     "Test audio haptics": "오디오 햅틱 테스트",
-    "Toggle audio haptics": "오디오 햅틱 전환",
-    "Joystick Settings": "조이스틱 설정"
+    "Toggle audio haptics": "오디오 햅틱 전환"
   }
 }
