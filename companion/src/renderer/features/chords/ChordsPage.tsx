@@ -161,13 +161,9 @@ export function ChordsPage({ active, controller, snapshot, pendingAction }: Chor
       aria-labelledby="control-tab-chords"
       aria-hidden={activeControlTab !== 'chords'}
     >
-        <div className="feature-heading studio-feature-heading chords-heading">
-          <div className="studio-heading-copy">
-            <div>
-              <h2>Chords</h2>
-              <p>Assign reusable functions to controller buttons and starter chords.</p>
-            </div>
-          </div>
+        <div style={{ marginBottom: 10 }}>
+          <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)' }}>Chords</h2>
+          <p style={{ margin: '2px 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Assign reusable functions to controller buttons and starter chords.</p>
         </div>
 
         <section className="feature-card chords-card" style={{ padding: 14 }}>

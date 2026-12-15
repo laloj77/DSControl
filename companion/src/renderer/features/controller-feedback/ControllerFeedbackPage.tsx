@@ -152,7 +152,7 @@ export function ControllerFeedbackPage({
       aria-hidden={!active}
     >
         {!audioHapticsOpen && navigation}
-        {audioHapticsOpen && (
+        {false && audioHapticsOpen && (
         <div className="feature-heading studio-feature-heading">
           <div className="studio-heading-copy">
             {audioHapticsOpen ? (

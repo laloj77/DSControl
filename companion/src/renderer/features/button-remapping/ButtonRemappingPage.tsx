@@ -62,7 +62,7 @@ export function ButtonRemappingPage({ active, controller, pendingAction }: Butto
       aria-labelledby="control-tab-remapping"
       aria-hidden={!active}
     >
-        <section className="feature-card remapping-card">
+        <section className="feature-card remapping-card" style={{ paddingTop: 14, paddingBottom: 14 }}>
           <div className="remapping-profile-strip">
             <CustomSelect
               value={selectedRemapProfileId}
