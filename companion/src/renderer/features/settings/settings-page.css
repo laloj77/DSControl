@@ -115,6 +115,10 @@
   display: none;
 }
 
+.settings-page .settings-category-section {
+  max-width: 500px;
+}
+
 .settings-page .settings-menu-row,
 .settings-page .settings-menu-link-row {
   min-height: 36px;
@@ -127,6 +131,12 @@
   box-shadow: none;
 }
 
+.settings-page .settings-menu-row + .settings-menu-row,
+.settings-page .settings-menu-row + .settings-menu-link-row,
+.settings-page .settings-menu-link-row + .settings-menu-row {
+  border-top: 0;
+}
+
 .settings-page .settings-menu-row:not(button):hover {
   background: var(--surface-section);
 }
@@ -134,6 +144,7 @@
 /* Each run of rows reads as one card: round the first and last rows of a group. */
 .settings-page .settings-menu-section-label + .settings-menu-row,
 .settings-page .settings-menu-section-label + .settings-menu-link-row,
+.settings-page .settings-category-heading + .settings-menu-row,
 .settings-page .settings-category-section > .settings-menu-row:first-child,
 .settings-page .settings-category-section > .settings-menu-link-row:first-child,
 .settings-page .settings-category-section > .settings-menu-section-label:first-child + .settings-menu-row,
