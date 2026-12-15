@@ -2,6 +2,18 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.4.8] - 2026-12-15
+
+### Changed
+- **Controller** 2×2 grid layout: moved *Shortcuts* under *Adaptive Triggers*, aligned *Audio* bottom with *Adaptive Triggers*, matched *Lighting* height to *Shortcuts*, and added compact *Mute* button behavior sub-controls (*Keyboard Key*, *Press Mode*, modifiers, *Chord Starter*, and *Quiet Toggle*).
+- **Devices**: moved *Device* info full-width inside the *DualSense* card, removed redundant *Device/Diagnostics* tabs and *Controller* row, renamed *Firmware* section to *Puente Raspberry Pi Pico*, and tightened vertical spacing.
+- **Settings**: moved *Wake PC* into *General* with *Wake PC on Controller* as section heading, removed the *General* toolbar, and kept the main sidebar visible when opening Settings.
+- **Sidebar & Navigation**: kept *Input* and *Tools* subgroups always visible without collapse toggles, reserved matching right-hand space on *Dashboard*, *Input*, and *Tools* pages, and made *Button Remapping* profile actions icon-only.
+
+### Fixed
+- Preserved UI language (`uiLocale`) when restoring defaults.
+- Destroyed tray icon and called `app.exit(0)` on quit so the process terminates cleanly in PowerShell.
+
 ## [v0.4.7] - 2026-12-14
 
 ### Added
