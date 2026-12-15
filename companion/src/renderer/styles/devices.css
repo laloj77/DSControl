@@ -381,10 +381,11 @@
 
 .trusted-device-art {
   min-width: 0;
-  min-height: 105px;
-  padding-top: 36px;
+  min-height: 0;
+  padding-top: 28px;
   display: grid;
-  align-items: end;
+  align-items: start;
+  align-self: start;
   justify-items: center;
 }
 
