@@ -59,6 +59,8 @@
   align-items: stretch;
   gap: 10px;
   min-height: 36px;
+  width: 50%;
+  min-width: 320px;
 }
 
 .devices-action-strip .primary-action,
