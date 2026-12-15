@@ -1,5 +1,4 @@
-import { useEffect, useState, type MouseEventHandler, type ReactNode } from 'react';
-import { IconChevronDown } from '@tabler/icons-react';
+import type { MouseEventHandler, ReactNode } from 'react';
 import { AppUpdateFooter } from './AppUpdateFooter';
 import { ShellSidebarHeader } from './ShellSidebarHeader';
 import {
@@ -31,16 +30,8 @@ export function ShellSidebar({
 }: ShellSidebarProps) {
   // Audio, Haptics, Triggers and Lighting all show the DualSense entry as current.
   const currentTab = sidebarTabFor(activeTab);
-  const activeGroupId = controlTabGroupFor(activeTab)?.id ?? null;
-  const [openGroupId, setOpenGroupId] = useState<ControlTabGroupId | null>(activeGroupId ?? 'controller');
-
-  useEffect(() => {
-    if (activeGroupId) setOpenGroupId(activeGroupId);
-  }, [activeGroupId]);
 
   function selectTab(tab: ControlTab): void {
-    const group = controlTabGroupFor(tab);
-    if (group) setOpenGroupId(group.id);
     onSelectTab(tab);
   }
 
@@ -89,28 +80,24 @@ export function ShellSidebar({
               if (tabs.length === 1) {
                 return renderTabButton({ id: tabs[0].id, label, Icon });
               }
-              const expanded = openGroupId === id;
+              const expanded = true;
               const containsActiveTab = tabs.some(({ id: tabId }) => tabId === currentTab);
               const triggerId = `control-group-${id}`;
               const panelId = `control-group-panel-${id}`;
               return (
                 <div
                   key={id}
-                  className={`control-tab-group ${expanded ? 'expanded' : ''} ${containsActiveTab ? 'contains-active' : ''}`}
+                  className={`control-tab-group expanded ${containsActiveTab ? 'contains-active' : ''}`}
                 >
-                  <button
+                  <div
                     id={triggerId}
-                    type="button"
                     className="control-tab-group-trigger"
-                    aria-expanded={expanded}
-                    aria-controls={panelId}
-                    onClick={() => setOpenGroupId((current) => current === id ? null : id)}
+                    style={{ cursor: 'default' }}
                   >
                     <Icon size={18} stroke={2} />
                     <span>{label}</span>
-                    <IconChevronDown className="control-tab-group-chevron" size={16} stroke={2} aria-hidden="true" />
-                  </button>
-                  <div id={panelId} className="control-tab-group-panel" aria-hidden={!expanded}>
+                  </div>
+                  <div id={panelId} className="control-tab-group-panel" aria-hidden={false}>
                     <div className="control-tab-group-clip">
                       <div className="control-tab-group-items" role="group" aria-labelledby={triggerId}>
                         {tabs.map((tab) => renderTabButton(tab, { nested: true, groupExpanded: expanded }))}
