@@ -939,14 +939,44 @@
 
 .select-row.audio-mute-behavior-row {
   display: grid;
-  grid-template-columns: auto minmax(0, 175px);
+  grid-template-columns: auto minmax(0, 165px);
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
-.select-row.audio-mute-behavior-row .custom-select {
+.select-row.audio-mute-behavior-row .custom-select,
+.haptics-right-column .system-fields .select-row .custom-select {
   width: 100%;
   min-width: 0;
-  max-width: 175px;
+  max-width: 165px;
+}
+
+.haptics-right-column .system-fields .select-row {
+  min-height: 34px;
+  grid-template-columns: auto minmax(0, 165px);
+  justify-content: space-between;
+}
+
+.select-row.audio-mute-behavior-row .custom-select-button,
+.haptics-right-column .system-fields .custom-select-button {
+  height: 28px;
+  padding: 0 8px 0 10px;
+  font-size: 0.78rem;
+}
+
+.haptics-right-column .modifier-grid {
+  gap: 6px;
+}
+
+.haptics-right-column .modifier-grid button {
+  min-height: 28px;
+  padding: 0 6px;
+  font-size: 0.76rem;
+  gap: 4px;
+}
+
+.haptics-right-column .modifier-grid button svg {
+  width: 13px;
+  height: 13px;
 }
