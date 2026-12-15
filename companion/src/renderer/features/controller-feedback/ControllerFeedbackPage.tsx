@@ -224,18 +224,20 @@ export function ControllerFeedbackPage({
         </div>
         )}
         {audioHapticsOpen ? (
-          <div className="feature-card-grid audio-haptics-grid">
+          <div className="feature-card-grid audio-haptics-grid" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
             <section className="feature-card audio-haptics-card">
               <div className="feature-card-title title-only">
                 <div className="title-copy">
                   <h3>Audio Haptics</h3>
-                  <p>System audio feedback</p>
                 </div>
               </div>
-              <div className="framed-slider">
-                <label className="slider-row">
-                  <span>0%</span>
-                  <div className="range-control">
+              <div className="audio-compact-slider">
+                <div className="audio-gain-header">
+                  <span>Gain</span>
+                  <strong>{hapticsValue}%</strong>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div className="range-control" style={{ flex: 1 }}>
                     <input
                       type="range"
                       min="0"
@@ -271,34 +273,38 @@ export function ControllerFeedbackPage({
                       ))}
                     </div>
                   </div>
-                  <strong>{hapticsValue}%</strong>
-                </label>
+                  <button
+                    type="button"
+                    className={`audio-test-pill-btn ${testLocked || snapshot.status?.testHapticsBusy ? 'active' : ''}`}
+                    disabled={testLocked || !connected || !snapshot.settings.hapticsEnabled}
+                    title="Test"
+                    aria-label="Test audio haptics"
+                    onClick={runTestHaptics}
+                  >
+                    <span className="test-pill-dot" />
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
+                  </button>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={audioReactiveHapticsEnabled}
+                    aria-label="Toggle audio haptics"
+                    className={`switch ${audioReactiveHapticsEnabled ? 'on' : ''}`}
+                    disabled={!connected || pendingAction !== null}
+                    onClick={toggleAudioReactiveHaptics}
+                  >
+                    <span />
+                  </button>
+                </div>
               </div>
-              <span className="audio-haptics-slider-spacer" aria-hidden="true" />
-              <div className="audio-haptics-routing-stack">
-                <label className="audio-haptics-source-field">
+              <div className="audio-haptics-routing-stack" style={{ marginTop: 10 }}>
+                <label className="audio-haptics-source-field" style={{ maxWidth: 220 }}>
                   <CustomSelect
                     value={audioReactiveHapticsSourceKey}
                     options={audioHapticsSourceOptions}
                     disabled={audioReactiveHapticsConfigDisabled}
                     className="audio-haptics-source-select"
                     ariaLabel="Audio haptics source"
-                    renderValue={(label, value) => (
-                      <AudioHapticsSourceOption
-                        label={label}
-                        value={value}
-                        session={audioHapticsSessionByKey.get(value)}
-                        loading={audioHapticsSessionsLoading}
-                      />
-                    )}
-                    renderOption={(label, value) => (
-                      <AudioHapticsSourceOption
-                        label={label}
-                        value={value}
-                        session={audioHapticsSessionByKey.get(value)}
-                        loading={audioHapticsSessionsLoading}
-                      />
-                    )}
                     onChange={setAudioReactiveHapticsSourceValue}
                   />
                 </label>
@@ -318,10 +324,7 @@ export function ControllerFeedbackPage({
                   ))}
                 </div>
               </div>
-            </section>
-            <section className="feature-card audio-haptics-card audio-haptics-response-card">
-              <div className="feature-card-title">
-                <span className="feature-icon"><IconBrandDeezer size={20} /></span>
+              <div className="feature-card-title" style={{ marginTop: 14 }}>
                 <div className="title-copy">
                   <h3>Response</h3>
                   <p>Frequency focus and strength</p>

@@ -29,7 +29,7 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <DashboardPinButton moduleId="deadzones" />
       </div>
-      <div className="feature-card-grid deadzones-grid">
+      <section className="feature-card deadzone-card" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18 }}>
         {(['left', 'right'] as const).map((side) => {
           const value = controller.values[side];
           const label = side === 'left' ? 'Left Stick' : 'Right Stick';
@@ -43,7 +43,7 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
             : null;
           const disabled = locked || controller.commitPending;
           return (
-            <section className="feature-card deadzone-card" key={side}>
+            <div key={side} style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
               <div className="feature-card-title">
                 <span className="feature-icon"><IconViewfinder size={20} /></span>
                 <div className="title-copy">
@@ -85,8 +85,11 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                 </div>
               </div>
 
-              <label className={`slider-row deadzone-slider-row ${disabled ? 'disabled' : ''}`}>
-                <span>Radius</span>
+              <div className={`audio-compact-slider ${disabled ? 'disabled' : ''}`}>
+                <div className="audio-gain-header">
+                  <span>Radius</span>
+                  <strong>{value}%</strong>
+                </div>
                 <div className="range-control">
                   <input
                     aria-label={`${label} radial deadzone`}
@@ -112,12 +115,11 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                     ))}
                   </div>
                 </div>
-                <strong>{value}%</strong>
-              </label>
-            </section>
+              </div>
+            </div>
           );
         })}
-      </div>
+      </section>
     </div>
   );
 }

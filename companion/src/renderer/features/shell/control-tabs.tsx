@@ -61,7 +61,7 @@ export const CONTROL_TAB_DEFINITIONS = {
   'trigger-lab': { id: 'trigger-lab', label: 'Trigger Lab', Icon: IconFlask2 },
   lighting: { id: 'lighting', label: 'LEDs', Icon: IconSunHigh },
   shortcuts: { id: 'shortcuts', label: 'Shortcuts', Icon: IconKeyboard },
-  deadzones: { id: 'deadzones', label: 'Stick Deadzones', Icon: IconViewfinder },
+  deadzones: { id: 'deadzones', label: 'Joystick Settings', Icon: IconViewfinder },
   remapping: { id: 'remapping', label: 'Button Remapping', Icon: IconDeviceGamepad3 },
   chords: { id: 'chords', label: 'Chords', Icon: IconReplace },
   system: { id: 'system', label: 'System', Icon: IconCpu },
@@ -107,15 +107,7 @@ export const CONTROL_TAB_GROUPS: readonly ControlTabGroupDefinition[] = [
     tabs: [
       CONTROL_TAB_DEFINITIONS.deadzones,
       CONTROL_TAB_DEFINITIONS.remapping,
-      CONTROL_TAB_DEFINITIONS.chords
-    ]
-  },
-  {
-    // Like Kitsune Input's Tools group: the labs and the bridge's System page.
-    id: 'tools',
-    label: 'Tools',
-    Icon: IconTool,
-    tabs: [
+      CONTROL_TAB_DEFINITIONS.chords,
       CONTROL_TAB_DEFINITIONS['audio-haptics'],
       CONTROL_TAB_DEFINITIONS['trigger-lab']
     ]

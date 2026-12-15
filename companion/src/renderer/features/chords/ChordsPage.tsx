@@ -161,22 +161,10 @@ export function ChordsPage({ active, controller, snapshot, pendingAction }: Chor
       aria-labelledby="control-tab-chords"
       aria-hidden={activeControlTab !== 'chords'}
     >
-        <div className="feature-heading studio-feature-heading chords-heading">
-          <div className="studio-heading-copy">
-            <span className="feature-icon"><IconReplace size={20} /></span>
-            <div>
-              <h2>Chords</h2>
-              <p>Assign reusable functions to controller buttons and starter chords.</p>
-            </div>
-          </div>
-        </div>
-
+        <section className="feature-card chords-card" style={{ padding: 14 }}>
         <div className="chords-layout">
-          <section className="feature-card chords-card chords-function-card">
+          <div className="chords-function-card">
             <div className="feature-card-title">
-              <span className="feature-icon">
-                <IconBooks size={24} />
-              </span>
               <div className="title-copy">
                 <h3>Function Library</h3>
                 <p>Create actions.</p>
@@ -340,13 +328,10 @@ export function ChordsPage({ active, controller, snapshot, pendingAction }: Chor
                 <span>Create a function, then bind it to a button or chord.</span>
               </div>
             )}
-          </section>
+          </div>
 
-          <section className="feature-card chords-card chords-assignment-card">
+          <div className="chords-assignment-card">
             <div className="feature-card-title">
-              <span className="feature-icon">
-                <IconDeviceGamepad3 size={24} />
-              </span>
               <div className="title-copy">
                 <h3>Assignments</h3>
                 <p>{chordAssignmentsSubtitle}</p>
@@ -582,8 +567,9 @@ export function ChordsPage({ active, controller, snapshot, pendingAction }: Chor
                 </div>
               ) : null}
             </div>
-          </section>
+          </div>
         </div>
+        </section>
     </div>
   );
 }

@@ -42,7 +42,6 @@
     "Appearance": "外观",
     "Application language": "应用语言",
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "应用低通滤波器，选择将低频音频中的哪些部分转换为振动。",
-    "Assign reusable functions to controller buttons and starter chords.": "将可复用的功能分配给控制器按键和起始组合键。",
     "Assignments": "分配",
     "Audio": "音频",
     "Audio Buffer": "音频缓冲区",
@@ -698,7 +697,6 @@
     "Switching Mode": "正在切换模式",
     "System": "系统",
     "System Tray": "系统托盘",
-    "System audio feedback": "系统音频反馈",
     "System control mode": "系统控制模式",
     "System mix": "系统混音",
     "System profile": "系统配置文件",
@@ -756,7 +754,6 @@
     "Toggle example effect": "切换示例效果",
     "Toggle haptics": "切换触觉反馈",
     "Toggle rumble": "切换震动",
-    "Tools": "工具",
     "Touchpad Gestures": "触摸板手势",
     "Triangle": "三角",
     "Trigger Drop": "扳机丢弃",
@@ -936,6 +933,11 @@
     "Restore brightness": "恢复亮度",
     "Turn off brightness": "关闭亮度",
     "Apply this color over the game-assigned one": "在游戏分配的颜色上应用此颜色",
-    "Raspberry Pi Pico Bridge": "Raspberry Pi Pico 桥接器"
+    "Raspberry Pi Pico Bridge": "Raspberry Pi Pico 桥接器",
+    "Gain": "增益",
+    "Test": "测试",
+    "Test audio haptics": "测试音频触觉",
+    "Toggle audio haptics": "切换音频触觉",
+    "Joystick Settings": "摇杆设置"
   }
 }

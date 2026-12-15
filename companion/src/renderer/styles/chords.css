@@ -994,3 +994,16 @@
 .chords-empty svg {
   color: var(--accent);
 }
+
+.chords-page .custom-select-button,
+.chords-page button:not(.switch) {
+  min-height: 28px;
+  height: auto;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.chords-page svg {
+  width: 14px;
+  height: 14px;
+}

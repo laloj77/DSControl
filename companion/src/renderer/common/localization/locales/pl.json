@@ -42,7 +42,6 @@
     "Appearance": "Wygląd",
     "Application language": "Język aplikacji",
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "Stosuje filtr dolnoprzepustowy, który wybiera część niskich tonów zamienianą na wibracje.",
-    "Assign reusable functions to controller buttons and starter chords.": "Przypisz funkcje wielokrotnego użytku do przycisków kontrolera i akordów z przyciskiem startowym.",
     "Assignments": "Przypisania",
     "Audio": "Audio",
     "Audio Buffer": "Bufor dźwięku",
@@ -698,7 +697,6 @@
     "Switching Mode": "Przełączanie trybu",
     "System": "System",
     "System Tray": "Zasobnik systemowy",
-    "System audio feedback": "Reakcja audio systemu",
     "System control mode": "Tryb sterowania systemem",
     "System mix": "Miks systemowy",
     "System profile": "profil systemowy",
@@ -756,7 +754,6 @@
     "Toggle example effect": "Przełącz przykładowy efekt",
     "Toggle haptics": "Przełącz haptykę",
     "Toggle rumble": "Przełącz wibracje",
-    "Tools": "Narzędzia",
     "Touchpad Gestures": "Gesty panelu dotykowego",
     "Triangle": "Trójkąt",
     "Trigger Drop": "Utracone zdarzenia spustów",
@@ -936,6 +933,11 @@
     "Restore brightness": "Przywróć jasność",
     "Turn off brightness": "Wyłącz jasność",
     "Apply this color over the game-assigned one": "Zastosuj ten kolor zamiast przypisanego przez grę",
-    "Raspberry Pi Pico Bridge": "Mostek Raspberry Pi Pico"
+    "Raspberry Pi Pico Bridge": "Mostek Raspberry Pi Pico",
+    "Gain": "Wzmocnienie",
+    "Test": "Testuj",
+    "Test audio haptics": "Testuj haptykę audio",
+    "Toggle audio haptics": "Przełącz haptykę audio",
+    "Joystick Settings": "Konfiguracja drążków"
   }
 }

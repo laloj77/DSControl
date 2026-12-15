@@ -42,7 +42,6 @@
     "Appearance": "Aspetto",
     "Application language": "Lingua dell'applicazione",
     "Applies a low-pass filter that chooses which part of the low-end audio becomes vibration.": "Applica un filtro passa-basso che determina quale parte delle basse frequenze audio diventa vibrazione.",
-    "Assign reusable functions to controller buttons and starter chords.": "Assegna funzioni riutilizzabili ai pulsanti del controller e agli accordi con pulsante iniziale.",
     "Assignments": "Assegnazioni",
     "Audio": "Audio",
     "Audio Buffer": "Buffer audio",
@@ -698,7 +697,6 @@
     "Switching Mode": "Cambio modalità",
     "System": "Sistema",
     "System Tray": "Area di notifica",
-    "System audio feedback": "Feedback audio di sistema",
     "System control mode": "Modalità di controllo del sistema",
     "System mix": "Mix di sistema",
     "System profile": "Profilo di sistema",
@@ -756,7 +754,6 @@
     "Toggle example effect": "Attiva/disattiva effetto di esempio",
     "Toggle haptics": "Attiva/disattiva aptica",
     "Toggle rumble": "Attiva/disattiva vibrazione",
-    "Tools": "Strumenti",
     "Touchpad Gestures": "Gesti del touchpad",
     "Triangle": "Triangolo",
     "Trigger Drop": "Grilletti scartati",
@@ -936,6 +933,11 @@
     "Restore brightness": "Ripristina luminosità",
     "Turn off brightness": "Spegni luminosità",
     "Apply this color over the game-assigned one": "Applica questo colore sopra quello assegnato dal gioco",
-    "Raspberry Pi Pico Bridge": "Bridge Raspberry Pi Pico"
+    "Raspberry Pi Pico Bridge": "Bridge Raspberry Pi Pico",
+    "Gain": "Guadagno",
+    "Test": "Test",
+    "Test audio haptics": "Testa aptica audio",
+    "Toggle audio haptics": "Attiva o disattiva aptica audio",
+    "Joystick Settings": "Configurazione joystick"
   }
 }
