@@ -7,6 +7,7 @@ import {
 import { playStationControllerArt } from '../../common/playstation-controller-art';
 import type { DevicesModel } from './controller-devices';
 import { ConnectionPowerSettings } from '../settings/ControllerBridgeSettings';
+import { FirmwareSettings } from '../settings/SystemSettings';
 import type { SettingsController } from '../settings/use-settings-controller';
 import { SystemDeviceCard } from '../system-controls/SystemPage';
 import type { SystemController } from '../system-controls/use-system-controller';
@@ -180,15 +181,30 @@ export function ControllerDevicesPage({
                 <p>{model.emptyStatus}</p>
               </div>
             )}
-            {system && snapshot && (
-              <SystemDeviceCard
-                active={active}
-                controller={system}
-                snapshot={snapshot}
-                connected={Boolean(connected)}
-                pendingAction={pendingAction}
-              />
-            )}
+            {(system && snapshot) || settings ? (
+              <div className="devices-right-column" style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
+                {system && snapshot && (
+                  <SystemDeviceCard
+                    active={active}
+                    controller={system}
+                    snapshot={snapshot}
+                    connected={Boolean(connected)}
+                    pendingAction={pendingAction}
+                  />
+                )}
+                {settings && (
+                  <section className="feature-card">
+                    <div className="settings-list">
+                      <FirmwareSettings
+                        model={settings.model}
+                        actions={settings.actions}
+                        matchingSettingIds={null}
+                      />
+                    </div>
+                  </section>
+                )}
+              </div>
+            ) : null}
           </div>
           <span className="trusted-device-scroll-fade" aria-hidden="true" />
         </div>

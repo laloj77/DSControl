@@ -479,15 +479,8 @@ export function SystemDeviceCard({
 
   return (
           <section className={`system-card device-card ${showDiagnostics ? 'expanded' : ''}`}>
-            <div className="feature-card-title system-card-heading">
-              <span className="feature-icon system-icon icon-wide">
-                {showDiagnostics ? <IconStethoscope size={20} /> : <Settings2 size={20} />}
-              </span>
-              <div className="title-copy">
-                <h3>{showDiagnostics ? 'Diagnostics' : 'Device'}</h3>
-                <p>{showDiagnostics ? 'Debug Data' : 'Firmware'}</p>
-              </div>
-              <div className="dual-selector system-mode-selector" role="tablist" aria-label="System control mode">
+            <div className="feature-card-title system-card-heading" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
+              <div className="dual-selector system-mode-selector" role="tablist" aria-label="System control mode" style={{ justifySelf: 'start' }}>
                 <button
                   type="button"
                   role="tab"
