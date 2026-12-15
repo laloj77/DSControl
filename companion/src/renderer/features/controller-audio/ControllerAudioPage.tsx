@@ -4,6 +4,7 @@ import {
   IconAlertHexagon,
   IconAlertTriangle,
   IconCircleCheck,
+  IconKeyboard as Keyboard,
   IconMicrophone as Mic,
   IconMicrophoneOff as MicOff,
   IconPlayerPlay as Play,
@@ -19,7 +20,7 @@ import { AudioHapticsConfigLabel } from '../../common/AudioHapticsConfigLabel';
 import { stopMicLiveListen } from './audio-playback';
 import type { ControllerAudioController } from './use-controller-audio-controller';
 import { AUDIO_BUFFER_LENGTH_MAX, AUDIO_BUFFER_LENGTH_MIN, MIC_VOLUME_STEP, SPEAKER_GAIN_OPTIONS, SPEAKER_VOLUME_STEP, audioBufferDelayLabel, audioBufferPercent, audioBufferZoneLabel, audioBufferZoneTone, audioBufferZoneTooltip, clampAudioBufferLength, snapMicVolume, snapSpeakerVolume } from './model';
-import { MUTE_BUTTON_MODE_OPTIONS } from '../system-controls/model';
+import { MUTE_BUTTON_MODE_OPTIONS, MUTE_KEY_OPTIONS, MUTE_KEYBOARD_BEHAVIOR_OPTIONS, MUTE_MODIFIER_OPTIONS } from '../system-controls/model';
 import type { SystemController } from '../system-controls/use-system-controller';
 
 export interface ControllerAudioCardProps {
@@ -408,16 +409,99 @@ export function ControllerAudioCard({
                 )}
               </div>
               {system && (
-                <div className="select-row audio-mute-behavior-row">
-                  <span>Behavior</span>
-                  <CustomSelect
-                    value={snapshot.settings.muteButtonMode}
-                    disabled={!connected || !system.muteButtonActionsSupported || pendingAction !== null}
-                    options={MUTE_BUTTON_MODE_OPTIONS}
-                    ariaLabel="Mute button behavior"
-                    onChange={(mode) => system.setMuteButtonAction(mode)}
-                  />
-                </div>
+                <>
+                  <div className="select-row audio-mute-behavior-row">
+                    <span>Behavior</span>
+                    <CustomSelect
+                      value={snapshot.settings.muteButtonMode}
+                      disabled={!connected || !system.muteButtonActionsSupported || pendingAction !== null}
+                      options={MUTE_BUTTON_MODE_OPTIONS}
+                      ariaLabel="Mute button behavior"
+                      onChange={(mode) => system.setMuteButtonAction(mode)}
+                    />
+                  </div>
+                  {snapshot.settings.muteButtonMode === 'keyboard' && (
+                    <div className="system-fields" style={{ marginTop: 8 }}>
+                      <div className="select-row">
+                        <span>Key</span>
+                        <CustomSelect
+                          value={snapshot.settings.muteKeyboardUsage}
+                          disabled={!connected || !system.muteButtonActionsSupported || pendingAction !== null}
+                          options={MUTE_KEY_OPTIONS}
+                          ariaLabel="Mute keyboard key"
+                          onChange={(usage) => system.setMuteButtonAction('keyboard', usage)}
+                        />
+                      </div>
+                      <div className="select-row">
+                        <span>Press Mode</span>
+                        <CustomSelect
+                          value={snapshot.settings.muteKeyboardBehavior}
+                          disabled={!connected || !system.muteButtonActionsSupported || pendingAction !== null}
+                          options={MUTE_KEYBOARD_BEHAVIOR_OPTIONS}
+                          ariaLabel="Mute keyboard press mode"
+                          onChange={(behavior) => system.setMuteButtonAction('keyboard', undefined, undefined, behavior)}
+                        />
+                      </div>
+                      <div className="modifier-block">
+                        <div className="modifier-grid" aria-label="Keyboard modifiers">
+                          {MUTE_MODIFIER_OPTIONS.map(([label, bit]) => {
+                            const enabled = (snapshot.settings.muteKeyboardModifiers & bit) !== 0;
+                            return (
+                              <button
+                                key={bit}
+                                type="button"
+                                className={enabled ? 'active' : ''}
+                                disabled={!connected || !system.muteButtonActionsSupported || pendingAction !== null}
+                                onClick={() => system.setMuteModifier(bit, !enabled)}
+                              >
+                                <Keyboard size={16} />
+                                {label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div className="select-row">
+                        <span
+                          className="settings-menu-copy-tooltip chord-starter-label"
+                          tabIndex={0}
+                          aria-describedby="audio-mute-chord-starter-tooltip"
+                        >
+                          Chord Starter
+                          <span
+                            id="audio-mute-chord-starter-tooltip"
+                            className="settings-shortcut-tooltip chord-starter-tooltip"
+                            role="tooltip"
+                          >
+                            Lets Mute start a chord. When enabled, the keyboard key waits 250ms so a chord can be detected first.
+                          </span>
+                        </span>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={snapshot.settings.muteKeyboardChordStarterEnabled}
+                          className={`switch ${snapshot.settings.muteKeyboardChordStarterEnabled ? 'on' : ''}`}
+                          disabled={!connected || !system.muteButtonActionsSupported || pendingAction !== null}
+                          onClick={() => system.setMuteButtonAction(
+                            'keyboard',
+                            undefined,
+                            undefined,
+                            undefined,
+                            !snapshot.settings.muteKeyboardChordStarterEnabled
+                          )}
+                        >
+                          <span />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  {snapshot.settings.muteButtonMode === 'quiet' && (
+                    <div className={`quiet-state ${snapshot.status?.quietModeEnabled ? 'active' : ''}`} style={{ marginTop: 8 }}>
+                      <VolumeX size={18} />
+                      <span>{snapshot.status?.quietModeEnabled ? 'Controller Quiet On' : 'Controller Quiet Off'}</span>
+                    </div>
+                  )}
+                </>
               )}
           </section>
   );
