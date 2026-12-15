@@ -693,8 +693,11 @@ export function ControllerFeedbackPage({
               </div>
             </section>
           )}
+          {settings && (
+            <ControllerShortcutsCard settings={settings} />
+          )}
           </div>
-          {(audio || lighting || settings) && (
+          {(audio || lighting) && (
             <div className="haptics-right-column">
               {audio && (
                 <ControllerAudioCard
@@ -706,20 +709,15 @@ export function ControllerFeedbackPage({
                   pendingAction={pendingAction}
                 />
               )}
-              {(lighting || settings) && (
+              {lighting && (
                 <div className="haptics-right-lower">
-                  {lighting && (
-                    <ControllerLightingCard
-                      controller={lighting}
-                      snapshot={snapshot}
-                      connected={connected}
-                      controllerControlsAvailable={controllerControlsAvailable}
-                      pendingAction={pendingAction}
-                    />
-                  )}
-                  {settings && (
-                    <ControllerShortcutsCard settings={settings} />
-                  )}
+                  <ControllerLightingCard
+                    controller={lighting}
+                    snapshot={snapshot}
+                    connected={connected}
+                    controllerControlsAvailable={controllerControlsAvailable}
+                    pendingAction={pendingAction}
+                  />
                 </div>
               )}
             </div>
