@@ -15,8 +15,7 @@ export type DashboardModuleId =
 
 export const DEFAULT_DASHBOARD_MODULES: readonly DashboardModuleId[] = [
   'connection',
-  'audio',
-  'wireless'
+  'audio'
 ];
 
 export const DASHBOARD_STORAGE_KEY = 'dscontrol.dashboard.modules.v1';
@@ -28,7 +27,6 @@ export const ALL_DASHBOARD_MODULES: readonly {
 }[] = [
   { id: 'connection', label: 'Connection' },
   { id: 'audio', label: 'Audio' },
-  { id: 'wireless', label: 'Wireless' },
   { id: 'haptics', label: 'Haptics' },
   { id: 'triggers', label: 'Adaptive Triggers' },
   { id: 'lighting', label: 'Lighting' },
