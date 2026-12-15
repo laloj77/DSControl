@@ -62,71 +62,54 @@ export function ButtonRemappingPage({ active, controller, pendingAction }: Butto
       aria-labelledby="control-tab-remapping"
       aria-hidden={!active}
     >
-        <div className="feature-heading studio-feature-heading remapping-heading">
-          <div className="studio-heading-copy">
-            {/* Lit while a custom profile is active: a click switches to Default, the next restores it. */}
-            <button
-              type="button"
-              className={`feature-icon remapping-enable-button icon-compact ${selectedRemapProfileIsDefault ? '' : 'active'}`}
-              aria-pressed={!selectedRemapProfileIsDefault}
-              aria-label={remapProfileToggle.label}
-              title={remapProfileToggle.label}
-              disabled={remapProfileToggle.disabled}
-              onClick={toggleButtonRemappingProfile}
-            >
-              <IconDeviceGamepad3 size={20} />
-            </button>
-            <div>
-              <h2>Button Remapping</h2>
-              <p>Choose replacement targets for controller button slots.</p>
-            </div>
-          </div>
-          <div className="profile-controls">
-            <CustomSelect
-              value={selectedRemapProfileId}
-              disabled={pendingAction !== null}
-              options={remapProfileOptions}
-              ariaLabel="Button remapping profile"
-              onChange={selectButtonRemappingProfile}
-            />
-            <button
-              className="heading-action"
-              type="button"
-              disabled={pendingAction !== null}
-              onClick={restoreButtonRemappingDefaults}
-            >
-              <RefreshCcw size={18} />
-              Restore Defaults
-            </button>
-          </div>
-        </div>
         <section className="feature-card remapping-card">
           <div className="remapping-profile-strip">
-            <ProfileSaveStatus />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <CustomSelect
+                value={selectedRemapProfileId}
+                disabled={pendingAction !== null}
+                options={remapProfileOptions}
+                ariaLabel="Button remapping profile"
+                onChange={selectButtonRemappingProfile}
+              />
+              <ProfileSaveStatus />
+            </div>
             <div className="remapping-profile-actions">
               <button
                 type="button"
+                title="Rename Profile"
+                aria-label="Rename Profile"
                 disabled={pendingAction !== null || selectedRemapProfileIsDefault}
                 onClick={renameButtonRemappingProfile}
               >
                 <Pencil size={15} />
-                Rename Profile
               </button>
               <button
                 type="button"
+                title="Save New Profile"
+                aria-label="Save New Profile"
                 disabled={pendingAction !== null}
                 onClick={saveButtonRemappingProfile}
               >
                 <Save size={15} />
-                Save New Profile
               </button>
               <button
                 type="button"
+                title="Delete Profile"
+                aria-label="Delete Profile"
                 disabled={pendingAction !== null || selectedRemapProfileIsDefault}
                 onClick={deleteButtonRemappingProfile}
               >
                 <Trash2 size={15} />
-                Delete Profile
+              </button>
+              <button
+                type="button"
+                title="Restore Defaults"
+                aria-label="Restore Defaults"
+                disabled={pendingAction !== null}
+                onClick={restoreButtonRemappingDefaults}
+              >
+                <RefreshCcw size={15} />
               </button>
             </div>
           </div>
