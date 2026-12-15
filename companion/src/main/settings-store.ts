@@ -1203,9 +1203,11 @@ export class SettingsStore {
     const firmwareLogDirectory = this.settings.firmwareLogDirectory;
     const kitsuneInputPromotionDismissed = this.settings.kitsuneInputPromotionDismissed;
     const kitsuneInputLaunchOfferShown = this.settings.kitsuneInputLaunchOfferShown;
+    const uiLocale = this.settings.uiLocale;
     // Defaults replace the selected bridge's settings only; other bridges keep theirs.
     this.settings = normalizeSettings({
       ...DEFAULT_SETTINGS,
+      uiLocale,
       firmwareLogDirectory,
       ...bridgeBookkeeping(this.settings),
       kitsuneInputPromotionDismissed,
