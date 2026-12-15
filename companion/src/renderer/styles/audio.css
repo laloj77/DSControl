@@ -868,16 +868,26 @@
   align-items: start;
 }
 
-.haptics-left-column,
-.haptics-right-column {
+.haptics-left-column {
   display: grid;
   gap: 14px;
   align-content: start;
 }
 
+.haptics-right-column {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 14px;
+  height: 100%;
+}
+
 .haptics-right-column > .feature-card:first-child {
   min-height: 0;
   overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .haptics-right-lower {
