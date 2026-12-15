@@ -156,18 +156,6 @@ export function ControllerDevicesPage({
                         </div>
                       ))}
                     </div>
-                    {system && snapshot && (
-                      <div style={{ marginTop: 10 }}>
-                        <SystemDeviceCard
-                          active={active}
-                          controller={system}
-                          snapshot={snapshot}
-                          connected={Boolean(connected)}
-                          pendingAction={pendingAction}
-                          hideModeTabs
-                        />
-                      </div>
-                    )}
                   </div>
                   <div className="trusted-device-art" aria-hidden="true">
                     <img
@@ -176,6 +164,18 @@ export function ControllerDevicesPage({
                       alt=""
                     />
                   </div>
+                  {system && snapshot && (
+                    <div style={{ gridColumn: '1 / -1' }}>
+                      <SystemDeviceCard
+                        active={active}
+                        controller={system}
+                        snapshot={snapshot}
+                        connected={Boolean(connected)}
+                        pendingAction={pendingAction}
+                        hideModeTabs
+                      />
+                    </div>
+                  )}
                   {settings && (
                     <div className="trusted-device-power-settings">
                       <ConnectionPowerSettings

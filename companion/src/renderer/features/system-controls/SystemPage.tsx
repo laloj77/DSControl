@@ -608,10 +608,12 @@ export function SystemDeviceCard({
               </div>
             ) : (
               <div className="device-list">
-                <div className="device-row">
-                  <span>Controller</span>
-                  <strong>{controllerConnected ? controllerName(snapshot.status?.controllerType) : '--'}</strong>
-                </div>
+                {!hideModeTabs && (
+                  <div className="device-row">
+                    <span>Controller</span>
+                    <strong>{controllerConnected ? controllerName(snapshot.status?.controllerType) : '--'}</strong>
+                  </div>
+                )}
                 <div className="device-row device-control-row">
                   <span>Polling Rate</span>
                   <CustomSelect
