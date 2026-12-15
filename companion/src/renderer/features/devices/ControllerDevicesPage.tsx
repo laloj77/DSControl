@@ -8,6 +8,9 @@ import { playStationControllerArt } from '../../common/playstation-controller-ar
 import type { DevicesModel } from './controller-devices';
 import { ConnectionPowerSettings } from '../settings/ControllerBridgeSettings';
 import type { SettingsController } from '../settings/use-settings-controller';
+import { SystemDeviceCard } from '../system-controls/SystemPage';
+import type { SystemController } from '../system-controls/use-system-controller';
+import type { BridgeSnapshot } from '@shared/types';
 
 export interface ControllerDeviceRenameDialog {
   key: string;
@@ -48,6 +51,9 @@ export function ControllerDevicesPage({
   active,
   model,
   settings,
+  system,
+  snapshot,
+  connected,
   openMenuKey,
   renameDialog,
   forgetDialog,
@@ -173,6 +179,15 @@ export function ControllerDevicesPage({
                 <h3>No controller history</h3>
                 <p>{model.emptyStatus}</p>
               </div>
+            )}
+            {system && snapshot && (
+              <SystemDeviceCard
+                active={active}
+                controller={system}
+                snapshot={snapshot}
+                connected={Boolean(connected)}
+                pendingAction={pendingAction}
+              />
             )}
           </div>
           <span className="trusted-device-scroll-fade" aria-hidden="true" />

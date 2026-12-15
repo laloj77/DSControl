@@ -247,181 +247,6 @@ export function SystemPage({
             </div>
           </section>
 
-          <section className={`system-card device-card ${showDiagnostics ? 'expanded' : ''}`}>
-            <div className="feature-card-title system-card-heading">
-              <span className="feature-icon system-icon icon-wide">
-                {showDiagnostics ? <IconStethoscope size={20} /> : <Settings2 size={20} />}
-              </span>
-              <div className="title-copy">
-                <h3>{showDiagnostics ? 'Diagnostics' : 'Device'}</h3>
-                <p>{showDiagnostics ? 'Debug Data' : 'Firmware'}</p>
-              </div>
-              <div className="dual-selector system-mode-selector" role="tablist" aria-label="System control mode">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={!showDiagnostics}
-                  className={!showDiagnostics ? 'active' : ''}
-                  onClick={() => setShowDiagnostics(false)}
-                >
-                  Device
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={showDiagnostics}
-                  className={showDiagnostics ? 'active' : ''}
-                  onClick={() => setShowDiagnostics(true)}
-                >
-                  Diagnostics
-                </button>
-              </div>
-            </div>
-            {showDiagnostics ? (
-              <div className="device-diagnostics">
-                <dl>
-                  <div><dt>Protocol</dt><dd>{snapshot.diagnostics.protocolVersion ?? '--'}</dd></div>
-                  <div>
-                    <dt>Uptime</dt>
-                    <dd>
-                      <UptimeValue
-                        active={diagnosticsVisible}
-                        lastPollAt={snapshot.diagnostics.lastPollAt}
-                        uptimeSeconds={snapshot.diagnostics.uptimeSeconds}
-                      />
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Revision</dt>
-                    <dd><span className="diagnostic-number">{snapshot.diagnostics.settingsRevision ?? '--'}</span></dd>
-                  </div>
-                  <div><dt>Last ACK</dt><dd>{ackText}</dd></div>
-                  <div><dt>HID Path</dt><dd>{snapshot.diagnostics.hidPath ?? '--'}</dd></div>
-                  <div className="debug-entry firmware-log-entry">
-                    <dt>Firmware UART Log</dt>
-                    <dd>
-                      <div className="firmware-log-details">
-                        <span>{firmwareLogStatus}</span>
-                        <span title={snapshot.diagnostics.firmwareLogDirectory ?? undefined}>
-                          Folder: {snapshot.diagnostics.firmwareLogDirectory ?? '--'}
-                        </span>
-                        <span title={snapshot.diagnostics.firmwareLogPath ?? undefined}>
-                          File: {snapshot.diagnostics.firmwareLogPath ?? '--'}
-                        </span>
-                        <span>
-                          SRAM overwrite loss: <span className="diagnostic-number">{snapshot.diagnostics.firmwareLogDroppedBytes}</span> bytes
-                        </span>
-                      </div>
-                      <div className="firmware-log-actions">
-                        <button
-                          type="button"
-                          className="secondary-action"
-                          disabled={pendingAction !== null}
-                          onClick={chooseFirmwareLogDirectory}
-                        >
-                          Choose Folder
-                        </button>
-                        {snapshot.diagnostics.firmwareLogDirectory ? (
-                          <button
-                            type="button"
-                            className="secondary-action"
-                            disabled={pendingAction !== null}
-                            onClick={clearFirmwareLogDirectory}
-                          >
-                            Stop Capture
-                          </button>
-                        ) : null}
-                      </div>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Audio Log</dt>
-                    <dd title={snapshot.diagnostics.audioDebugLogPath ?? undefined}>
-                      {snapshot.diagnostics.audioDebugLogPath ?? '--'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Dropped</dt>
-                    <dd><span className="diagnostic-number">{snapshot.diagnostics.audioDebugDroppedCount}</span></dd>
-                  </div>
-                  <div>
-                    <dt>Trigger Drop</dt>
-                    <dd><span className="diagnostic-number">{snapshot.diagnostics.triggerTraceDroppedCount}</span></dd>
-                  </div>
-                  <div>
-                    <dt>Feedback Drop</dt>
-                    <dd><span className="diagnostic-number">{snapshot.diagnostics.feedbackTraceDroppedCount}</span></dd>
-                  </div>
-                  <div className="debug-entry">
-                    <dt>Audio Debug</dt>
-                    <dd>
-                      <textarea readOnly value={audioDebugText} aria-label="Audio debug copy text" />
-                    </dd>
-                  </div>
-                  <div className="debug-entry">
-                    <dt>Audio Events</dt>
-                    <dd>
-                      <textarea readOnly value={audioEventLogText} aria-label="Audio event log text" />
-                    </dd>
-                  </div>
-                  <div className="debug-entry">
-                    <dt>Trigger Trace</dt>
-                    <dd>
-                      <textarea readOnly value={triggerTraceText} aria-label="Trigger trace text" />
-                    </dd>
-                  </div>
-                  <div className="debug-entry">
-                    <dt>Feedback Trace</dt>
-                    <dd>
-                      <textarea readOnly value={feedbackTraceText} aria-label="Feedback trace text" />
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            ) : (
-              <div className="device-list">
-                <div className="device-row">
-                  <span>Firmware</span>
-                  <strong>{snapshot.status?.firmwareVersion ?? '--'}</strong>
-                </div>
-                <div className="device-row">
-                  <span>Controller</span>
-                  <strong>{controllerConnected ? controllerName(snapshot.status?.controllerType) : '--'}</strong>
-                </div>
-                <div className="device-row device-control-row">
-                  <span>Polling Rate</span>
-                  <CustomSelect
-                    value={snapshot.settings.pollingRateMode}
-                    disabled={!connected || !pollingRateControlSupported || pendingAction !== null}
-                    options={POLLING_RATE_OPTIONS}
-                    ariaLabel="Polling rate"
-                    onChange={setPollingRateMode}
-                  />
-                </div>
-                <div className="device-row device-control-row">
-                  <span>Host Controller</span>
-                  <CustomSelect
-                    value={snapshot.settings.hostPersonaMode}
-                    disabled={!hostPersonaSwitchAvailable}
-                    options={hostPersonaOptions.length > 0 ? hostPersonaOptions : HOST_PERSONA_OPTIONS.slice(0, 1)}
-                    className="host-persona-selector"
-                    ariaLabel="Host controller persona"
-                    getOptionClassName={(_, mode) => (mode === 'xbox' ? 'host-persona-platform-break' : undefined)}
-                    renderValue={(label, mode) => <HostPersonaOption label={label} value={mode} />}
-                    renderOption={(label, mode) => <HostPersonaOption label={label} value={mode} />}
-                    onChange={setHostPersonaMode}
-                  />
-                </div>
-                <div className="device-row device-status-row">
-                  <span>Status</span>
-                  <strong className={`health-label ${systemHealthTone}`} title={healthTitle(snapshot)}>
-                    <span className={`dot ${systemHealthTone === 'good' ? statusTone : systemHealthTone}`} />
-                    {healthLabel(snapshot)}
-                  </strong>
-                </div>
-              </div>
-            )}
-          </section>
         </div>
         <section className="system-profile-panel" aria-label="System profiles">
           <div className="system-profile-strip">
@@ -609,5 +434,214 @@ export function SystemPage({
         </div>
       )}
     </>
+  );
+}
+
+export interface SystemDeviceCardProps {
+  readonly active: boolean;
+  readonly controller: SystemController;
+  readonly snapshot: BridgeSnapshot;
+  readonly connected: boolean;
+  readonly pendingAction: string | null;
+}
+
+export function SystemDeviceCard({
+  active,
+  controller,
+  snapshot,
+  connected,
+  pendingAction
+}: SystemDeviceCardProps) {
+  const {
+    showDiagnostics,
+    setShowDiagnostics,
+    ackText,
+    firmwareLogStatus,
+    hostPersonaSwitchAvailable,
+    supportedHostPersonaModes,
+    pollingRateSwitchAvailable,
+    chooseFirmwareLogDirectory,
+    clearFirmwareLogDirectory,
+    setPollingRateMode,
+    setHostPersonaMode
+  } = controller;
+  const diagnosticsVisible = active && showDiagnostics;
+
+  return (
+          <section className={`system-card device-card ${showDiagnostics ? 'expanded' : ''}`}>
+            <div className="feature-card-title system-card-heading">
+              <span className="feature-icon system-icon icon-wide">
+                {showDiagnostics ? <IconStethoscope size={20} /> : <Settings2 size={20} />}
+              </span>
+              <div className="title-copy">
+                <h3>{showDiagnostics ? 'Diagnostics' : 'Device'}</h3>
+                <p>{showDiagnostics ? 'Debug Data' : 'Firmware'}</p>
+              </div>
+              <div className="dual-selector system-mode-selector" role="tablist" aria-label="System control mode">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={!showDiagnostics}
+                  className={!showDiagnostics ? 'active' : ''}
+                  onClick={() => setShowDiagnostics(false)}
+                >
+                  Device
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={showDiagnostics}
+                  className={showDiagnostics ? 'active' : ''}
+                  onClick={() => setShowDiagnostics(true)}
+                >
+                  Diagnostics
+                </button>
+              </div>
+            </div>
+            {showDiagnostics ? (
+              <div className="device-diagnostics">
+                <dl>
+                  <div><dt>Protocol</dt><dd>{snapshot.diagnostics.protocolVersion ?? '--'}</dd></div>
+                  <div>
+                    <dt>Uptime</dt>
+                    <dd>
+                      <UptimeValue
+                        active={diagnosticsVisible}
+                        lastPollAt={snapshot.diagnostics.lastPollAt}
+                        uptimeSeconds={snapshot.diagnostics.uptimeSeconds}
+                      />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Revision</dt>
+                    <dd><span className="diagnostic-number">{snapshot.diagnostics.settingsRevision ?? '--'}</span></dd>
+                  </div>
+                  <div><dt>Last ACK</dt><dd>{ackText}</dd></div>
+                  <div><dt>HID Path</dt><dd>{snapshot.diagnostics.hidPath ?? '--'}</dd></div>
+                  <div className="debug-entry firmware-log-entry">
+                    <dt>Firmware UART Log</dt>
+                    <dd>
+                      <div className="firmware-log-details">
+                        <span>{firmwareLogStatus}</span>
+                        <span title={snapshot.diagnostics.firmwareLogDirectory ?? undefined}>
+                          Folder: {snapshot.diagnostics.firmwareLogDirectory ?? '--'}
+                        </span>
+                        <span title={snapshot.diagnostics.firmwareLogPath ?? undefined}>
+                          File: {snapshot.diagnostics.firmwareLogPath ?? '--'}
+                        </span>
+                        <span>
+                          SRAM overwrite loss: <span className="diagnostic-number">{snapshot.diagnostics.firmwareLogDroppedBytes}</span> bytes
+                        </span>
+                      </div>
+                      <div className="firmware-log-actions">
+                        <button
+                          type="button"
+                          className="secondary-action"
+                          disabled={pendingAction !== null}
+                          onClick={chooseFirmwareLogDirectory}
+                        >
+                          Choose Folder
+                        </button>
+                        {snapshot.diagnostics.firmwareLogDirectory ? (
+                          <button
+                            type="button"
+                            className="secondary-action"
+                            disabled={pendingAction !== null}
+                            onClick={clearFirmwareLogDirectory}
+                          >
+                            Stop Capture
+                          </button>
+                        ) : null}
+                      </div>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Audio Log</dt>
+                    <dd title={snapshot.diagnostics.audioDebugLogPath ?? undefined}>
+                      {snapshot.diagnostics.audioDebugLogPath ?? '--'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Dropped</dt>
+                    <dd><span className="diagnostic-number">{snapshot.diagnostics.audioDebugDroppedCount}</span></dd>
+                  </div>
+                  <div>
+                    <dt>Trigger Drop</dt>
+                    <dd><span className="diagnostic-number">{snapshot.diagnostics.triggerTraceDroppedCount}</span></dd>
+                  </div>
+                  <div>
+                    <dt>Feedback Drop</dt>
+                    <dd><span className="diagnostic-number">{snapshot.diagnostics.feedbackTraceDroppedCount}</span></dd>
+                  </div>
+                  <div className="debug-entry">
+                    <dt>Audio Debug</dt>
+                    <dd>
+                      <textarea readOnly value={audioDebugText} aria-label="Audio debug copy text" />
+                    </dd>
+                  </div>
+                  <div className="debug-entry">
+                    <dt>Audio Events</dt>
+                    <dd>
+                      <textarea readOnly value={audioEventLogText} aria-label="Audio event log text" />
+                    </dd>
+                  </div>
+                  <div className="debug-entry">
+                    <dt>Trigger Trace</dt>
+                    <dd>
+                      <textarea readOnly value={triggerTraceText} aria-label="Trigger trace text" />
+                    </dd>
+                  </div>
+                  <div className="debug-entry">
+                    <dt>Feedback Trace</dt>
+                    <dd>
+                      <textarea readOnly value={feedbackTraceText} aria-label="Feedback trace text" />
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            ) : (
+              <div className="device-list">
+                <div className="device-row">
+                  <span>Firmware</span>
+                  <strong>{snapshot.status?.firmwareVersion ?? '--'}</strong>
+                </div>
+                <div className="device-row">
+                  <span>Controller</span>
+                  <strong>{controllerConnected ? controllerName(snapshot.status?.controllerType) : '--'}</strong>
+                </div>
+                <div className="device-row device-control-row">
+                  <span>Polling Rate</span>
+                  <CustomSelect
+                    value={snapshot.settings.pollingRateMode}
+                    disabled={!connected || !pollingRateControlSupported || pendingAction !== null}
+                    options={POLLING_RATE_OPTIONS}
+                    ariaLabel="Polling rate"
+                    onChange={setPollingRateMode}
+                  />
+                </div>
+                <div className="device-row device-control-row">
+                  <span>Host Controller</span>
+                  <CustomSelect
+                    value={snapshot.settings.hostPersonaMode}
+                    disabled={!hostPersonaSwitchAvailable}
+                    options={hostPersonaOptions.length > 0 ? hostPersonaOptions : HOST_PERSONA_OPTIONS.slice(0, 1)}
+                    className="host-persona-selector"
+                    ariaLabel="Host controller persona"
+                    getOptionClassName={(_, mode) => (mode === 'xbox' ? 'host-persona-platform-break' : undefined)}
+                    renderValue={(label, mode) => <HostPersonaOption label={label} value={mode} />}
+                    renderOption={(label, mode) => <HostPersonaOption label={label} value={mode} />}
+                    onChange={setHostPersonaMode}
+                  />
+                </div>
+                <div className="device-row device-status-row">
+                  <span>Status</span>
+                  <strong className={`health-label ${systemHealthTone}`} title={healthTitle(snapshot)}>
+                    <span className={`dot ${systemHealthTone === 'good' ? statusTone : systemHealthTone}`} />
+                    {healthLabel(snapshot)}
+                  </strong>
+                </div>
+              </div>
+            )}
+          </section>
   );
 }

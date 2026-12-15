@@ -344,7 +344,7 @@ export function App() {
           </DeferredPage>
 
           <DeferredPage active={activeControlTab === 'devices'}>
-            <LazyDevicesPage active={activeControlTab === 'devices'} controller={devices} settings={settingsPage} pendingAction={pendingAction} />
+            <LazyDevicesPage active={activeControlTab === 'devices'} controller={devices} settings={settingsPage} system={system} snapshot={snapshot} connected={connected} pendingAction={pendingAction} />
           </DeferredPage>
 
           <DeferredPage active={activeControlTab === 'deadzones'}>
