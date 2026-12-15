@@ -279,7 +279,7 @@ export function ControllerFeedbackPage({
                     disabled={testLocked || !connected || !snapshot.settings.hapticsEnabled}
                     title="Test"
                     aria-label="Test audio haptics"
-                    onClick={runTestHaptics}
+                    onClick={feedback.runTestHaptics}
                   >
                     <span className="test-pill-dot" />
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>

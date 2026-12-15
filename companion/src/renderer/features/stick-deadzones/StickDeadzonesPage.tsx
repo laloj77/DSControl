@@ -43,21 +43,17 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
             : null;
           const disabled = locked || controller.commitPending;
           return (
-            <div key={side} style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
-              <div className="feature-card-title">
-                <span className="feature-icon"><IconViewfinder size={20} /></span>
-                <div className="title-copy">
-                  <h3>{label}</h3>
-                  <p>Circular center filtering with full-range rescaling.</p>
-                </div>
-              </div>
+            <div key={side} style={{ position: 'relative', display: 'grid', gap: 10, alignContent: 'start' }}>
+              <span style={{ position: 'absolute', top: 0, right: 0, fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
+                {side === 'left' ? 'Left' : 'Right'}
+              </span>
 
               <div className="deadzone-stick-preview">
                 <div
                   className="deadzone-stick-field"
                   role="img"
                   aria-label={`${label} physical and deadzone-adjusted output position`}
-                  style={{ '--deadzone-diameter': `${Math.max(3, value)}%` } as CSSProperties}
+                  style={{ '--deadzone-diameter': `${Math.max(3, value)}%`, width: 88, height: 88 } as CSSProperties}
                 >
                   <span className="deadzone-axis horizontal" />
                   <span className="deadzone-axis vertical" />
@@ -76,7 +72,7 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                   ) : <span className="deadzone-center" />}
                 </div>
                 <div className="deadzone-preview-copy">
-                  <strong>{value}%</strong>
+                  <strong style={{ fontSize: '1rem' }}>{value}%</strong>
                   <span>{value === 0 ? 'Native input' : 'Center radius'}</span>
                   <div className="deadzone-position-legend" aria-label="Stick position legend">
                     <span><i className="physical" />Physical</span>
@@ -85,9 +81,8 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                 </div>
               </div>
 
-              <div className={`audio-compact-slider ${disabled ? 'disabled' : ''}`}>
-                <div className="audio-gain-header">
-                  <span>Radius</span>
+              <div className={`audio-compact-slider ${disabled ? 'disabled' : ''}`} style={{ maxWidth: 220, margin: '0 auto', width: '100%' }}>
+                <div className="audio-gain-header" style={{ justifyContent: 'center' }}>
                   <strong>{value}%</strong>
                 </div>
                 <div className="range-control">
@@ -109,11 +104,6 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                     }}
                     onBlur={(event) => void controller.commit(side, Number(event.currentTarget.value))}
                   />
-                  <div className="range-ticks" aria-hidden="true">
-                    {RADIAL_DEADZONE_TICKS.map((tick) => (
-                      <span key={tick} className={sliderTickClass(tick, RADIAL_DEADZONE_MAX_PERCENT)} />
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>

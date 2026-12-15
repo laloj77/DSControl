@@ -837,3 +837,7 @@
 .control-page:not(.haptics-page):not(.settings-page):not(.devices-page) .feature-card-grid {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
+
+.remapping-page .remapping-card {
+  overflow-x: auto;
+}

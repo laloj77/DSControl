@@ -497,7 +497,7 @@ export function ControllerAudioCard({
                   )}
                   {snapshot.settings.muteButtonMode === 'quiet' && (
                     <div className={`quiet-state ${snapshot.status?.quietModeEnabled ? 'active' : ''}`} style={{ marginTop: 8 }}>
-                      <VolumeX size={18} />
+                      <VolumeX size={14} />
                       <span>{snapshot.status?.quietModeEnabled ? 'Controller Quiet On' : 'Controller Quiet Off'}</span>
                     </div>
                   )}
