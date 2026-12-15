@@ -1,10 +1,10 @@
 /* The notifications menu stays mounted so it can fade and slide in from the window bar. */
 .notifications-menu {
   right: 0;
-  width: min(360px, calc(100vw - 140px));
+  width: min(260px, calc(100vw - 140px));
   max-height: min(460px, calc(100vh - 90px));
-  padding: 16px;
-  border-radius: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
 }
 
 .shell .notifications-menu {
@@ -31,17 +31,17 @@
 }
 
 .notifications-menu .settings-menu-heading {
-  min-height: 28px;
+  min-height: 20px;
   flex-shrink: 0;
-  padding: 0 0 12px;
+  padding: 0 0 4px;
   gap: 8px;
   color: var(--text-strong);
   font-size: var(--font-size-title);
 }
 
 .notifications-close {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   margin-left: auto;
   display: grid;
   place-items: center;
@@ -83,9 +83,9 @@
 }
 
 .notifications-menu .settings-menu-row {
-  min-height: 72px;
-  padding: 12px 0;
-  gap: 20px;
+  min-height: 36px;
+  padding: 8px 0;
+  gap: 12px;
   border-top: 0;
 }
 
@@ -113,7 +113,7 @@
 }
 
 .notifications-menu .settings-menu-row .switch {
-  flex: 0 0 20px;
+  flex: 0 0 22px;
 }
 
 .notifications-menu .settings-menu-row-highlight::after {
@@ -123,13 +123,14 @@
 
 .notifications-actions {
   flex-shrink: 0;
-  padding-top: 12px;
+  padding-top: 8px;
   border-top: 1px solid var(--surface-divider);
 }
 
 .notifications-actions .secondary-action {
   width: 100%;
-  min-height: var(--control-height);
+  min-height: 28px;
+  font-size: 0.78rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
