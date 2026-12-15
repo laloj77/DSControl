@@ -19,9 +19,12 @@ import { AudioHapticsConfigLabel } from '../../common/AudioHapticsConfigLabel';
 import { stopMicLiveListen } from './audio-playback';
 import type { ControllerAudioController } from './use-controller-audio-controller';
 import { AUDIO_BUFFER_LENGTH_MAX, AUDIO_BUFFER_LENGTH_MIN, MIC_VOLUME_STEP, SPEAKER_GAIN_OPTIONS, SPEAKER_VOLUME_STEP, audioBufferDelayLabel, audioBufferPercent, audioBufferZoneLabel, audioBufferZoneTone, audioBufferZoneTooltip, clampAudioBufferLength, snapMicVolume, snapSpeakerVolume } from './model';
+import { MUTE_BUTTON_MODE_OPTIONS } from '../system-controls/model';
+import type { SystemController } from '../system-controls/use-system-controller';
 
 export interface ControllerAudioCardProps {
   readonly controller: ControllerAudioController;
+  readonly system?: SystemController;
   readonly snapshot: BridgeSnapshot;
   readonly connected: boolean;
   readonly controllerControlsAvailable: boolean;
@@ -38,6 +41,7 @@ export function ControllerAudioPage({
   active,
   navigation,
   controller,
+  system,
   snapshot,
   connected,
   controllerControlsAvailable,
@@ -55,6 +59,7 @@ export function ControllerAudioPage({
         <div className="feature-card-grid">
           <ControllerAudioCard
             controller={controller}
+            system={system}
             snapshot={snapshot}
             connected={connected}
             controllerControlsAvailable={controllerControlsAvailable}
@@ -67,6 +72,7 @@ export function ControllerAudioPage({
 
 export function ControllerAudioCard({
   controller,
+  system,
   snapshot,
   connected,
   controllerControlsAvailable,
@@ -401,6 +407,18 @@ export function ControllerAudioCard({
                   </div>
                 )}
               </div>
+              {system && (
+                <div className="select-row audio-mute-behavior-row">
+                  <span>Behavior</span>
+                  <CustomSelect
+                    value={snapshot.settings.muteButtonMode}
+                    disabled={!connected || !system.muteButtonActionsSupported || pendingAction !== null}
+                    options={MUTE_BUTTON_MODE_OPTIONS}
+                    ariaLabel="Mute button behavior"
+                    onChange={(mode) => system.setMuteButtonAction(mode)}
+                  />
+                </div>
+              )}
           </section>
   );
 }

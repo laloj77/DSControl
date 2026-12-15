@@ -37,6 +37,7 @@ import { ControllerLightingCard } from '../controller-lighting/ControllerLightin
 import type { ControllerLightingController } from '../controller-lighting/use-controller-lighting-controller';
 import { ControllerShortcutsCard } from '../settings/ControllerShortcutsPage';
 import type { SettingsController } from '../settings/use-settings-controller';
+import type { SystemController } from '../system-controls/use-system-controller';
 import type { TriggerLabController } from '../trigger-lab/use-trigger-lab-controller';
 import { HAPTICS_STEP, snapHapticsValue } from './model';
 import type { ControllerFeedbackController } from './use-controller-feedback-controller';
@@ -54,6 +55,7 @@ export interface ControllerFeedbackPageProps {
   readonly triggers?: AdaptiveTriggersController;
   readonly triggerLab?: TriggerLabController;
   readonly settings?: SettingsController;
+  readonly system?: SystemController;
   readonly snapshot: BridgeSnapshot;
   readonly connected: boolean;
   readonly controllerControlsAvailable: boolean;
@@ -72,6 +74,7 @@ export function ControllerFeedbackPage({
   triggers,
   triggerLab,
   settings,
+  system,
   snapshot,
   connected,
   controllerControlsAvailable,
@@ -696,6 +699,7 @@ export function ControllerFeedbackPage({
               {audio && (
                 <ControllerAudioCard
                   controller={audio}
+                  system={system}
                   snapshot={snapshot}
                   connected={connected}
                   controllerControlsAvailable={controllerControlsAvailable}

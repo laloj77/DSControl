@@ -367,6 +367,7 @@ export function App() {
               triggers={triggers}
               triggerLab={triggerLab}
               settings={settingsPage}
+              system={system}
               snapshot={snapshot}
               connected={connected}
               controllerControlsAvailable={controllerControlsAvailable}
