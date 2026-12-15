@@ -2,6 +2,19 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.5.0] - 2026-12-15
+
+### Changed
+- **Sidebar & Navigation**: removed *System* tab and *Tools* group; moved *Audio Haptics* and *Trigger Lab* under *Input*; renamed *Stick Deadzones* to *Joystick Settings*.
+- **Joystick Settings**: unified *Left* and *Right* sticks inside a single card with compact circular previews, clean *Left*/*Right* labels, and centered tickless sliders inside each stick preview.
+- **Audio Haptics**: redesigned with a compact tickless slider, centered percentage readout, right-aligned *Test* and power controls, compact source selector, and merged *Response* settings into the same card.
+- **Controller & Triggers**: anchored *Audio* controls at the top regardless of *Mute* mode, aligned *Lighting* switches vertically, and aligned *Adaptive Triggers* test buttons vertically next to their labels.
+- **Chords & Remapping**: wrapped *Chords* in a single outer card with plain title/subtitle; removed *ProfileSaveStatus* banner and adjusted bottom padding in *Button Remapping*.
+
+### Fixed
+- Wired *Audio Haptics* test button to `runFeedbackTest(false)` / `stopFeedbackTest` so it triggers haptic tests properly.
+- Fixed `toggleAudioReactiveHapticsEnabled` reference in *Audio Haptics*.
+
 ## [v0.4.8] - 2026-12-15
 
 ### Changed
