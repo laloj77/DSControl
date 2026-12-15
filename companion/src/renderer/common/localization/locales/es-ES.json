@@ -662,7 +662,7 @@
     "Shortcuts": "Atajos",
     "Show Battery": "Mostrar batería",
     "Show Battery Level": "Mostrar nivel de batería",
-    "Show the controller player indicator lights": "Muestra las luces indicadoras de jugador del mando",
+    "Show the controller player indicator lights": "Luces indicadores de jugador del mando",
     "Signal": "Señal",
     "Sky": "Celeste",
     "Sleep Controller": "Poner el mando en reposo",
@@ -940,6 +940,7 @@
     "Neon Pink": "Rosa neón",
     "Neon Orange": "Naranja neón",
     "Restore brightness": "Restaurar brillo",
-    "Turn off brightness": "Apagar brillo"
+    "Turn off brightness": "Apagar brillo",
+    "Apply this color over the game-assigned one": "Aplica este color sobre el asignado en el juego"
   }
 }

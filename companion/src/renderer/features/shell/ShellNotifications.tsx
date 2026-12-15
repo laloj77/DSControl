@@ -69,8 +69,7 @@ export function ShellNotifications({
           }
         }}
       >
-        <div className="settings-menu-heading">
-          <span>Notifications</span>
+        <div className="settings-menu-heading" style={{ justifyContent: 'flex-end' }}>
           <button className="notifications-close" type="button" aria-label="Close" onClick={close}>
             <IconX size={16} aria-hidden="true" />
           </button>
@@ -78,13 +77,11 @@ export function ShellNotifications({
         <div className="notifications-options">
           <div className={`settings-menu-row${highlighted('controller-status') ? ' settings-menu-row-highlight' : ''}`}>
             <div>
-              <strong id="notification-controller-label">Controller Status</strong>
               <span id="notification-controller-description">Notify when the controller connects or disconnects</span>
             </div>
             <button
               type="button"
               role="switch"
-              aria-labelledby="notification-controller-label"
               aria-describedby="notification-controller-description"
               aria-checked={notifications.controllerEnabled}
               className={`switch ${notifications.controllerEnabled ? 'on' : ''}`}
@@ -96,13 +93,11 @@ export function ShellNotifications({
           </div>
           <div className={`settings-menu-row${highlighted('low-battery') ? ' settings-menu-row-highlight' : ''}`}>
             <div>
-              <strong id="notification-battery-label">Low Battery</strong>
               <span id="notification-battery-description">Notify when the battery reaches 20% or below</span>
             </div>
             <button
               type="button"
               role="switch"
-              aria-labelledby="notification-battery-label"
               aria-describedby="notification-battery-description"
               aria-checked={notifications.lowBatteryEnabled}
               className={`switch ${notifications.lowBatteryEnabled ? 'on' : ''}`}

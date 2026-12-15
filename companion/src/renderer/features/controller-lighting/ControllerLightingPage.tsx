@@ -249,6 +249,36 @@ export function ControllerLightingCard({
                   )}
                 </div>
               </div>
+              <div className="lighting-extra-toggles">
+                <div className="trigger-test-mode-row">
+                  <span>Show the controller player indicator lights</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={snapshot.settings.playerLedEnabled}
+                    aria-label="Show the controller player indicator lights"
+                    className={`switch ${snapshot.settings.playerLedEnabled ? 'on' : ''}`}
+                    disabled={!connected || pendingAction !== null}
+                    onClick={() => void window.bridge.setPlayerLedEnabled(!snapshot.settings.playerLedEnabled)}
+                  >
+                    <span />
+                  </button>
+                </div>
+                <div className="trigger-test-mode-row">
+                  <span>Apply this color over the game-assigned one</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={snapshot.settings.lightbarRestoreEnabled}
+                    aria-label="Apply this color over the game-assigned one"
+                    className={`switch ${snapshot.settings.lightbarRestoreEnabled ? 'on' : ''}`}
+                    disabled={!connected || pendingAction !== null}
+                    onClick={() => void window.bridge.setLightbarRestoreEnabled(!snapshot.settings.lightbarRestoreEnabled)}
+                  >
+                    <span />
+                  </button>
+                </div>
+              </div>
             </div>
           </section>
   );

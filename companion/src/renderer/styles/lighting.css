@@ -416,3 +416,14 @@
   font-family: inherit;
   color: var(--text-secondary);
 }
+
+.lighting-extra-toggles {
+  display: grid;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.lighting-extra-toggles .trigger-test-mode-row span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
