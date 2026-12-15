@@ -1,17 +1,20 @@
 import { ControllerDevicesPage } from './ControllerDevicesPage';
 import type { DevicesController } from './use-devices-controller';
+import type { SettingsController } from '../settings/use-settings-controller';
 
 export interface DevicesPageProps {
   readonly active: boolean;
   readonly controller: DevicesController;
+  readonly settings?: SettingsController;
   readonly pendingAction: string | null;
 }
 
-export function DevicesPage({ active, controller, pendingAction }: DevicesPageProps) {
+export function DevicesPage({ active, controller, settings, pendingAction }: DevicesPageProps) {
   return (
     <ControllerDevicesPage
       active={active}
       model={controller.model}
+      settings={settings}
       openMenuKey={controller.openMenuKey}
       renameDialog={controller.renameDialog}
       forgetDialog={controller.forgetDialog}

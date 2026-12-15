@@ -6,6 +6,8 @@ import {
 } from '@tabler/icons-react';
 import { playStationControllerArt } from '../../common/playstation-controller-art';
 import type { DevicesModel } from './controller-devices';
+import { ConnectionPowerSettings } from '../settings/ControllerBridgeSettings';
+import type { SettingsController } from '../settings/use-settings-controller';
 
 export interface ControllerDeviceRenameDialog {
   key: string;
@@ -45,6 +47,7 @@ export interface ControllerDevicesPageProps {
 export function ControllerDevicesPage({
   active,
   model,
+  settings,
   openMenuKey,
   renameDialog,
   forgetDialog,
@@ -154,6 +157,15 @@ export function ControllerDevicesPage({
                       alt=""
                     />
                   </div>
+                  {settings && (
+                    <div className="trusted-device-power-settings" style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--surface-divider)' }}>
+                      <ConnectionPowerSettings
+                        model={settings.model}
+                        actions={settings.actions}
+                        matchingSettingIds={null}
+                      />
+                    </div>
+                  )}
                 </section>
               ))
             ) : (
