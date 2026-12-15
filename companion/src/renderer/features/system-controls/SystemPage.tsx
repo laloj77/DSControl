@@ -605,10 +605,6 @@ export function SystemDeviceCard({
             ) : (
               <div className="device-list">
                 <div className="device-row">
-                  <span>Firmware</span>
-                  <strong>{snapshot.status?.firmwareVersion ?? '--'}</strong>
-                </div>
-                <div className="device-row">
                   <span>Controller</span>
                   <strong>{controllerConnected ? controllerName(snapshot.status?.controllerType) : '--'}</strong>
                 </div>

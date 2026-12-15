@@ -17,6 +17,12 @@ export function FirmwareSettings({ model, actions, matchingSettingIds }: Setting
   const { pendingAction } = model;
   return <>
     <h3 className="settings-menu-section-label">Firmware</h3>
+    <div className="settings-menu-row">
+      <div className="settings-menu-copy">
+        <strong>Firmware</strong>
+      </div>
+      <span className="settings-row-value">{model.bridgeHealth.firmwareVersion ?? '--'}</span>
+    </div>
     <SearchableSetting id="pico-led" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
         label="Bridge LED"

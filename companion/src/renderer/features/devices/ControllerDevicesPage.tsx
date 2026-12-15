@@ -156,6 +156,17 @@ export function ControllerDevicesPage({
                         </div>
                       ))}
                     </div>
+                    {system && snapshot && (
+                      <div style={{ marginTop: 10 }}>
+                        <SystemDeviceCard
+                          active={active}
+                          controller={system}
+                          snapshot={snapshot}
+                          connected={Boolean(connected)}
+                          pendingAction={pendingAction}
+                        />
+                      </div>
+                    )}
                   </div>
                   <div className="trusted-device-art" aria-hidden="true">
                     <img
@@ -181,28 +192,17 @@ export function ControllerDevicesPage({
                 <p>{model.emptyStatus}</p>
               </div>
             )}
-            {(system && snapshot) || settings ? (
+            {settings ? (
               <div className="devices-right-column" style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
-                {system && snapshot && (
-                  <SystemDeviceCard
-                    active={active}
-                    controller={system}
-                    snapshot={snapshot}
-                    connected={Boolean(connected)}
-                    pendingAction={pendingAction}
-                  />
-                )}
-                {settings && (
-                  <section className="feature-card">
-                    <div className="settings-list">
-                      <FirmwareSettings
-                        model={settings.model}
-                        actions={settings.actions}
-                        matchingSettingIds={null}
-                      />
-                    </div>
-                  </section>
-                )}
+                <section className="feature-card">
+                  <div className="settings-list">
+                    <FirmwareSettings
+                      model={settings.model}
+                      actions={settings.actions}
+                      matchingSettingIds={null}
+                    />
+                  </div>
+                </section>
               </div>
             ) : null}
           </div>
