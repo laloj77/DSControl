@@ -421,7 +421,7 @@ export function ControllerAudioCard({
                     />
                   </div>
                   {snapshot.settings.muteButtonMode === 'keyboard' && (
-                    <div className="system-fields" style={{ marginTop: 8 }}>
+                    <div className="system-fields" style={{ marginTop: 4 }}>
                       <div className="select-row">
                         <span>Key</span>
                         <CustomSelect
@@ -461,7 +461,7 @@ export function ControllerAudioCard({
                           })}
                         </div>
                       </div>
-                      <div className="select-row" style={{ marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <div className="select-row" style={{ marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <span
                           className="settings-menu-copy-tooltip chord-starter-label"
                           tabIndex={0}

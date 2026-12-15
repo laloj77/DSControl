@@ -885,7 +885,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 .haptics-page .lighting-compact-card {
@@ -945,6 +947,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-height: 30px;
 }
 
 .select-row.audio-mute-behavior-row .custom-select,
@@ -955,16 +958,20 @@
 }
 
 .haptics-page .system-fields .select-row {
-  min-height: 34px;
+  min-height: 30px;
   grid-template-columns: auto minmax(0, 165px);
   justify-content: space-between;
 }
 
 .select-row.audio-mute-behavior-row .custom-select-button,
 .haptics-page .system-fields .custom-select-button {
-  height: 28px;
+  height: 26px;
   padding: 0 8px 0 10px;
   font-size: 0.78rem;
+}
+
+.haptics-page .modifier-block {
+  padding: 2px 0;
 }
 
 .haptics-page .modifier-grid {
@@ -972,7 +979,7 @@
 }
 
 .haptics-page .modifier-grid button {
-  min-height: 32px;
+  min-height: 28px;
   padding: 0 8px;
   font-size: 0.8rem;
   gap: 6px;
