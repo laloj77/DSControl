@@ -163,7 +163,6 @@ export function ChordsPage({ active, controller, snapshot, pendingAction }: Chor
     >
         <div className="feature-heading studio-feature-heading chords-heading">
           <div className="studio-heading-copy">
-            <span className="feature-icon"><IconReplace size={20} /></span>
             <div>
               <h2>Chords</h2>
               <p>Assign reusable functions to controller buttons and starter chords.</p>
@@ -171,6 +170,7 @@ export function ChordsPage({ active, controller, snapshot, pendingAction }: Chor
           </div>
         </div>
 
+        <section className="feature-card chords-card" style={{ padding: 14 }}>
         <div className="chords-layout">
           <section className="feature-card chords-card chords-function-card">
             <div className="feature-card-title">
@@ -584,6 +584,7 @@ export function ChordsPage({ active, controller, snapshot, pendingAction }: Chor
             </div>
           </section>
         </div>
+        </section>
     </div>
   );
 }

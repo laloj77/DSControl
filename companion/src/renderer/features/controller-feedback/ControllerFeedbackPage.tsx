@@ -232,9 +232,8 @@ export function ControllerFeedbackPage({
                 </div>
               </div>
               <div className="audio-compact-slider">
-                <div className="audio-gain-header">
-                  <span>Gain</span>
-                  <strong>{hapticsValue}%</strong>
+                <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 4 }}>
+                  <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{hapticsValue}%</strong>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <div className="range-control" style={{ flex: 1 }}>
@@ -267,11 +266,6 @@ export function ControllerFeedbackPage({
                       }}
                       onBlur={() => void commitHapticsValue()}
                     />
-                    <div className="range-ticks" aria-hidden="true">
-                      {hapticsSliderTicks.map((value) => (
-                        <span key={value} className={sliderTickClass(value, hapticsSliderMax)} />
-                      ))}
-                    </div>
                   </div>
                   <button
                     type="button"

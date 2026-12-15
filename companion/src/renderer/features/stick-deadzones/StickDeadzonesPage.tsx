@@ -43,8 +43,8 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
             : null;
           const disabled = locked || controller.commitPending;
           return (
-            <div key={side} style={{ position: 'relative', display: 'grid', gap: 10, alignContent: 'start', justifyItems: 'center' }}>
-              <span style={{ position: 'absolute', top: 2, right: 4, fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+            <div key={side} style={{ position: 'relative', display: 'grid', gap: 4, alignContent: 'start', justifyItems: 'center' }}>
+              <span style={{ position: 'absolute', top: 22, right: 26, fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 {side === 'left' ? 'Left' : 'Right'}
               </span>
 

@@ -820,24 +820,20 @@
   pointer-events: auto;
 }
 
-.control-page:not(.haptics-page):not(.settings-page):not(.devices-page) {
+.control-page:not(.haptics-page):not(.settings-page):not(.devices-page):not(.remapping-page) {
   max-width: calc(100% - 220px);
   box-sizing: border-box;
   min-width: 0;
 }
 
-.control-page:not(.haptics-page):not(.settings-page):not(.devices-page) > *,
-.control-page:not(.haptics-page):not(.settings-page):not(.devices-page) .feature-card,
-.control-page:not(.haptics-page):not(.settings-page):not(.devices-page) .feature-card-grid > * {
+.control-page:not(.haptics-page):not(.settings-page):not(.devices-page):not(.remapping-page) > *,
+.control-page:not(.haptics-page):not(.settings-page):not(.devices-page):not(.remapping-page) .feature-card,
+.control-page:not(.haptics-page):not(.settings-page):not(.devices-page):not(.remapping-page) .feature-card-grid > * {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
 }
 
-.control-page:not(.haptics-page):not(.settings-page):not(.devices-page) .feature-card-grid {
+.control-page:not(.haptics-page):not(.settings-page):not(.devices-page):not(.remapping-page) .feature-card-grid {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
-
-.remapping-page .remapping-layout {
-  zoom: 0.88;
 }
