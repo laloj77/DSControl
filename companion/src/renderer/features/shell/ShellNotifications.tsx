@@ -108,16 +108,6 @@ export function ShellNotifications({
             </button>
           </div>
         </div>
-        <div className="notifications-actions">
-          <button
-            className="secondary-action"
-            type="button"
-            disabled={notifications.controlsDisabled}
-            onClick={onTest}
-          >
-            Send Test Notification
-          </button>
-        </div>
       </div>
     </div>
   );
