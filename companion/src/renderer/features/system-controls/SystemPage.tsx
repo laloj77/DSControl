@@ -444,6 +444,7 @@ export interface SystemDeviceCardProps {
   readonly connected: boolean;
   readonly controllerConnected?: boolean;
   readonly pendingAction: string | null;
+  readonly hideModeTabs?: boolean;
 }
 
 export function SystemDeviceCard({
@@ -452,7 +453,8 @@ export function SystemDeviceCard({
   snapshot,
   connected,
   controllerConnected = connected,
-  pendingAction
+  pendingAction,
+  hideModeTabs = false
 }: SystemDeviceCardProps) {
   const {
     showDiagnostics,
@@ -478,30 +480,32 @@ export function SystemDeviceCard({
   const diagnosticsVisible = active && showDiagnostics;
 
   return (
-          <section className={`system-card device-card ${showDiagnostics ? 'expanded' : ''}`}>
-            <div className="feature-card-title system-card-heading" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
-              <div className="dual-selector system-mode-selector" role="tablist" aria-label="System control mode" style={{ justifySelf: 'start' }}>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={!showDiagnostics}
-                  className={!showDiagnostics ? 'active' : ''}
-                  onClick={() => setShowDiagnostics(false)}
-                >
-                  Device
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={showDiagnostics}
-                  className={showDiagnostics ? 'active' : ''}
-                  onClick={() => setShowDiagnostics(true)}
-                >
-                  Diagnostics
-                </button>
+          <section className={`system-card device-card ${!hideModeTabs && showDiagnostics ? 'expanded' : ''}`} style={hideModeTabs ? { width: '100%', padding: 0, border: 'none', background: 'transparent' } : undefined}>
+            {!hideModeTabs && (
+              <div className="feature-card-title system-card-heading" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
+                <div className="dual-selector system-mode-selector" role="tablist" aria-label="System control mode" style={{ justifySelf: 'start' }}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={!showDiagnostics}
+                    className={!showDiagnostics ? 'active' : ''}
+                    onClick={() => setShowDiagnostics(false)}
+                  >
+                    Device
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={showDiagnostics}
+                    className={showDiagnostics ? 'active' : ''}
+                    onClick={() => setShowDiagnostics(true)}
+                  >
+                    Diagnostics
+                  </button>
+                </div>
               </div>
-            </div>
-            {showDiagnostics ? (
+            )}
+            {!hideModeTabs && showDiagnostics ? (
               <div className="device-diagnostics">
                 <dl>
                   <div><dt>Protocol</dt><dd>{snapshot.diagnostics.protocolVersion ?? '--'}</dd></div>

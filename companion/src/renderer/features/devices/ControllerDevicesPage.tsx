@@ -164,6 +164,7 @@ export function ControllerDevicesPage({
                           snapshot={snapshot}
                           connected={Boolean(connected)}
                           pendingAction={pendingAction}
+                          hideModeTabs
                         />
                       </div>
                     )}
