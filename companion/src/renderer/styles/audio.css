@@ -876,7 +876,7 @@
 }
 
 .haptics-right-column > .feature-card:first-child {
-  min-height: 480px;
+  min-height: 0;
   overflow: visible;
 }
 
