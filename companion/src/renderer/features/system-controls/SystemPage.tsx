@@ -480,7 +480,7 @@ export function SystemDeviceCard({
   const diagnosticsVisible = active && showDiagnostics;
 
   return (
-          <section className={`system-card device-card ${!hideModeTabs && showDiagnostics ? 'expanded' : ''}`} style={hideModeTabs ? { width: '100%', padding: 0, border: 'none', background: 'transparent' } : undefined}>
+          <section className={`system-card device-card ${!hideModeTabs && showDiagnostics ? 'expanded' : ''}`} style={hideModeTabs ? { width: '100%', padding: 0, border: 'none', background: 'transparent', minHeight: 0 } : undefined}>
             {!hideModeTabs && (
               <div className="feature-card-title system-card-heading" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
                 <div className="dual-selector system-mode-selector" role="tablist" aria-label="System control mode" style={{ justifySelf: 'start' }}>
