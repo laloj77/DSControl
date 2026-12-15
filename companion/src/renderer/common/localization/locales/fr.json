@@ -825,7 +825,6 @@
     "Wake operation failed. Check the network and bridge, then try again.": "L’opération de réveil a échoué. Vérifiez le réseau et le pont, puis réessayez.",
     "Wake permission off": "Autorisation de réveil désactivée",
     "Wake this PC with a paired controller’s connect button": "Réveillez ce PC avec le bouton de connexion d’une manette appairée",
-    "Wake through USB when a controller reconnects. Requires Windows wake permission and DualSense, DualSense Edge, or DS4 mode.": "Réveille le PC via USB lorsqu’une manette se reconnecte. Nécessite l’autorisation de réveil de Windows et le mode DualSense, DualSense Edge ou DS4.",
     "Wake with controller enabled": "Réveil avec la manette activé",
     "Wake-on-LAN actions": "Actions Wake-on-LAN",
     "Wake-on-LAN settings can only be changed while the controller is disconnected.": "Les paramètres Wake-on-LAN ne peuvent être modifiés que lorsque la manette est déconnectée.",

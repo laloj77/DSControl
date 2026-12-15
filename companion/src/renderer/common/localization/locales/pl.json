@@ -825,7 +825,6 @@
     "Wake operation failed. Check the network and bridge, then try again.": "Operacja wybudzania nie powiodła się. Sprawdź sieć i mostek, a następnie spróbuj ponownie.",
     "Wake permission off": "Uprawnienie do wybudzania wyłączone",
     "Wake this PC with a paired controller’s connect button": "Wybudź ten komputer przyciskiem połączenia sparowanego kontrolera",
-    "Wake through USB when a controller reconnects. Requires Windows wake permission and DualSense, DualSense Edge, or DS4 mode.": "Wybudza komputer przez USB, gdy kontroler połączy się ponownie. Wymaga uprawnienia wybudzania w systemie Windows i trybu DualSense, DualSense Edge lub DS4.",
     "Wake with controller enabled": "Wybudzanie kontrolerem włączone",
     "Wake-on-LAN actions": "Działania Wake-on-LAN",
     "Wake-on-LAN settings can only be changed while the controller is disconnected.": "Ustawienia Wake-on-LAN można zmieniać tylko wtedy, gdy kontroler jest odłączony.",

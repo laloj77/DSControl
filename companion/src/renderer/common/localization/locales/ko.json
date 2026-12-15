@@ -825,7 +825,6 @@
     "Wake operation failed. Check the network and bridge, then try again.": "깨우기 작업에 실패했습니다. 네트워크와 브리지를 확인한 후 다시 시도하세요.",
     "Wake permission off": "깨우기 권한 꺼짐",
     "Wake this PC with a paired controller’s connect button": "페어링된 컨트롤러의 연결 버튼으로 이 PC를 깨웁니다",
-    "Wake through USB when a controller reconnects. Requires Windows wake permission and DualSense, DualSense Edge, or DS4 mode.": "컨트롤러가 다시 연결되면 USB로 PC를 깨웁니다. Windows 깨우기 권한과 DualSense, DualSense Edge 또는 DS4 모드가 필요합니다.",
     "Wake with controller enabled": "컨트롤러로 깨우기 활성화됨",
     "Wake-on-LAN actions": "Wake-on-LAN 작업",
     "Wake-on-LAN settings can only be changed while the controller is disconnected.": "컨트롤러가 연결 해제된 상태에서만 Wake-on-LAN 설정을 변경할 수 있습니다.",

@@ -825,7 +825,6 @@
     "Wake operation failed. Check the network and bridge, then try again.": "唤醒操作失败。请检查网络和桥接器后重试。",
     "Wake permission off": "唤醒权限已关闭",
     "Wake this PC with a paired controller’s connect button": "使用已配对控制器的连接键唤醒此电脑",
-    "Wake through USB when a controller reconnects. Requires Windows wake permission and DualSense, DualSense Edge, or DS4 mode.": "控制器重新连接时通过 USB 唤醒电脑。需要 Windows 唤醒权限以及 DualSense、DualSense Edge 或 DS4 模式。",
     "Wake with controller enabled": "控制器唤醒已启用",
     "Wake-on-LAN actions": "网络唤醒操作",
     "Wake-on-LAN settings can only be changed while the controller is disconnected.": "仅在手柄断开连接时才能更改网络唤醒设置。",

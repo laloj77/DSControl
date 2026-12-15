@@ -910,7 +910,6 @@
     "Wake PC via USB": "Wake PC via USB",
     "Wake permission off": "Wake permission off",
     "Wake this PC with a paired controller’s connect button": "Wake this PC with a paired controller’s connect button",
-    "Wake through USB when a controller reconnects. Requires Windows wake permission and DualSense, DualSense Edge, or DS4 mode.": "Wake through USB when a controller reconnects. Requires Windows wake permission and DualSense, DualSense Edge, or DS4 mode.",
     "Wake with controller enabled": "Wake with controller enabled",
     "Wake-on-LAN actions": "Wake-on-LAN actions",
     "Wake-on-LAN settings can only be changed while the controller is disconnected.": "Wake-on-LAN settings can only be changed while the controller is disconnected.",

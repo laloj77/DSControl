@@ -825,7 +825,6 @@
     "Wake operation failed. Check the network and bridge, then try again.": "Operazione di riattivazione non riuscita. Controlla la rete e il bridge, quindi riprova.",
     "Wake permission off": "Autorizzazione alla riattivazione disattivata",
     "Wake this PC with a paired controller’s connect button": "Riattiva questo PC con il pulsante di connessione di un controller associato",
-    "Wake through USB when a controller reconnects. Requires Windows wake permission and DualSense, DualSense Edge, or DS4 mode.": "Riattiva il PC tramite USB quando un controller si riconnette. Richiede l’autorizzazione di riattivazione di Windows e la modalità DualSense, DualSense Edge o DS4.",
     "Wake with controller enabled": "Riattivazione tramite controller abilitata",
     "Wake-on-LAN actions": "Azioni Wake-on-LAN",
     "Wake-on-LAN settings can only be changed while the controller is disconnected.": "Le impostazioni Wake-on-LAN possono essere modificate solo quando il controller è disconnesso.",
