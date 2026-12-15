@@ -12,9 +12,10 @@ export function WakePcSettings({ model, actions, active, matchingSettingIds }: S
   const wakeOnLanMatched = !matchingSettingIds || matchingSettingIds.has('wake-on-lan');
 
   return <>
+    <h3 className="settings-menu-section-label">Wake PC on Controller</h3>
     <SearchableSetting id="remote-wake" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
-        label="Wake PC on Controller"
+        label="Wake PC via USB"
         description="When this PC sleeps or shuts down, turning on your controller wakes it. The bridge tries USB wake first, then sends a Wake-on-LAN packet over your Wi-Fi. Enable Wake on Magic Packet for the PC’s Ethernet adapter in Windows Device Manager."
         checked={model.settings.wakeOnConnectEnabled}
         disabled={!model.connected || !model.support.wakeOnConnect || model.busy}
