@@ -51,7 +51,7 @@ export function WakeOnLanSettings(props: WakeOnLanSettingsProps) {
     && !settings.targetsUnavailable && !loading);
   const noEthernet = !settings.targetsUnavailable && !loading && settings.targets.length === 0;
   const retiredCountry = metadata?.configured && isRetiredWakeOnLanCountry(metadata.country) ? metadata.country : null;
-  const [expanded, setExpanded] = useState(false);
+  const showContent = true;
   const [manualTarget, setManualTarget] = useState(false);
   const passwordInput = useRef<HTMLInputElement>(null);
   const passwordIssue = settings.validation?.field === 'password' ? settings.validation : null;
@@ -60,7 +60,6 @@ export function WakeOnLanSettings(props: WakeOnLanSettingsProps) {
   useEffect(() => {
     if (passwordIssue) passwordInput.current?.focus();
   }, [passwordIssue]);
-  const showContent = expanded || (props.searchMatch && !props.hidden);
   const targetIsKnown = settings.targets.some((target) => target.mac === draft.targetMac);
   const showManualTarget = manualTarget || !targetIsKnown;
   const fieldId = useId();
@@ -136,14 +135,8 @@ export function WakeOnLanSettings(props: WakeOnLanSettingsProps) {
   return (
     <div className="settings-menu-row wake-on-lan-settings" hidden={props.hidden}>
       <div className="wake-on-lan-header">
-        <button type="button" className="wake-on-lan-heading"
-          aria-expanded={showContent} aria-controls={`${fieldId}-content`} aria-label="Wake-on-LAN"
-          aria-describedby={statusLabel ? `${fieldId}-state` : undefined}
-          onClick={() => {
-            // Only a click that reveals the content is an explicit expand; collapsing withdraws it.
-            readiness.requestFresh(!showContent);
-            setExpanded((value) => !value);
-          }}>
+        <div className="wake-on-lan-heading" aria-label="Wake-on-LAN"
+          aria-describedby={statusLabel ? `${fieldId}-state` : undefined}>
           <span className="settings-menu-copy">
             <strong>Wake-on-LAN</strong>
             <span id={`${fieldId}-description`}>{metadata?.supported && controllerActive
@@ -151,8 +144,7 @@ export function WakeOnLanSettings(props: WakeOnLanSettingsProps) {
               : headerNote ?? 'Wake this PC with a paired controller’s connect button'}</span>
           </span>
           {statusLabel ? <span id={`${fieldId}-state`} className="wake-on-lan-state">{statusLabel}</span> : null}
-          <IconChevronDown className="wake-on-lan-chevron" size={20} aria-hidden="true" />
-        </button>
+        </div>
         <div className="wake-on-lan-enable" title={metadata?.supported ? controllerRestrictionText : undefined}>
           {metadata?.supported ? <button type="button" role="switch" aria-label="Wake-on-LAN"
             aria-checked={metadata.enabled} className={`switch${metadata.enabled ? ' on' : ''}`}

@@ -33,11 +33,9 @@ export function WakeOnLanReadinessChecklist({ readiness, checking, target, onRef
   const { locale } = useLocalization();
   const headingId = useId();
   const bodyId = useId();
-  const [open, setOpen] = useState(false);
+  const open = true;
   const rows = wakeOnLanReadinessRows(readiness, target, checking);
   const warnings = rows.filter((row) => row.tone === 'warning').length;
-  // Quiet while collapsed: a warning count, the first read, or nothing when no live row warns.
-  const summary = warnings > 0 ? `${warnings} to check` : checking && !readiness ? 'Checking…' : null;
   const lastEvent = wakeOnLanLastEvent(readiness);
   const lastEventAt = lastEvent.at
     ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(lastEvent.at)) : null;
@@ -46,14 +44,9 @@ export function WakeOnLanReadinessChecklist({ readiness, checking, target, onRef
     <section className="wake-on-lan-readiness" aria-labelledby={headingId} aria-busy={checking}>
       <div className="wake-on-lan-readiness-header">
         <h4 className="wake-on-lan-readiness-heading">
-          <button type="button" className="wake-on-lan-readiness-trigger"
-            aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen((value) => !value)}>
+          <div className="wake-on-lan-readiness-trigger">
             <span id={headingId} className="wake-on-lan-readiness-title">Before you rely on it</span>
-            {!open && summary ? <span className="wake-on-lan-readiness-summary" data-tone={warnings > 0 ? 'warning' : 'pending'}>
-              {summary}
-            </span> : null}
-            <IconChevronDown className="wake-on-lan-chevron" size={20} aria-hidden="true" />
-          </button>
+          </div>
         </h4>
         {/* A sibling of the trigger: never nest the tooltip's focus target inside the button. */}
         <HelpTooltip className="wake-on-lan-readiness-help" width={340}
