@@ -938,7 +938,6 @@
     "Restore brightness": "Restaurar brillo",
     "Turn off brightness": "Apagar brillo",
     "Apply this color over the game-assigned one": "Aplica este color sobre el asignado en el juego",
-    "Pico": "Pico",
-    "Puente": "Puente"
+    "Raspberry Pi Pico Bridge": "Puente Raspberry Pi Pico"
   }
 }

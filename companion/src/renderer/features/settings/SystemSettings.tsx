@@ -16,10 +16,10 @@ export const DS5_BRIDGE_DISCORD_URL = 'https://discord.gg/By5jhh73wr';
 export function FirmwareSettings({ model, actions, matchingSettingIds }: SettingsCategoryProps) {
   const { pendingAction } = model;
   return <>
-    <h3 className="settings-menu-section-label" style={{ textTransform: 'none' }}>Puente</h3>
+    <h3 className="settings-menu-section-label" style={{ textTransform: 'none' }}>Raspberry Pi Pico Bridge</h3>
     <div className="settings-menu-row" style={{ borderTop: 'none' }}>
       <div className="settings-menu-copy">
-        <strong>Pico</strong>
+        <strong>Firmware</strong>
       </div>
       <span className="settings-row-value">{model.bridgeHealth.firmwareVersion ?? '--'}</span>
     </div>

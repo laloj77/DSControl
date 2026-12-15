@@ -938,7 +938,6 @@
     "Restore brightness": "Przywróć jasność",
     "Turn off brightness": "Wyłącz jasność",
     "Apply this color over the game-assigned one": "Zastosuj ten kolor zamiast przypisanego przez grę",
-    "Pico": "Pico",
-    "Puente": "Puente"
+    "Raspberry Pi Pico Bridge": "Mostek Raspberry Pi Pico"
   }
 }

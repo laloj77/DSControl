@@ -938,7 +938,6 @@
     "Restore brightness": "밝기 복원",
     "Turn off brightness": "밝기 끄기",
     "Apply this color over the game-assigned one": "게임에서 지정한 색상 위에 이 색상 적용",
-    "Pico": "Pico",
-    "Puente": "Puente"
+    "Raspberry Pi Pico Bridge": "Raspberry Pi Pico 브리지"
   }
 }
