@@ -937,16 +937,16 @@
   cursor: not-allowed;
 }
 
-.audio-mute-behavior-row {
-  display: flex;
+.select-row.audio-mute-behavior-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 175px);
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
-.audio-mute-behavior-row .custom-select {
-  width: auto;
-  flex: 0 1 165px;
+.select-row.audio-mute-behavior-row .custom-select {
+  width: 100%;
   min-width: 0;
-  max-width: 165px;
+  max-width: 175px;
 }
