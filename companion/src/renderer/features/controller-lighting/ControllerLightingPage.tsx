@@ -249,7 +249,7 @@ export function ControllerLightingCard({
                   )}
                 </div>
               </div>
-              <div className="lighting-extra-toggles" style={{ width: '100%' }}>
+              <div className="lighting-extra-toggles" style={{ width: '100%', paddingRight: 36, boxSizing: 'border-box' }}>
                 <div className="trigger-test-mode-row" style={{ justifyContent: 'space-between', width: '100%', paddingRight: 0 }}>
                   <span>Show the controller player indicator lights</span>
                   <button
