@@ -819,3 +819,7 @@
   transform: translateY(0);
   pointer-events: auto;
 }
+
+.control-page:not(.haptics-page):not(.settings-page):not(.devices-page) {
+  max-width: calc(100% - 220px);
+}
