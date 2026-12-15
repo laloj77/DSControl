@@ -421,7 +421,7 @@ export function ControllerAudioCard({
                     />
                   </div>
                   {snapshot.settings.muteButtonMode === 'keyboard' && (
-                    <div className="system-fields" style={{ marginTop: -6 }}>
+                    <div className="system-fields" style={{ marginTop: 0 }}>
                       <div className="select-row">
                         <span>Key</span>
                         <CustomSelect

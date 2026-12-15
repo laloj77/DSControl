@@ -884,8 +884,8 @@
   overflow: visible;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
+  justify-content: flex-start;
+  gap: 8px;
   padding-top: 12px;
   padding-bottom: 12px;
 }
