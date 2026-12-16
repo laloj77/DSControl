@@ -176,7 +176,7 @@ export function triggerLabWorkspaceDraftActive(
   }
   const profileActive = profiles.find((profile) => profile.id === draft.profileId)?.active ?? false;
   const active = typeof storedActive === 'boolean' ? storedActive : profileActive;
-  return active && draft.forcePercent > 0;
+  return active;
 }
 
 export function loadTriggerLabWorkspaceState(profiles: TriggerLabCustomProfile[]): TriggerLabWorkspaceState {

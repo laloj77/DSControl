@@ -60,7 +60,7 @@ export function TriggerLabCard({
   const labActionDisabled = !connected
     || !adaptiveTriggersSupported
     || pendingAction !== null;
-  const activeDisabled = labActionDisabled || (!active && draft.forcePercent <= 0);
+  const activeDisabled = labActionDisabled;
 
   return (
     <section className="feature-card trigger-lab-card trigger-lab-trigger-card" key={side}>

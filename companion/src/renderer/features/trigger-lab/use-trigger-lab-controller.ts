@@ -407,8 +407,8 @@ export function useTriggerLabController(
   function setTriggerLabMode(side: TriggerLabSide, mode: TriggerTestMode) {
     const nextDraft = updateEditableTriggerLabSide(side, (current) => ({ ...current, mode }));
     if (triggerLabActiveForSide(side)) {
-      persistTriggerLab(side, nextDraft, nextDraft.forcePercent > 0, `trigger-lab-update-${side}`);
-      setTriggerLabActiveForTarget(side, nextDraft.forcePercent > 0);
+      persistTriggerLab(side, nextDraft, true, `trigger-lab-update-${side}`);
+      setTriggerLabActiveForTarget(side, true);
     }
   }
 
@@ -425,7 +425,7 @@ export function useTriggerLabController(
       [key]: snapTriggerLabPercent(value),
     }));
     if (triggerLabActiveForSide(side)) {
-      const nextActive = nextDraft.forcePercent > 0;
+      const nextActive = true;
       saveTriggerLabDraftToProfile(nextDraft, nextActive);
       persistTriggerLab(side, nextDraft, nextActive, `trigger-lab-update-${side}`);
       setTriggerLabActiveForTarget(side, nextActive);
