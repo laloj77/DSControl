@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { IconSunHigh, IconPalette as Palette } from '@tabler/icons-react';
 import type { BridgeSnapshot } from '@shared/types';
 import { PERCENT_SLIDER_TICKS, sliderTickClass } from '../../common/slider-ticks';
@@ -67,6 +67,13 @@ export function ControllerLightingCard({
 }: ControllerLightingCardProps) {
   const [brightnessDragging, setBrightnessDragging] = useState(false);
   const lastBrightnessRef = useRef(100);
+  const [batteryLightbarEnabled, setBatteryLightbarEnabled] = useState(() => {
+    try {
+      return window.localStorage.getItem('dscontrol.batteryLightbarEnabled') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const {
     lightbarSupported,
     lightbarOverrideSupported,
@@ -97,6 +104,32 @@ export function ControllerLightingCard({
     toggleLightbarEnabled,
     toggleLightbarOverride
   } = controller;
+
+  const batteryPercent = snapshot.controller?.batteryPercent;
+  useEffect(() => {
+    if (!batteryLightbarEnabled || !connected || !lightbarSupported || !snapshot.settings.lightbarEnabled) {
+      return;
+    }
+    if (typeof batteryPercent !== 'number') {
+      return;
+    }
+    const targetColor = batteryPercent >= 50
+      ? '#22c55e'
+      : batteryPercent >= 20
+        ? '#eab308'
+        : '#ef4444';
+    if (normalizedLightbarColor.toLowerCase() !== targetColor) {
+      void commitLightbar(targetColor);
+    }
+  }, [
+    batteryLightbarEnabled,
+    connected,
+    lightbarSupported,
+    snapshot.settings.lightbarEnabled,
+    batteryPercent,
+    normalizedLightbarColor,
+    commitLightbar
+  ]);
 
   return (
           <section className="feature-card preset-card lighting-compact-card">
@@ -274,6 +307,28 @@ export function ControllerLightingCard({
                     className={`switch ${snapshot.settings.lightbarRestoreEnabled ? 'on' : ''}`}
                     disabled={!connected || pendingAction !== null}
                     onClick={() => void window.bridge.setLightbarRestoreEnabled(!snapshot.settings.lightbarRestoreEnabled)}
+                  >
+                    <span />
+                  </button>
+                </div>
+                <div className="trigger-test-mode-row" style={{ justifyContent: 'space-between', width: '100%', paddingRight: 0 }}>
+                  <span>Battery level lightbar color</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={batteryLightbarEnabled}
+                    aria-label="Battery level lightbar color"
+                    className={`switch ${batteryLightbarEnabled ? 'on' : ''}`}
+                    disabled={!connected || !lightbarSupported || pendingAction !== null}
+                    onClick={() => {
+                      const next = !batteryLightbarEnabled;
+                      setBatteryLightbarEnabled(next);
+                      try {
+                        window.localStorage.setItem('dscontrol.batteryLightbarEnabled', next ? 'true' : 'false');
+                      } catch {
+                        // Ignore storage errors.
+                      }
+                    }}
                   >
                     <span />
                   </button>
