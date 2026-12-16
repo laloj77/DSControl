@@ -320,13 +320,13 @@ export function ControllerFeedbackPage({
                   ))}
                 </div>
               </div>
-              <div className="feature-card-title" style={{ marginTop: 14 }}>
+              <div className="feature-card-title" style={{ marginTop: 10, marginBottom: 6 }}>
                 <div className="title-copy">
                   <h3>Response</h3>
                   <p>Frequency focus and strength</p>
                 </div>
               </div>
-              <div className="audio-haptics-config-stack">
+              <div className="audio-haptics-config-stack" style={{ maxWidth: 420, gap: 8 }}>
                 <div className="audio-haptics-config-pair-row">
                   <label>
                     <AudioHapticsConfigLabel

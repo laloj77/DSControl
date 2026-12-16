@@ -34,9 +34,16 @@
 }
 
 .dual-selector.audio-haptics-mode-selector {
-  width: 100%;
-  grid-auto-columns: minmax(0, 1fr);
+  width: fit-content;
+  min-height: 24px;
+  grid-auto-columns: minmax(82px, auto);
   margin-top: 0;
+}
+
+.dual-selector.audio-haptics-mode-selector button {
+  min-height: 22px;
+  padding: 0 10px;
+  font-size: 0.78rem;
 }
 
 .dual-selector.audio-haptics-source-selector {
@@ -50,7 +57,9 @@
 }
 
 .audio-haptics-routing-stack {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   grid-row: 6;
   margin-top: 0;
@@ -67,9 +76,10 @@
 }
 
 .audio-haptics-source-select .custom-select-button {
-  min-height: 42px;
-  height: 42px;
-  padding: 0 10px;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  font-size: 0.8rem;
 }
 
 .audio-haptics-source-select .custom-select-button > span,
@@ -450,11 +460,13 @@
 }
 
 .audio-haptics-select .custom-select-button {
-  height: 36px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  font-size: 0.8rem;
 }
 
 .audio-haptics-select .custom-select-menu button {
-  min-height: 32px;
+  min-height: 28px;
 }
 
 .audio-haptics-response-card {
