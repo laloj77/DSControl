@@ -11,6 +11,7 @@ import l2GlyphUrl from '@product-assets/glyphs/ps5-buttons-outline-white/svg/L2.
 import r2GlyphUrl from '@product-assets/glyphs/ps5-buttons-outline-white/svg/R2.svg';
 import type { BridgeSnapshot } from '@shared/types';
 import { InlineSelect as CustomSelect } from '../../components/InlineSelect';
+import { TRIGGER_TEST_MODE_OPTIONS } from '../adaptive-triggers/model';
 import type { TriggerLabSide } from './model';
 import { TriggerLabMeter } from './TriggerLabMeter';
 import type { TriggerLabController } from './use-trigger-lab-controller';
