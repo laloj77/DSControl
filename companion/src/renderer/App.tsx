@@ -1,5 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import controllerImage from '../../../assets/controllers/dualsense-cosmic-red.png';
+import {
+  LOW_BATTERY_SOUND_THRESHOLD,
+  loadLowBatterySoundEnabled,
+  playLowBatteryAlertSound
+} from './features/settings/low-battery-sound';
 import { DEFAULT_UI_THEME_PRESET, UI_THEME_KOFI_BADGES } from './ui-themes';
 import { useDocumentVisible } from './common/use-document-visible';
 import { DeferredPage } from './common/DeferredPage';
@@ -155,6 +160,22 @@ export function App() {
   const settingsPage = useSettingsPage(runtime, { notifications });
   const settingsNavigation = useSettingsNavigation({ focusTarget: settingsPage.focusTarget });
   const { windowDragging, beginWindowDrag } = useBridgeSnapshots(applySnapshot);
+  const lowBatteryAlertedRef = useRef(false);
+  useEffect(() => {
+    const controller = snapshot?.controller;
+    if (!controller || controller.charging || typeof controller.batteryPercent !== 'number') {
+      lowBatteryAlertedRef.current = false;
+      return;
+    }
+    if (controller.batteryPercent > LOW_BATTERY_SOUND_THRESHOLD) {
+      lowBatteryAlertedRef.current = false;
+      return;
+    }
+    if (!lowBatteryAlertedRef.current && loadLowBatterySoundEnabled()) {
+      lowBatteryAlertedRef.current = true;
+      playLowBatteryAlertSound();
+    }
+  }, [snapshot?.controller?.batteryPercent, snapshot?.controller?.charging]);
   // No Kitsune Input prompt until a day after first-run setup finishes; then at
   // most one per run, while the window is showing: the one-time launch offer,
   // else the monthly ask, and neither once the banner's dialog has opened. Each
