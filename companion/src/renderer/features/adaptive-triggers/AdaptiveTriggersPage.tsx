@@ -89,69 +89,6 @@ export function AdaptiveTriggersPage({
       aria-hidden={!active}
     >
         {!triggerLabOpen && navigation}
-        {triggerLabOpen && (
-        <div className="feature-heading studio-feature-heading">
-          <DashboardPinButton moduleId="triggers" />
-          <div className="studio-heading-copy">
-            {triggerLabOpen ? (
-              <button
-                type="button"
-                className={`feature-icon triggers-enable-button icon-compact ${triggerLabEnabled ? 'active' : ''}`}
-                aria-pressed={triggerLabEnabled}
-                aria-label={triggerLabEnabled ? 'Disable Trigger Lab' : 'Enable Trigger Lab'}
-                title={triggerLabEnabled ? 'Disable Trigger Lab' : 'Enable Trigger Lab'}
-                disabled={!controllerControlsAvailable || !adaptiveTriggersSupported || pendingAction !== null}
-                onClick={toggleTriggerLabEnabled}
-              >
-                <IconFlask2 size={20} />
-              </button>
-            ) : (
-              <button
-                type="button"
-                className={`feature-icon triggers-enable-button icon-compact ${snapshot.settings.adaptiveTriggersEnabled ? 'active' : ''} ${controllerPowerSavingActive && snapshot.settings.adaptiveTriggersEnabled ? 'power-saving-active' : ''}`}
-                aria-pressed={snapshot.settings.adaptiveTriggersEnabled}
-                aria-label="Enable adaptive triggers"
-                title="Enable adaptive triggers"
-                disabled={!controllerControlsAvailable || !adaptiveTriggersSupported || pendingAction !== null}
-                onClick={toggleAdaptiveTriggersEnabled}
-              >
-                <IconDeviceGamepad2 size={20} />
-              </button>
-            )}
-            <div>
-              <h2>{triggerLabOpen ? 'Trigger Lab' : 'Adaptive Triggers'}</h2>
-              <p>{triggerLabOpen ? 'Experimental adaptive trigger profile editor' : 'Set trigger effect intensity and test mode'}</p>
-            </div>
-          </div>
-          <div className="triggers-heading-controls">
-            {triggerLabEnabled && triggerLabAnyActive ? (
-              <div className="inline-switch trigger-lab-state-indicator">
-                <span className="inline-state-badge warn trigger-lab-state">Lab Override</span>
-                <span className="settings-shortcut-tooltip shortcut-glyph-tooltip trigger-lab-override-tooltip">
-                  Trigger Lab is overriding game adaptive trigger output.
-                </span>
-              </div>
-            ) : null}
-            <div className="inline-switch">
-              <span>Enabled</span>
-              {/* Keyed by its feature: changing tab shows the other feature's switch instead of sliding this one. */}
-              <button
-                key={triggerLabOpen ? 'trigger-lab' : 'adaptive-triggers'}
-                type="button"
-                role="switch"
-                aria-checked={triggerPageEnabled}
-                aria-label={triggerLabOpen ? 'Enable Trigger Lab' : 'Enable adaptive triggers'}
-                title={triggerLabOpen ? 'Enable Trigger Lab' : 'Enable adaptive triggers'}
-                className={`switch ${triggerPageEnabled ? 'on' : ''}`}
-                disabled={!controllerControlsAvailable || !adaptiveTriggersSupported || pendingAction !== null}
-                onClick={triggerLabOpen ? toggleTriggerLabEnabled : toggleAdaptiveTriggersEnabled}
-              >
-                <span />
-              </button>
-            </div>
-          </div>
-        </div>
-        )}
         {triggerLabOpen ? (
           <div className="feature-card-grid trigger-lab-grid">
             <TriggerLabCard side="l2" {...labCardProps} />

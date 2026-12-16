@@ -64,7 +64,6 @@ export function TriggerLabCard({
   const active = triggerLabActiveForSide(side);
   const labActionDisabled = !connected
     || !adaptiveTriggersSupported
-    || !triggerLabEnabled
     || pendingAction !== null;
   const activeDisabled = labActionDisabled || (!active && draft.forcePercent <= 0);
   const previewDisabled = labActionDisabled
