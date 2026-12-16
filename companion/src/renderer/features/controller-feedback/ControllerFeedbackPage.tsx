@@ -233,7 +233,7 @@ export function ControllerFeedbackPage({
               </div>
               <div className="audio-compact-slider">
                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
-                  <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ flex: 1, minWidth: 0, maxWidth: 220 }}>
                     <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 4 }}>
                       <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{hapticsValue}%</strong>
                     </div>
