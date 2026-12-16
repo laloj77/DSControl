@@ -432,6 +432,25 @@ export function useTriggerLabController(
     }
   }
 
+  function applyTriggerLabPreset(
+    side: TriggerLabSide,
+    preset: { mode: TriggerTestMode; startPercent: number; wallPercent: number; forcePercent: number }
+  ) {
+    const nextDraft = updateEditableTriggerLabSide(side, (current) => ({
+      ...current,
+      mode: preset.mode,
+      startPercent: snapTriggerLabPercent(preset.startPercent),
+      wallPercent: snapTriggerLabPercent(preset.wallPercent),
+      forcePercent: snapTriggerLabPercent(preset.forcePercent)
+    }));
+    if (triggerLabActiveForSide(side)) {
+      const nextActive = true;
+      saveTriggerLabDraftToProfile(nextDraft, nextActive);
+      persistTriggerLab(side, nextDraft, nextActive, `trigger-lab-update-${side}`);
+      setTriggerLabActiveForTarget(side, nextActive);
+    }
+  }
+
   function toggleTriggerLabLinked(sourceSide: TriggerLabSide) {
     if (triggerLabLinked) {
       if (triggerLabSplitState) {
@@ -557,6 +576,7 @@ export function useTriggerLabController(
     setTriggerLabMode,
     setTriggerLabPercent,
     commitTriggerLabPercent,
+    applyTriggerLabPreset,
     toggleTriggerLabLinked,
     previewTriggerLab,
     testDurationSeconds,

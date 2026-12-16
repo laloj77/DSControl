@@ -15,6 +15,14 @@ import { TRIGGER_TEST_MODE_OPTIONS } from '../adaptive-triggers/model';
 import type { TriggerLabSide } from './model';
 import { TriggerLabMeter } from './TriggerLabMeter';
 import type { TriggerLabController } from './use-trigger-lab-controller';
+import {
+  DEFAULT_WEAPON_PRESETS,
+  loadSavedWeaponPresets,
+  loadSelectedWeaponId,
+  saveSelectedWeaponId,
+  saveWeaponPresets,
+  type WeaponPreset
+} from './weapon-presets';
 
 export interface TriggerLabCardProps {
   readonly side: TriggerLabSide;
@@ -50,6 +58,7 @@ export function TriggerLabCard({
     setTriggerLabMode,
     setTriggerLabPercent,
     commitTriggerLabPercent,
+    applyTriggerLabPreset,
     resetTriggerLab
   } = lab;
   const draft = triggerLabDrafts[side];
@@ -57,15 +66,19 @@ export function TriggerLabCard({
   const glyphUrl = side === 'l2' ? l2GlyphUrl : r2GlyphUrl;
   const targetLabel = side.toUpperCase();
   const active = triggerLabActiveForSide(side);
-  const [selectedWeaponId, setSelectedWeaponId] = useState<string>('pistol');
-  const weaponPresets = [
-    { id: 'pistol', label: 'Pistol', mode: 'weapon' as const, start: 15, wall: 45, force: 90 },
-    { id: 'shotgun', label: 'Shotgun', mode: 'weapon' as const, start: 35, wall: 85, force: 100 },
-    { id: 'assault-rifle', label: 'Assault Rifle', mode: 'vibration' as const, start: 25, wall: 75, force: 75 },
-    { id: 'sniper', label: 'Sniper', mode: 'resistance' as const, start: 10, wall: 95, force: 100 },
-    { id: 'smg', label: 'SMG', mode: 'vibration' as const, start: 10, wall: 50, force: 45 },
-    { id: 'bow', label: 'Bow', mode: 'resistance' as const, start: 5, wall: 95, force: 70 },
-  ];
+  const [selectedWeaponId, setSelectedWeaponId] = useState<string>(() => loadSelectedWeaponId(side));
+  const [weaponPresets, setWeaponPresets] = useState<WeaponPreset[]>(() => loadSavedWeaponPresets(side));
+
+  function updateSelectedWeaponPreset(patch: Partial<Omit<WeaponPreset, 'id' | 'label'>>) {
+    setWeaponPresets((current) => {
+      const next = current.map((preset) => (
+        preset.id === selectedWeaponId ? { ...preset, ...patch } : preset
+      ));
+      saveWeaponPresets(side, next);
+      return next;
+    });
+  }
+
   const labActionDisabled = !connected
     || !adaptiveTriggersSupported
     || pendingAction !== null;
@@ -166,13 +179,15 @@ export function TriggerLabCard({
                   onChange={(event) => {
                     const nextId = event.currentTarget.value;
                     setSelectedWeaponId(nextId);
+                    saveSelectedWeaponId(side, nextId);
                     const preset = weaponPresets.find((p) => p.id === nextId);
                     if (!preset) return;
-                    setTriggerLabMode(side, preset.mode);
-                    setTriggerLabPercent(side, 'startPercent', preset.start);
-                    setTriggerLabPercent(side, 'wallPercent', preset.wall);
-                    setTriggerLabPercent(side, 'forcePercent', preset.force);
-                    commitTriggerLabPercent(side, 'forcePercent', preset.force);
+                    applyTriggerLabPreset(side, {
+                      mode: preset.mode,
+                      startPercent: preset.start,
+                      wallPercent: preset.wall,
+                      forcePercent: preset.force
+                    });
                   }}
                 >
                   {weaponPresets.map((preset) => (
@@ -192,7 +207,10 @@ export function TriggerLabCard({
                 key={mode}
                 type="button"
                 className={`trigger-lab-mode-button ${draft.mode === mode ? 'active' : ''}`}
-                onClick={() => setTriggerLabMode(side, mode)}
+                onClick={() => {
+                  setTriggerLabMode(side, mode);
+                  updateSelectedWeaponPreset({ mode });
+                }}
               >
                 {modeLabel}
               </button>
@@ -209,7 +227,10 @@ export function TriggerLabCard({
               label={`${label} start`}
               value={draft.startPercent}
               onChange={(value) => setTriggerLabPercent(side, 'startPercent', value)}
-              onCommit={(value) => commitTriggerLabPercent(side, 'startPercent', value)}
+              onCommit={(value) => {
+                commitTriggerLabPercent(side, 'startPercent', value);
+                updateSelectedWeaponPreset({ start: value });
+              }}
             />
           </div>
         </div>
@@ -223,7 +244,10 @@ export function TriggerLabCard({
               label={`${label} wall`}
               value={draft.wallPercent}
               onChange={(value) => setTriggerLabPercent(side, 'wallPercent', value)}
-              onCommit={(value) => commitTriggerLabPercent(side, 'wallPercent', value)}
+              onCommit={(value) => {
+                commitTriggerLabPercent(side, 'wallPercent', value);
+                updateSelectedWeaponPreset({ wall: value });
+              }}
             />
           </div>
         </div>
@@ -237,7 +261,10 @@ export function TriggerLabCard({
               label={`${label} force`}
               value={draft.forcePercent}
               onChange={(value) => setTriggerLabPercent(side, 'forcePercent', value)}
-              onCommit={(value) => commitTriggerLabPercent(side, 'forcePercent', value)}
+              onCommit={(value) => {
+                commitTriggerLabPercent(side, 'forcePercent', value);
+                updateSelectedWeaponPreset({ force: value });
+              }}
             />
           </div>
         </div>
@@ -249,13 +276,19 @@ export function TriggerLabCard({
             aria-label="Reset"
             disabled={labActionDisabled}
             onClick={() => {
-              const preset = weaponPresets.find((p) => p.id === selectedWeaponId);
-              if (preset && selectedWeaponId !== 'weapon') {
-                setTriggerLabMode(side, preset.mode);
-                setTriggerLabPercent(side, 'startPercent', preset.start);
-                setTriggerLabPercent(side, 'wallPercent', preset.wall);
-                setTriggerLabPercent(side, 'forcePercent', preset.force);
-                commitTriggerLabPercent(side, 'forcePercent', preset.force);
+              const def = DEFAULT_WEAPON_PRESETS.find((p) => p.id === selectedWeaponId);
+              if (def) {
+                setWeaponPresets((current) => {
+                  const next = current.map((p) => (p.id === def.id ? { ...def } : p));
+                  saveWeaponPresets(side, next);
+                  return next;
+                });
+                applyTriggerLabPreset(side, {
+                  mode: def.mode,
+                  startPercent: def.start,
+                  wallPercent: def.wall,
+                  forcePercent: def.force
+                });
               } else {
                 resetTriggerLab();
               }
