@@ -32,11 +32,6 @@ export function TriggerLabMeter({ label, value, disabled = false, onChange, onCo
         onPointerCancel={(event) => commitValue(event.currentTarget)}
         onPointerUp={(event) => commitValue(event.currentTarget)}
       />
-      <div className="range-ticks" aria-hidden="true">
-        {TRIGGER_LAB_SLIDER_TICKS.map((tick) => (
-          <span key={tick} className={sliderTickClass(tick, 100)} />
-        ))}
-      </div>
     </div>
   );
 }

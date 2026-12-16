@@ -73,26 +73,9 @@ export function TriggerLabCard({
 
   return (
     <section className="feature-card trigger-lab-card trigger-lab-trigger-card" key={side}>
-      <div className="feature-card-title">
-        <button
-          type="button"
-          className={`feature-icon triggers-enable-button trigger-lab-trigger-badge ${active ? 'active' : ''}`}
-          aria-pressed={active}
-          aria-label={`${label} persistent lab effect`}
-          disabled={activeDisabled}
-          onClick={() => toggleTriggerLabActive(side, !active)}
-        >
-          <span
-            className="trigger-lab-trigger-glyph"
-            style={{
-              WebkitMaskImage: `url("${glyphUrl}")`,
-              maskImage: `url("${glyphUrl}")`
-            } as CSSProperties}
-          />
-        </button>
+      <div className="feature-card-title title-only" style={{ gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'center' }}>
         <div className="title-copy">
           <h3>{label}</h3>
-          <p>Shape the {targetLabel} trigger feel</p>
         </div>
         <div className="inline-switch trigger-lab-card-active">
           <span>Active</span>
@@ -184,33 +167,45 @@ export function TriggerLabCard({
         </div>
         <div className="trigger-lab-meter-row">
           <span>Start</span>
-          <TriggerLabMeter
-            label={`${label} start`}
-            value={draft.startPercent}
-            onChange={(value) => setTriggerLabPercent(side, 'startPercent', value)}
-            onCommit={(value) => commitTriggerLabPercent(side, 'startPercent', value)}
-          />
-          <strong>{draft.startPercent}%</strong>
+          <div style={{ minWidth: 0, maxWidth: 220, width: '100%' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 2 }}>
+              <strong>{draft.startPercent}%</strong>
+            </div>
+            <TriggerLabMeter
+              label={`${label} start`}
+              value={draft.startPercent}
+              onChange={(value) => setTriggerLabPercent(side, 'startPercent', value)}
+              onCommit={(value) => commitTriggerLabPercent(side, 'startPercent', value)}
+            />
+          </div>
         </div>
         <div className="trigger-lab-meter-row">
           <span>Wall</span>
-          <TriggerLabMeter
-            label={`${label} wall`}
-            value={draft.wallPercent}
-            onChange={(value) => setTriggerLabPercent(side, 'wallPercent', value)}
-            onCommit={(value) => commitTriggerLabPercent(side, 'wallPercent', value)}
-          />
-          <strong>{draft.wallPercent}%</strong>
+          <div style={{ minWidth: 0, maxWidth: 220, width: '100%' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 2 }}>
+              <strong>{draft.wallPercent}%</strong>
+            </div>
+            <TriggerLabMeter
+              label={`${label} wall`}
+              value={draft.wallPercent}
+              onChange={(value) => setTriggerLabPercent(side, 'wallPercent', value)}
+              onCommit={(value) => commitTriggerLabPercent(side, 'wallPercent', value)}
+            />
+          </div>
         </div>
         <div className="trigger-lab-meter-row">
           <span>Force</span>
-          <TriggerLabMeter
-            label={`${label} force`}
-            value={draft.forcePercent}
-            onChange={(value) => setTriggerLabPercent(side, 'forcePercent', value)}
-            onCommit={(value) => commitTriggerLabPercent(side, 'forcePercent', value)}
-          />
-          <strong>{draft.forcePercent}%</strong>
+          <div style={{ minWidth: 0, maxWidth: 220, width: '100%' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 2 }}>
+              <strong>{draft.forcePercent}%</strong>
+            </div>
+            <TriggerLabMeter
+              label={`${label} force`}
+              value={draft.forcePercent}
+              onChange={(value) => setTriggerLabPercent(side, 'forcePercent', value)}
+              onCommit={(value) => commitTriggerLabPercent(side, 'forcePercent', value)}
+            />
+          </div>
         </div>
         <div className="trigger-lab-button-row two-up">
           <button type="button" disabled={previewDisabled} onClick={() => previewTriggerLab(side)}>

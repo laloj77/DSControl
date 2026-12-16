@@ -255,9 +255,29 @@ button.trigger-lab-chip {
 .trigger-lab-meter-row {
   min-width: 0;
   display: grid;
-  align-items: start;
-  gap: 12px;
-  grid-template-columns: 56px minmax(0, 1fr) 42px;
+  align-items: end;
+  gap: 10px;
+  grid-template-columns: 52px minmax(0, 1fr);
+  min-height: 28px;
+}
+
+.trigger-lab-card {
+  padding: 12px 14px;
+}
+
+.trigger-lab-card .feature-card-title {
+  margin-bottom: 10px;
+}
+
+.trigger-lab-editor {
+  gap: 7px;
+}
+
+.trigger-lab-mode-button {
+  min-height: 28px;
+}
+
+.trigger-lab-button-row button {
   min-height: 28px;
 }
 
