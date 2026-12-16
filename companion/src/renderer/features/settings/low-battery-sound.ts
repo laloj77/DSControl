@@ -28,11 +28,11 @@ export function playLowBatteryAlertSound(): void {
 
     // Classic ~1.5s descending "power-down" chime (like old mobile phones)
     const steps: Array<{ freq: number; start: number; dur: number; vol: number }> = [
-      { freq: 783.99, start: 0.0, dur: 0.24, vol: 0.16 }, // G5
-      { freq: 659.25, start: 0.24, dur: 0.24, vol: 0.15 }, // E5
-      { freq: 523.25, start: 0.48, dur: 0.26, vol: 0.14 }, // C5
-      { freq: 392.00, start: 0.74, dur: 0.30, vol: 0.12 }, // G4
-      { freq: 261.63, start: 1.04, dur: 0.46, vol: 0.11 }, // C4 (fade out)
+      { freq: 783.99, start: 0.0, dur: 0.24, vol: 0.35 }, // G5
+      { freq: 659.25, start: 0.24, dur: 0.24, vol: 0.32 }, // E5
+      { freq: 523.25, start: 0.48, dur: 0.26, vol: 0.30 }, // C5
+      { freq: 392.00, start: 0.74, dur: 0.30, vol: 0.26 }, // G4
+      { freq: 261.63, start: 1.04, dur: 0.46, vol: 0.24 }, // C4 (fade out)
     ];
 
     for (const step of steps) {
