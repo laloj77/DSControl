@@ -62,14 +62,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  max-width: 420px;
+  max-width: 540px;
   margin-top: 8px;
   margin-bottom: 4px;
 }
 
 .audio-haptics-source-field {
-  flex: 1 1 200px;
-  min-width: 180px;
+  flex: 1 1 260px;
+  min-width: 240px;
   display: grid;
   gap: 6px;
 }
@@ -82,7 +82,7 @@
   min-height: 28px;
   height: 28px;
   padding: 0 8px 0 10px;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
 }
 
 .audio-haptics-source-select .custom-select-button > span,
@@ -96,8 +96,8 @@
 }
 
 .audio-haptics-source-select .custom-select-menu button {
-  min-height: 44px;
-  padding: 7px 10px;
+  min-height: 40px;
+  padding: 6px 10px;
 }
 
 .audio-haptics-source-option {
@@ -142,13 +142,13 @@
 
 .audio-haptics-source-copy strong {
   color: var(--text-control);
-  font-size: var(--font-size-subtitle);
+  font-size: 0.74rem;
   font-weight: 750;
 }
 
 .audio-haptics-source-copy small {
   color: var(--text-muted);
-  font-size: var(--font-size-subtitle);
+  font-size: 0.68rem;
   font-weight: 650;
 }
 
@@ -455,11 +455,12 @@
 .audio-haptics-select .custom-select-button {
   height: 28px;
   padding: 0 8px 0 10px;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
 }
 
 .audio-haptics-select .custom-select-menu button {
   min-height: 28px;
+  font-size: 0.72rem;
 }
 
 .audio-haptics-response-card {

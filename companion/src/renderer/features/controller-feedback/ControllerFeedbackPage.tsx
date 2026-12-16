@@ -320,7 +320,7 @@ export function ControllerFeedbackPage({
                   ))}
                 </div>
               </div>
-              <div className="audio-haptics-config-stack" style={{ maxWidth: 420, gap: 8 }}>
+              <div className="audio-haptics-config-stack" style={{ maxWidth: 540, gap: 8 }}>
                 <div className="audio-haptics-config-pair-row">
                   <label>
                     <AudioHapticsConfigLabel
@@ -386,7 +386,7 @@ export function ControllerFeedbackPage({
                   </label>
                 </div>
               </div>
-              <label className="test-duration-row" style={{ maxWidth: 420 }}>
+              <label className="test-duration-row" style={{ maxWidth: 540 }}>
                 <span>Test duration (s)</span>
                 <select
                   className="test-duration-select"
