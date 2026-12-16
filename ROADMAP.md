@@ -60,3 +60,8 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [ ] **Wake-on-LAN:** despertar el PC desde el mando.
 - [ ] **Acceso rápido (barra superior):** cambiar icono de campana por icono de acceso rápido; quitar cabecera *Notificaciones* e incluir *Estado del Mando*, *Batería baja*, *Silenciar micrófono* (verde/rojo), *Silenciar altavoz* (verde/rojo), *Poner el mando en reposo* y *Color de luz del dispositivo* (selector cuadrado).
 - [x] **Dashboard editable:** renombrar *Vista general* a **Dashboard** y hacerlo editable (añadir, eliminar y reordenar módulos de opciones/ajustes).
+- [x] **Indicador de batería en la barra LED:** cambio automático de color según el porcentaje de batería (verde 100–50 %, amarillo 49–20 %, rojo < 20 %).
+- [x] **Alerta sonora de batería baja:** sonido por el altavoz del mando al bajar del 15 %.
+- [x] **Calibración y centrado manual de joysticks:** calibración de centro `(0,0)` y rango máximo (hasta 150 %) por stick.
+- [x] **Cambio rápido de perfil desde la bandeja del sistema (Tray):** menú contextual para cambiar entre *DualSense* y *Xbox 360*.
+- [x] **Presets de armas en Laboratorio de Gatillos:** desplegable con guardado automático por arma y restablecimiento individual.

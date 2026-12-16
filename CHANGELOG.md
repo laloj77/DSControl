@@ -2,6 +2,24 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.5.8] - 2026-12-16
+
+### Added
+- **Trigger Lab**: replaced the generic *Weapon* button with a weapon preset dropdown (*Pistol*, *Shotgun*, *Assault Rifle*, *Sniper*, *SMG*, *Bow*) using distinct trigger modes, automatic per-weapon parameter saving, and per-weapon *Reset*.
+- **Joystick Settings**: added manual center `(0,0)` calibration and max range calibration (up to 150%) with live percentage feedback and a saved range indicator outside the stick circle.
+- **Lighting**: added *Battery level lightbar color* mode (100–50% green, 49–20% yellow, <20% red) that overrides the active/custom color.
+- **Notifications**: added *Low Battery Alert* toggle (≤15%) playing through the controller speaker.
+- **System Tray**: added *Profile* submenu to switch quickly between *DualSense* and *Xbox 360* without opening the window.
+
+### Changed
+- **Audio Haptics**: widened source and config dropdowns, compact *Mix/Replace* selector, capped gain slider at 160%, and added test duration selector.
+- **Trigger Lab & Adaptive Triggers**: removed redundant test/preview buttons and test duration selectors; kept triggers active when force is set to 0%.
+- **Branding**: updated `AudioHelper` assembly metadata to *DSControl Audio Helper*.
+
+### Fixed
+- Read controller battery percentage from `snapshot.status.batteryPercent` for both battery lightbar color and low-battery sound alert.
+- Fixed stick center calibration offset for unsigned `0..255` raw axes.
+
 ## [v0.5.0] - 2026-12-15
 
 ### Changed
