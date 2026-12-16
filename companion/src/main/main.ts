@@ -1437,10 +1437,8 @@ app.whenReady().then(async () => {
   const updateTrayContextMenu = (snapshot: BridgeSnapshot) => {
     if (!tray) return;
     const currentPersona = snapshot.settings.hostPersonaMode;
-    const personaOptions: Array<{ label: string; mode: 'dualsense' | 'dualsense-edge' | 'ds4' | 'xbox' }> = [
+    const personaOptions: Array<{ label: string; mode: 'dualsense' | 'xbox' }> = [
       { label: 'DualSense', mode: 'dualsense' },
-      { label: 'DualSense Edge', mode: 'dualsense-edge' },
-      { label: 'DualShock 4', mode: 'ds4' },
       { label: 'Xbox 360', mode: 'xbox' }
     ];
     tray.setContextMenu(Menu.buildFromTemplate([
