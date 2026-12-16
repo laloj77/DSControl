@@ -75,7 +75,6 @@ export function ShellSidebar({
       <div className="sidebar-controls">
         <nav className="control-tabs" aria-label="Controls">
           <div className="control-tab-list">
-            {renderTabButton(CONTROL_TAB_DEFINITIONS.overview)}
             {CONTROL_TAB_GROUPS.map(({ id, label, Icon, tabs }) => {
               if (tabs.length === 1) {
                 return renderTabButton({ id: tabs[0].id, label, Icon });
