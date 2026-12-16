@@ -683,18 +683,6 @@ export function ControllerFeedbackPage({
                     </div>
                   ))}
                 </div>
-                <label className="test-duration-row">
-                  <span>Test duration (s)</span>
-                  <select
-                    className="test-duration-select"
-                    value={triggers.testDurationSeconds}
-                    onChange={(event) => triggers.setTestDurationSeconds(Number(event.currentTarget.value))}
-                  >
-                    {[3, 5, 7, 10, 15].map((sec) => (
-                      <option key={sec} value={sec}>{sec} s</option>
-                    ))}
-                  </select>
-                </label>
               </div>
             </section>
           )}
