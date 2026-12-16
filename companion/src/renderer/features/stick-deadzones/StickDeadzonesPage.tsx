@@ -105,27 +105,41 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
 
               <div className="deadzone-stick-preview" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 10, justifyItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <div
-                    className="deadzone-stick-field"
-                    role="img"
-                    aria-label={`${label} physical and deadzone-adjusted output position`}
-                    style={{ '--deadzone-diameter': `${Math.max(3, value)}%`, width: 88, height: 88 } as CSSProperties}
-                  >
-                    <span className="deadzone-axis horizontal" />
-                    <span className="deadzone-axis vertical" />
-                    <span className="deadzone-radius" />
-                    {livePreview ? (
-                      <>
-                        <span
-                          className="deadzone-position-dot output"
-                          style={stickPositionPercent(livePreview.output)}
-                        />
-                        <span
-                          className="deadzone-position-dot physical"
-                          style={stickPositionPercent(livePreview.physical)}
-                        />
-                      </>
-                    ) : <span className="deadzone-center" />}
+                  <div style={{ position: 'relative' }}>
+                    <div
+                      className="deadzone-stick-field"
+                      role="img"
+                      aria-label={`${label} physical and deadzone-adjusted output position`}
+                      style={{ '--deadzone-diameter': `${Math.max(3, value)}%`, width: 88, height: 88 } as CSSProperties}
+                    >
+                      <span className="deadzone-axis horizontal" />
+                      <span className="deadzone-axis vertical" />
+                      <span className="deadzone-radius" />
+                      {livePreview ? (
+                        <>
+                          <span
+                            className="deadzone-position-dot output"
+                            style={stickPositionPercent(livePreview.output)}
+                          />
+                          <span
+                            className="deadzone-position-dot physical"
+                            style={stickPositionPercent(livePreview.physical)}
+                          />
+                        </>
+                      ) : <span className="deadzone-center" />}
+                    </div>
+                    <span
+                      style={{
+                        position: 'absolute',
+                        bottom: -4,
+                        left: -6,
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        color: cal.rangeScale < 1 ? 'var(--accent)' : 'var(--text-muted)'
+                      }}
+                    >
+                      {Math.round(cal.rangeScale * 100)}%
+                    </span>
                   </div>
                   <div className="deadzone-preview-copy">
                     <strong style={{ fontSize: '1rem' }}>{value}%</strong>
