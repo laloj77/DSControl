@@ -6,10 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <ApplicationIcon>Assets\ds5-audio-bridge.ico</ApplicationIcon>
-    <AssemblyTitle>DS5 Bridge Audio Helper</AssemblyTitle>
-    <Description>DS5 Bridge Audio Helper</Description>
-    <Product>DS5 Bridge Audio Helper</Product>
-    <Company>DS5 Bridge</Company>
+    <AssemblyTitle>DSControl Audio Helper</AssemblyTitle>
+    <Description>DSControl Audio Helper</Description>
+    <Product>DSControl Audio Helper</Product>
+    <Company>DSControl</Company>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
