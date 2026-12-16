@@ -35,15 +35,16 @@
 
 .dual-selector.audio-haptics-mode-selector {
   width: fit-content;
-  min-height: 24px;
-  grid-auto-columns: minmax(82px, auto);
+  min-height: 26px;
+  grid-auto-columns: minmax(64px, auto);
   margin-top: 0;
 }
 
 .dual-selector.audio-haptics-mode-selector button {
-  min-height: 22px;
-  padding: 0 10px;
-  font-size: 0.78rem;
+  min-height: 24px;
+  padding: 0 8px;
+  font-size: 0.74rem;
+  font-weight: 650;
 }
 
 .dual-selector.audio-haptics-source-selector {
@@ -61,12 +62,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  max-width: 420px;
   margin-top: 8px;
   margin-bottom: 4px;
 }
 
 .audio-haptics-source-field {
-  min-width: 0;
+  flex: 1 1 200px;
+  min-width: 180px;
   display: grid;
   gap: 6px;
 }
@@ -151,16 +154,6 @@
 
 .audio-haptics-source-option.unavailable {
   opacity: 0.72;
-}
-
-.audio-haptics-routing-stack .dual-selector {
-  min-height: 38px;
-}
-
-.audio-haptics-routing-stack .dual-selector button {
-  min-height: 36px;
-  font-size: var(--font-size-body);
-  font-weight: 650;
 }
 
 .audio-haptics-config-stack {

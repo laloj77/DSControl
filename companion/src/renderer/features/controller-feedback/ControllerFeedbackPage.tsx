@@ -294,7 +294,7 @@ export function ControllerFeedbackPage({
                 </div>
               </div>
               <div className="audio-haptics-routing-stack" style={{ marginTop: 10 }}>
-                <label className="audio-haptics-source-field" style={{ maxWidth: 220 }}>
+                <label className="audio-haptics-source-field">
                   <CustomSelect
                     value={audioReactiveHapticsSourceKey}
                     options={audioHapticsSourceOptions}
