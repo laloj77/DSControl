@@ -48,7 +48,8 @@ export function applyStickCenterCalibration(
   rawY: number,
   cal: StickCalibration
 ): { x: number; y: number } {
-  const x = Math.max(-1, Math.min(1, rawX - cal.cx));
-  const y = Math.max(-1, Math.min(1, rawY - cal.cy));
-  return { x, y };
+  return {
+    x: rawX - cal.cx,
+    y: rawY - cal.cy
+  };
 }
