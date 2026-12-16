@@ -80,10 +80,20 @@ export function ControllerFeedbackPage({
   controllerControlsAvailable,
   pendingAction
 }: ControllerFeedbackPageProps) {
+const WEAPON_TEST_PRESETS = [
+  { id: 'pistol', label: 'Pistol', mode: 'weapon' as const, startPercent: 25, wallPercent: 55, forcePercent: 85 },
+  { id: 'shotgun', label: 'Shotgun', mode: 'weapon' as const, startPercent: 20, wallPercent: 70, forcePercent: 100 },
+  { id: 'assault-rifle', label: 'Assault Rifle', mode: 'vibration' as const, startPercent: 30, wallPercent: 80, forcePercent: 75 },
+  { id: 'sniper', label: 'Sniper', mode: 'weapon' as const, startPercent: 40, wallPercent: 85, forcePercent: 95 },
+  { id: 'smg', label: 'SMG', mode: 'vibration' as const, startPercent: 20, wallPercent: 60, forcePercent: 55 },
+  { id: 'bow', label: 'Bow', mode: 'resistance' as const, startPercent: 15, wallPercent: 90, forcePercent: 90 },
+] as const;
+
   const [hapticsDragging, setHapticsDragging] = useState(false);
   const [classicRumbleDragging, setClassicRumbleDragging] = useState(false);
   const [triggerIntensityDragging, setTriggerIntensityDragging] = useState(false);
   const [activeTestTarget, setActiveTestTarget] = useState<'haptics' | 'rumble' | null>(null);
+  const [selectedWeaponId, setSelectedWeaponId] = useState<string>('pistol');
   const {
     hapticsValue,
     setHapticsValue,
@@ -682,6 +692,38 @@ export function ControllerFeedbackPage({
                       </button>
                     </div>
                   ))}
+                </div>
+                <div className="trigger-test-mode-row" style={{ justifyContent: 'flex-start', gap: 8, marginTop: 6 }}>
+                  <span className="trigger-test-mode-label" style={{ minWidth: 92 }}>Weapon test</span>
+                  <select
+                    className="test-duration-select"
+                    style={{ minWidth: 120 }}
+                    value={selectedWeaponId}
+                    disabled={triggers.testTriggersUnavailable}
+                    onChange={(event) => setSelectedWeaponId(event.currentTarget.value)}
+                  >
+                    {WEAPON_TEST_PRESETS.map((preset) => (
+                      <option key={preset.id} value={preset.id}>{preset.label}</option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className={`audio-test-icon-btn ${triggers.triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
+                    aria-label="Test weapon trigger"
+                    title="Test weapon trigger"
+                    disabled={triggers.testTriggersUnavailable}
+                    onClick={() => {
+                      const preset = WEAPON_TEST_PRESETS.find((item) => item.id === selectedWeaponId) ?? WEAPON_TEST_PRESETS[0];
+                      void window.bridge.previewAdaptiveTriggerEffect(preset.mode, {
+                        target: 'both',
+                        startPercent: preset.startPercent,
+                        wallPercent: preset.wallPercent,
+                        forcePercent: preset.forcePercent
+                      });
+                    }}
+                  >
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
+                  </button>
                 </div>
               </div>
             </section>
