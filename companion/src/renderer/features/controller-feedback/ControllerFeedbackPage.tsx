@@ -386,6 +386,18 @@ export function ControllerFeedbackPage({
                   </label>
                 </div>
               </div>
+              <label className="test-duration-row" style={{ maxWidth: 420 }}>
+                <span>Test duration (s)</span>
+                <select
+                  className="test-duration-select"
+                  value={testDurationSeconds}
+                  onChange={(event) => setTestDurationSeconds(Number(event.currentTarget.value))}
+                >
+                  {[3, 5, 7, 10, 15].map((sec) => (
+                    <option key={sec} value={sec}>{sec} s</option>
+                  ))}
+                </select>
+              </label>
               <div className="feature-status test-status audio-haptics-status">
                 <span className={`status-badge ${audioReactiveHapticsStatusTone}`} title={audioReactiveHapticsStatusLabel}>
                   <span className={`dot ${audioReactiveHapticsStatusTone}`} />
