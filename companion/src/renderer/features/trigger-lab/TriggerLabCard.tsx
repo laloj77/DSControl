@@ -145,16 +145,56 @@ export function TriggerLabCard({
           </button>
         </div>
         <div className="trigger-lab-mode-grid">
-          {TRIGGER_TEST_MODE_OPTIONS.map(([modeLabel, mode]) => (
-            <button
-              key={mode}
-              type="button"
-              className={`trigger-lab-mode-button ${draft.mode === mode ? 'active' : ''}`}
-              onClick={() => setTriggerLabMode(side, mode)}
-            >
-              {modeLabel}
-            </button>
-          ))}
+          {TRIGGER_TEST_MODE_OPTIONS.map(([modeLabel, mode]) => {
+            if (mode === 'weapon') {
+              const weaponPresets = [
+                { id: 'weapon', label: modeLabel, start: 25, wall: 60, force: 85 },
+                { id: 'pistol', label: 'Pistol', start: 25, wall: 55, force: 85 },
+                { id: 'shotgun', label: 'Shotgun', start: 20, wall: 70, force: 100 },
+                { id: 'assault-rifle', label: 'Assault Rifle', start: 30, wall: 80, force: 75 },
+                { id: 'sniper', label: 'Sniper', start: 40, wall: 85, force: 95 },
+                { id: 'smg', label: 'SMG', start: 20, wall: 60, force: 55 },
+                { id: 'bow', label: 'Bow', start: 15, wall: 90, force: 90 },
+              ];
+              return (
+                <select
+                  key={mode}
+                  aria-label={modeLabel}
+                  className={`trigger-lab-mode-button ${draft.mode === 'weapon' ? 'active' : ''}`}
+                  style={{ textAlign: 'center', cursor: 'pointer' }}
+                  value={draft.mode === 'weapon' ? 'weapon' : 'weapon'}
+                  onClick={() => {
+                    if (draft.mode !== 'weapon') {
+                      setTriggerLabMode(side, 'weapon');
+                    }
+                  }}
+                  onChange={(event) => {
+                    const preset = weaponPresets.find((p) => p.id === event.currentTarget.value);
+                    if (!preset) return;
+                    setTriggerLabMode(side, 'weapon');
+                    setTriggerLabPercent(side, 'startPercent', preset.start);
+                    setTriggerLabPercent(side, 'wallPercent', preset.wall);
+                    setTriggerLabPercent(side, 'forcePercent', preset.force);
+                    commitTriggerLabPercent(side, 'forcePercent', preset.force);
+                  }}
+                >
+                  {weaponPresets.map((preset) => (
+                    <option key={preset.id} value={preset.id}>{preset.label}</option>
+                  ))}
+                </select>
+              );
+            }
+            return (
+              <button
+                key={mode}
+                type="button"
+                className={`trigger-lab-mode-button ${draft.mode === mode ? 'active' : ''}`}
+                onClick={() => setTriggerLabMode(side, mode)}
+              >
+                {modeLabel}
+              </button>
+            );
+          })}
         </div>
         <div className="trigger-lab-meter-row">
           <span>Start</span>
