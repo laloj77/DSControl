@@ -24,7 +24,7 @@ export function loadStickCalibration(): StickCalibrationMap {
     const parsed = JSON.parse(raw) as Partial<StickCalibrationMap>;
     const clampScale = (v: unknown) => {
       const n = Number(v);
-      return Number.isFinite(n) && n >= 0.4 && n <= 1 ? n : 1;
+      return Number.isFinite(n) && n >= 0.4 && n <= 1.5 ? n : 1;
     };
     return {
       left: {
@@ -58,7 +58,7 @@ export function applyStickCenterCalibration(
 ): { x: number; y: number } {
   const neutralX = rawX >= 64 && rawX <= 192 ? 128 : 0;
   const neutralY = rawY >= 64 && rawY <= 192 ? 128 : 0;
-  const scale = cal.rangeScale > 0 && cal.rangeScale < 1 ? 1 / cal.rangeScale : 1;
+  const scale = cal.rangeScale > 0 && cal.rangeScale !== 1 ? 1 / cal.rangeScale : 1;
   return {
     x: (rawX - neutralX - cal.cx) * scale + neutralX,
     y: (rawY - neutralY - cal.cy) * scale + neutralY

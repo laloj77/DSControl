@@ -40,7 +40,7 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
 
   function toggleRangeCalibration(side: 'left' | 'right') {
     if (recordingRange?.side === side) {
-      const measured = Math.max(0.5, Math.min(1, recordingRange.maxNorm));
+      const measured = Math.max(0.5, Math.min(1.5, recordingRange.maxNorm));
       const next: StickCalibrationMap = {
         ...calibration,
         [side]: { ...calibration[side], rangeScale: measured }
@@ -81,7 +81,7 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
           const rawX = rawAxes ? (side === 'left' ? rawAxes.lx : rawAxes.rx) : 0;
           const rawY = rawAxes ? (side === 'left' ? rawAxes.ly : rawAxes.ry) : 0;
           const cal = calibration[side];
-          const isCalibrated = cal.cx !== 0 || cal.cy !== 0 || cal.rangeScale < 1;
+          const isCalibrated = cal.cx !== 0 || cal.cy !== 0 || cal.rangeScale !== 1;
           const calibrated = applyStickCenterCalibration(rawX, rawY, cal);
           const livePreview = rawAxes
             ? radialDeadzonePreview(
@@ -135,7 +135,7 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                         left: -6,
                         fontSize: '0.72rem',
                         fontWeight: 700,
-                        color: cal.rangeScale < 1 ? 'var(--accent)' : 'var(--text-muted)'
+                        color: cal.rangeScale !== 1 ? 'var(--accent)' : 'var(--text-muted)'
                       }}
                     >
                       {Math.round(cal.rangeScale * 100)}%
