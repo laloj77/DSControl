@@ -232,11 +232,12 @@ export function ControllerFeedbackPage({
                 </div>
               </div>
               <div className="audio-compact-slider">
-                <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 4 }}>
-                  <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{hapticsValue}%</strong>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div className="range-control" style={{ flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 4 }}>
+                      <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{hapticsValue}%</strong>
+                    </div>
+                    <div className="range-control">
                     <input
                       type="range"
                       min="0"
@@ -266,6 +267,7 @@ export function ControllerFeedbackPage({
                       }}
                       onBlur={() => void commitHapticsValue()}
                     />
+                    </div>
                   </div>
                   <button
                     type="button"
