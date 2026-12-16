@@ -26,9 +26,6 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
       aria-labelledby="control-tab-deadzones"
       aria-hidden={!active}
     >
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <DashboardPinButton moduleId="deadzones" />
-      </div>
       <section className="feature-card deadzone-card" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18 }}>
         {(['left', 'right'] as const).map((side) => {
           const value = controller.values[side];
