@@ -468,25 +468,41 @@ export function useTriggerLabController(
   function previewTriggerLab(side: TriggerLabSide) {
     const draft = triggerLabDrafts[side];
     const totalSeconds = Math.max(1, Math.min(30, testDurationSeconds));
+    const target = triggerLabLinked ? 'both' : side;
     setTriggerTestLocked(true);
     void runAction(`trigger-lab-${side}`, async () => {
       const deadline = Date.now() + totalSeconds * 1000;
       let lastSnapshot = await window.bridge.previewAdaptiveTriggerEffect({
         mode: draft.mode,
-        target: triggerLabLinked ? 'both' : side,
+        target,
         startPercent: draft.startPercent,
         wallPercent: draft.wallPercent,
         forcePercent: draft.forcePercent
       });
-      while (Date.now() + 1200 < deadline) {
-        await new Promise((resolve) => setTimeout(resolve, 1200));
-        lastSnapshot = await window.bridge.previewAdaptiveTriggerEffect({
+      while (Date.now() < deadline) {
+        const remaining = deadline - Date.now();
+        const stepMs = Math.min(2000, remaining);
+        await new Promise((resolve) => setTimeout(resolve, stepMs));
+        if (Date.now() + 200 < deadline) {
+          lastSnapshot = await window.bridge.previewAdaptiveTriggerEffect({
+            mode: draft.mode,
+            target,
+            startPercent: draft.startPercent,
+            wallPercent: draft.wallPercent,
+            forcePercent: draft.forcePercent
+          });
+        }
+      }
+      if (triggerLabActive[side]) {
+        lastSnapshot = await window.bridge.applyAdaptiveTriggerEffect({
           mode: draft.mode,
-          target: triggerLabLinked ? 'both' : side,
+          target,
           startPercent: draft.startPercent,
           wallPercent: draft.wallPercent,
           forcePercent: draft.forcePercent
         });
+      } else {
+        lastSnapshot = await window.bridge.resetAdaptiveTriggers();
       }
       return lastSnapshot;
     }).finally(() => {

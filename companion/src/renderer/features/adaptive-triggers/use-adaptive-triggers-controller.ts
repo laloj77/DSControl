@@ -105,15 +105,18 @@ export function useAdaptiveTriggersController(runtime: AppRuntime) {
       ) {
         await window.bridge.setTriggerEffectIntensity(triggerEffectIntensityValue);
       }
-      let lastSnapshot = snapshot;
-      for (let sec = 0; sec < totalSeconds; sec += 1) {
-        lastSnapshot = await window.bridge.testAdaptiveTriggers(mode, triggerTarget);
-        if (sec + 1 < totalSeconds) {
-          await new Promise<void>((resolve) => {
-            window.setTimeout(resolve, 1000);
-          });
+      const deadline = Date.now() + totalSeconds * 1000;
+      let lastSnapshot = await window.bridge.testAdaptiveTriggers(mode, triggerTarget);
+      while (Date.now() < deadline) {
+        const remaining = deadline - Date.now();
+        await new Promise<void>((resolve) => {
+          window.setTimeout(resolve, Math.min(2000, remaining));
+        });
+        if (Date.now() + 200 < deadline) {
+          lastSnapshot = await window.bridge.testAdaptiveTriggers(mode, triggerTarget);
         }
       }
+      lastSnapshot = await window.bridge.resetAdaptiveTriggers();
       return lastSnapshot;
     }).finally(() => {
       setTriggerTestLocked(false);
