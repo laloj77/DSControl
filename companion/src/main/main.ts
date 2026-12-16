@@ -1434,18 +1434,44 @@ app.whenReady().then(async () => {
   powerMonitor.on('unlock-screen', () => scheduleMainWindowScaleRestore(true));
   screen.on('display-metrics-changed', () => scheduleMainWindowScaleRestore(true));
 
+  const updateTrayContextMenu = (snapshot: BridgeSnapshot) => {
+    if (!tray) return;
+    const currentPersona = snapshot.settings.hostPersonaMode;
+    const personaOptions: Array<{ label: string; mode: 'dualsense' | 'dualsense-edge' | 'ds4' | 'xbox' }> = [
+      { label: 'DualSense', mode: 'dualsense' },
+      { label: 'DualSense Edge', mode: 'dualsense-edge' },
+      { label: 'DualShock 4', mode: 'ds4' },
+      { label: 'Xbox 360', mode: 'xbox' }
+    ];
+    tray.setContextMenu(Menu.buildFromTemplate([
+      { label: `Open ${APP_NAME}`, click: showWindowCentered },
+      { type: 'separator' },
+      {
+        label: 'Profile',
+        submenu: personaOptions.map((option) => ({
+          label: option.label,
+          type: 'radio' as const,
+          checked: currentPersona === option.mode,
+          enabled: snapshot.state === 'connected',
+          click: () => {
+            void bridgeService?.setHostPersonaMode(option.mode);
+          }
+        }))
+      },
+      { type: 'separator' },
+      { label: 'Quit', click: () => app.quit() }
+    ]));
+  };
+
   trayDefaultIcon = await createTrayIcon();
   tray = new Tray(trayDefaultIcon);
   updateTrayPresentation(bridgeService.getSnapshot());
-  tray.setContextMenu(Menu.buildFromTemplate([
-    { label: `Open ${APP_NAME}`, click: showWindowCentered },
-    { type: 'separator' },
-    { label: 'Quit', click: () => app.quit() }
-  ]));
+  updateTrayContextMenu(bridgeService.getSnapshot());
   tray.on('click', showWindowCentered);
 
   bridgeService.on('snapshot', (snapshot) => {
     updateTrayPresentation(snapshot);
+    updateTrayContextMenu(snapshot);
     // A hidden renderer would only re-render for nothing; 'show' catches it up.
     if (mainWindow?.isVisible()) {
       sendToMainWindow('bridge:snapshot', snapshot);
