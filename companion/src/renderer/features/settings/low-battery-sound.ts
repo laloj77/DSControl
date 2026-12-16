@@ -25,23 +25,33 @@ export function playLowBatteryAlertSound(): void {
     }
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
-    const notes = [880, 660];
-    notes.forEach((freq, index) => {
+
+    // Classic ~1.5s descending "power-down" chime (like old mobile phones)
+    const steps: Array<{ freq: number; start: number; dur: number; vol: number }> = [
+      { freq: 783.99, start: 0.0, dur: 0.24, vol: 0.16 }, // G5
+      { freq: 659.25, start: 0.24, dur: 0.24, vol: 0.15 }, // E5
+      { freq: 523.25, start: 0.48, dur: 0.26, vol: 0.14 }, // C5
+      { freq: 392.00, start: 0.74, dur: 0.30, vol: 0.12 }, // G4
+      { freq: 261.63, start: 1.04, dur: 0.46, vol: 0.11 }, // C4 (fade out)
+    ];
+
+    for (const step of steps) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + index * 0.16);
-      gain.gain.setValueAtTime(0.001, now + index * 0.16);
-      gain.gain.exponentialRampToValueAtTime(0.18, now + index * 0.16 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.16 + 0.14);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(step.freq, now + step.start);
+      gain.gain.setValueAtTime(0.001, now + step.start);
+      gain.gain.exponentialRampToValueAtTime(step.vol, now + step.start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + step.start + step.dur);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now + index * 0.16);
-      osc.stop(now + index * 0.16 + 0.15);
-    });
+      osc.start(now + step.start);
+      osc.stop(now + step.start + step.dur + 0.02);
+    }
+
     window.setTimeout(() => {
       void ctx.close();
-    }, 600);
+    }, 1700);
   } catch {
     // Ignore audio playback errors.
   }
