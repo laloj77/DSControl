@@ -57,9 +57,8 @@ export function TriggerLabCard({
   const glyphUrl = side === 'l2' ? l2GlyphUrl : r2GlyphUrl;
   const targetLabel = side.toUpperCase();
   const active = triggerLabActiveForSide(side);
-  const [selectedWeaponId, setSelectedWeaponId] = useState<string>('weapon');
+  const [selectedWeaponId, setSelectedWeaponId] = useState<string>('pistol');
   const weaponPresets = [
-    { id: 'weapon', label: 'Weapon', mode: 'weapon' as const, start: 25, wall: 60, force: 85 },
     { id: 'pistol', label: 'Pistol', mode: 'weapon' as const, start: 15, wall: 45, force: 90 },
     { id: 'shotgun', label: 'Shotgun', mode: 'weapon' as const, start: 35, wall: 85, force: 100 },
     { id: 'assault-rifle', label: 'Assault Rifle', mode: 'vibration' as const, start: 25, wall: 75, force: 75 },
@@ -157,19 +156,13 @@ export function TriggerLabCard({
         <div className="trigger-lab-mode-grid">
           {TRIGGER_TEST_MODE_OPTIONS.map(([modeLabel, mode]) => {
             if (mode === 'weapon') {
-              const isWeaponActive = draft.mode === 'weapon' || selectedWeaponId !== 'weapon';
               return (
                 <select
                   key={mode}
                   aria-label={modeLabel}
-                  className={`trigger-lab-mode-button ${isWeaponActive ? 'active' : ''}`}
+                  className={`trigger-lab-mode-button ${draft.mode === 'weapon' ? 'active' : ''}`}
                   style={{ textAlign: 'center', cursor: 'pointer' }}
                   value={selectedWeaponId}
-                  onClick={() => {
-                    if (draft.mode !== 'weapon' && selectedWeaponId === 'weapon') {
-                      setTriggerLabMode(side, 'weapon');
-                    }
-                  }}
                   onChange={(event) => {
                     const nextId = event.currentTarget.value;
                     setSelectedWeaponId(nextId);
@@ -188,7 +181,7 @@ export function TriggerLabCard({
                       value={preset.id}
                       style={{ color: '#f1f5f9', backgroundColor: '#1b202b' }}
                     >
-                      {preset.id === 'weapon' ? modeLabel : preset.label}
+                      {preset.label}
                     </option>
                   ))}
                 </select>
@@ -198,11 +191,8 @@ export function TriggerLabCard({
               <button
                 key={mode}
                 type="button"
-                className={`trigger-lab-mode-button ${draft.mode === mode && selectedWeaponId === 'weapon' ? 'active' : ''}`}
-                onClick={() => {
-                  setSelectedWeaponId('weapon');
-                  setTriggerLabMode(side, mode);
-                }}
+                className={`trigger-lab-mode-button ${draft.mode === mode ? 'active' : ''}`}
+                onClick={() => setTriggerLabMode(side, mode)}
               >
                 {modeLabel}
               </button>
