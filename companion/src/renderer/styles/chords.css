@@ -994,3 +994,27 @@
 .chords-empty svg {
   color: var(--accent);
 }
+
+.chords-page .chords-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.chords-page .chords-card {
+  padding: 12px;
+  min-width: 0;
+}
+
+.chords-page .custom-select-button,
+.chords-page button:not(.switch) {
+  min-height: 28px;
+  height: auto;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.chords-page svg {
+  width: 14px;
+  height: 14px;
+}
