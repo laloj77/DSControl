@@ -19,6 +19,10 @@ export function saveLowBatterySoundEnabled(enabled: boolean): void {
 
 export function playLowBatteryAlertSound(): void {
   try {
+    if (typeof window !== 'undefined' && window.bridge?.testSpeaker) {
+      void window.bridge.testSpeaker();
+      return;
+    }
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) {
       return;
