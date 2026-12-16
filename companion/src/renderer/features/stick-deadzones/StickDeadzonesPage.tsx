@@ -1,9 +1,15 @@
-import type { CSSProperties } from 'react';
-import { IconViewfinder } from '@tabler/icons-react';
+import { useState, type CSSProperties } from 'react';
+import { IconRefresh, IconViewfinder } from '@tabler/icons-react';
 import { RADIAL_DEADZONE_MAX_PERCENT } from '@shared/protocol';
 import type { BridgeSnapshot } from '@shared/types';
 import { sliderTickClass } from '../../common/slider-ticks';
 import { radialDeadzonePreview, stickPositionPercent } from './radial-deadzone-preview';
+import {
+  applyStickCenterCalibration,
+  loadStickCalibration,
+  saveStickCalibration,
+  type StickCalibrationMap
+} from './stick-calibration';
 import type { StickDeadzonesController } from './use-stick-deadzones-controller';
 import { DashboardPinButton } from '../overview/dashboard-pins';
 
@@ -18,6 +24,26 @@ export interface StickDeadzonesPageProps {
 }
 
 export function StickDeadzonesPage({ active, controller, stickInputPreview, locked }: StickDeadzonesPageProps) {
+  const [calibration, setCalibration] = useState<StickCalibrationMap>(() => loadStickCalibration());
+
+  function calibrateCenter(side: 'left' | 'right', rawX: number, rawY: number) {
+    const next: StickCalibrationMap = {
+      ...calibration,
+      [side]: { cx: rawX, cy: rawY }
+    };
+    setCalibration(next);
+    saveStickCalibration(next);
+  }
+
+  function resetCalibration(side: 'left' | 'right') {
+    const next: StickCalibrationMap = {
+      ...calibration,
+      [side]: { cx: 0, cy: 0 }
+    };
+    setCalibration(next);
+    saveStickCalibration(next);
+  }
+
   return (
     <div
       className={`control-page deadzones-page ${active ? 'active' : ''}`}
@@ -31,10 +57,15 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
           const value = controller.values[side];
           const label = side === 'left' ? 'Left Stick' : 'Right Stick';
           const rawAxes = stickInputPreview?.raw;
+          const rawX = rawAxes ? (side === 'left' ? rawAxes.lx : rawAxes.rx) : 0;
+          const rawY = rawAxes ? (side === 'left' ? rawAxes.ly : rawAxes.ry) : 0;
+          const cal = calibration[side];
+          const isCalibrated = cal.cx !== 0 || cal.cy !== 0;
+          const calibrated = applyStickCenterCalibration(rawX, rawY, cal);
           const livePreview = rawAxes
             ? radialDeadzonePreview(
-                side === 'left' ? rawAxes.lx : rawAxes.rx,
-                side === 'left' ? rawAxes.ly : rawAxes.ry,
+                calibrated.x,
+                calibrated.y,
                 value
               )
             : null;
@@ -103,6 +134,29 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                       onBlur={(event) => void controller.commit(side, Number(event.currentTarget.value))}
                     />
                   </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
+                  <button
+                    type="button"
+                    className="secondary-btn"
+                    style={{ fontSize: '0.74rem', padding: '4px 10px' }}
+                    disabled={disabled || !rawAxes}
+                    onClick={() => calibrateCenter(side, rawX, rawY)}
+                  >
+                    Calibrate center
+                  </button>
+                  {isCalibrated && (
+                    <button
+                      type="button"
+                      className="audio-test-icon-btn"
+                      title="Reset calibration"
+                      aria-label="Reset calibration"
+                      disabled={disabled}
+                      onClick={() => resetCalibration(side)}
+                    >
+                      <IconRefresh size={12} />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
