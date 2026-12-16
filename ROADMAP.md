@@ -56,8 +56,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [ ] **Háptica HD y vibración:** soporte completo y *Audio Haptics*.
 - [ ] **Gatillos adaptativos:** control de fuerza y efectos L2/R2.
 - [ ] **Touchpad y giroscopio:** soporte completo de entrada táctil e IMU (6 ejes).
-- [ ] **Modos de compatibilidad (Personas):** DualSense, DualSense Edge, DualShock 4 y Xbox.
+- [x] **Modos de compatibilidad (Personas):** DualSense, DualSense Edge, DualShock 4 y Xbox.
 - [ ] **Wake-on-LAN:** despertar el PC desde el mando.
 - [ ] **Acceso rápido (barra superior):** cambiar icono de campana por icono de acceso rápido; quitar cabecera *Notificaciones* e incluir *Estado del Mando*, *Batería baja*, *Silenciar micrófono* (verde/rojo), *Silenciar altavoz* (verde/rojo), *Poner el mando en reposo* y *Color de luz del dispositivo* (selector cuadrado).
 - [x] **Dashboard editable:** renombrar *Vista general* a **Dashboard** y hacerlo editable (añadir, eliminar y reordenar módulos de opciones/ajustes).
-- [ ] **Nuevas características propias de DSControl:** *(pendiente de especificar)*.
