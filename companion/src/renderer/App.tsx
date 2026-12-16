@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import controllerImage from '../../../assets/controllers/dualsense-cosmic-red.png';
+import { isChargingPowerState } from './common/controller-status';
 import {
   LOW_BATTERY_SOUND_THRESHOLD,
   loadLowBatterySoundEnabled,
@@ -162,12 +163,13 @@ export function App() {
   const { windowDragging, beginWindowDrag } = useBridgeSnapshots(applySnapshot);
   const lowBatteryAlertedRef = useRef(false);
   useEffect(() => {
-    const controller = snapshot?.controller;
-    if (!controller || controller.charging || typeof controller.batteryPercent !== 'number') {
+    const status = snapshot?.status;
+    const charging = isChargingPowerState(status?.powerState);
+    if (!status || charging || typeof status.batteryPercent !== 'number') {
       lowBatteryAlertedRef.current = false;
       return;
     }
-    if (controller.batteryPercent > LOW_BATTERY_SOUND_THRESHOLD) {
+    if (status.batteryPercent > LOW_BATTERY_SOUND_THRESHOLD) {
       lowBatteryAlertedRef.current = false;
       return;
     }
@@ -175,7 +177,7 @@ export function App() {
       lowBatteryAlertedRef.current = true;
       playLowBatteryAlertSound();
     }
-  }, [snapshot?.controller?.batteryPercent, snapshot?.controller?.charging]);
+  }, [snapshot?.status?.batteryPercent, snapshot?.status?.powerState]);
   // No Kitsune Input prompt until a day after first-run setup finishes; then at
   // most one per run, while the window is showing: the one-time launch offer,
   // else the monthly ask, and neither once the banner's dialog has opened. Each

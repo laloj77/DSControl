@@ -105,7 +105,7 @@ export function ControllerLightingCard({
     toggleLightbarOverride
   } = controller;
 
-  const batteryPercent = snapshot.controller?.batteryPercent;
+  const batteryPercent = snapshot.status?.batteryPercent;
   useEffect(() => {
     if (!batteryLightbarEnabled || !connected || !lightbarSupported || !snapshot.settings.lightbarEnabled) {
       return;
