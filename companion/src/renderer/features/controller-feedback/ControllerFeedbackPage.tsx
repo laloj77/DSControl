@@ -235,24 +235,24 @@ export function ControllerFeedbackPage({
                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
                   <div style={{ flex: 1, minWidth: 0, maxWidth: 220 }}>
                     <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: 4 }}>
-                      <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{hapticsValue}%</strong>
+                      <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{Math.min(hapticsValue, 160)}%</strong>
                     </div>
                     <div className="range-control">
                     <input
                       type="range"
                       min="0"
-                      max={hapticsSliderMax}
+                      max={160}
                       step={HAPTICS_STEP}
-                      value={hapticsValue}
+                      value={Math.min(hapticsValue, 160)}
                       disabled={!connected || !snapshot.settings.hapticsEnabled || hapticsCommitPending}
-                      style={{ '--range-fill': `${(hapticsValue / hapticsSliderMax) * 100}%` } as CSSProperties}
+                      style={{ '--range-fill': `${(Math.min(hapticsValue, 160) / 160) * 100}%` } as CSSProperties}
                       aria-label="Haptics gain"
                       onPointerDown={() => {
                         hapticsEditingRef.current = true;
                       }}
                       onChange={(event) => setHapticsValue(snapHapticsValue(
                         Number(event.currentTarget.value),
-                        hapticsSliderMax
+                        160
                       ))}
                       onPointerUp={() => void commitHapticsValue()}
                       onKeyDown={(event) => {
