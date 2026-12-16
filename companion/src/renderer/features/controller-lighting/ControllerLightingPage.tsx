@@ -119,7 +119,7 @@ export function ControllerLightingCard({
         ? '#eab308'
         : '#ef4444';
     if (normalizedLightbarColor.toLowerCase() !== targetColor) {
-      void commitLightbar(targetColor);
+      selectLightbarColor(targetColor);
     }
   }, [
     batteryLightbarEnabled,
@@ -128,7 +128,7 @@ export function ControllerLightingCard({
     snapshot.settings.lightbarEnabled,
     batteryPercent,
     normalizedLightbarColor,
-    commitLightbar
+    selectLightbarColor
   ]);
 
   return (
