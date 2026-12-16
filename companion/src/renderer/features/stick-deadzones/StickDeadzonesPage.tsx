@@ -25,22 +25,41 @@ export interface StickDeadzonesPageProps {
 
 export function StickDeadzonesPage({ active, controller, stickInputPreview, locked }: StickDeadzonesPageProps) {
   const [calibration, setCalibration] = useState<StickCalibrationMap>(() => loadStickCalibration());
+  const [recordingRange, setRecordingRange] = useState<{ side: 'left' | 'right'; maxNorm: number } | null>(null);
 
   function calibrateCenter(side: 'left' | 'right', rawX: number, rawY: number) {
     const neutralX = rawX >= 64 && rawX <= 192 ? 128 : 0;
     const neutralY = rawY >= 64 && rawY <= 192 ? 128 : 0;
     const next: StickCalibrationMap = {
       ...calibration,
-      [side]: { cx: rawX - neutralX, cy: rawY - neutralY }
+      [side]: { ...calibration[side], cx: rawX - neutralX, cy: rawY - neutralY }
     };
     setCalibration(next);
     saveStickCalibration(next);
   }
 
+  function toggleRangeCalibration(side: 'left' | 'right') {
+    if (recordingRange?.side === side) {
+      const measured = Math.max(0.5, Math.min(1, recordingRange.maxNorm));
+      const next: StickCalibrationMap = {
+        ...calibration,
+        [side]: { ...calibration[side], rangeScale: measured }
+      };
+      setCalibration(next);
+      saveStickCalibration(next);
+      setRecordingRange(null);
+    } else {
+      setRecordingRange({ side, maxNorm: 0.5 });
+    }
+  }
+
   function resetCalibration(side: 'left' | 'right') {
+    if (recordingRange?.side === side) {
+      setRecordingRange(null);
+    }
     const next: StickCalibrationMap = {
       ...calibration,
-      [side]: { cx: 0, cy: 0 }
+      [side]: { cx: 0, cy: 0, rangeScale: 1 }
     };
     setCalibration(next);
     saveStickCalibration(next);
@@ -62,7 +81,7 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
           const rawX = rawAxes ? (side === 'left' ? rawAxes.lx : rawAxes.rx) : 0;
           const rawY = rawAxes ? (side === 'left' ? rawAxes.ly : rawAxes.ry) : 0;
           const cal = calibration[side];
-          const isCalibrated = cal.cx !== 0 || cal.cy !== 0;
+          const isCalibrated = cal.cx !== 0 || cal.cy !== 0 || cal.rangeScale < 1;
           const calibrated = applyStickCenterCalibration(rawX, rawY, cal);
           const livePreview = rawAxes
             ? radialDeadzonePreview(
@@ -71,6 +90,12 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                 value
               )
             : null;
+          if (recordingRange?.side === side && livePreview) {
+            const norm = Math.hypot(livePreview.physical.x, livePreview.physical.y);
+            if (norm > recordingRange.maxNorm) {
+              setRecordingRange({ side, maxNorm: norm });
+            }
+          }
           const disabled = locked || controller.commitPending;
           return (
             <div key={side} style={{ position: 'relative', display: 'grid', gap: 4, alignContent: 'start', justifyItems: 'center' }}>
@@ -137,15 +162,24 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                     />
                   </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
                   <button
                     type="button"
                     className="secondary-btn"
-                    style={{ fontSize: '0.74rem', padding: '4px 10px' }}
+                    style={{ fontSize: '0.72rem', padding: '4px 9px' }}
                     disabled={disabled || !rawAxes}
                     onClick={() => calibrateCenter(side, rawX, rawY)}
                   >
                     Calibrate center
+                  </button>
+                  <button
+                    type="button"
+                    className={`secondary-btn ${recordingRange?.side === side ? 'active' : ''}`}
+                    style={{ fontSize: '0.72rem', padding: '4px 9px' }}
+                    disabled={disabled || !rawAxes}
+                    onClick={() => toggleRangeCalibration(side)}
+                  >
+                    {recordingRange?.side === side ? 'Save range' : 'Calibrate range'}
                   </button>
                   {isCalibrated && (
                     <button
