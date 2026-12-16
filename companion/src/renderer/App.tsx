@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import controllerImage from '../../../assets/controllers/dualsense-cosmic-red.png';
 import { isChargingPowerState } from './common/controller-status';
 import {
+  LOW_BATTERY_SOUND_CHANGED_EVENT,
   LOW_BATTERY_SOUND_THRESHOLD,
   loadLowBatterySoundEnabled,
   playLowBatteryAlertSound
@@ -162,6 +163,12 @@ export function App() {
   const settingsNavigation = useSettingsNavigation({ focusTarget: settingsPage.focusTarget });
   const { windowDragging, beginWindowDrag } = useBridgeSnapshots(applySnapshot);
   const lowBatteryAlertedRef = useRef(false);
+  const [lowBatterySoundEnabled, setLowBatterySoundEnabled] = useState(() => loadLowBatterySoundEnabled());
+  useEffect(() => {
+    const onChanged = () => setLowBatterySoundEnabled(loadLowBatterySoundEnabled());
+    window.addEventListener(LOW_BATTERY_SOUND_CHANGED_EVENT, onChanged);
+    return () => window.removeEventListener(LOW_BATTERY_SOUND_CHANGED_EVENT, onChanged);
+  }, []);
   useEffect(() => {
     const status = snapshot?.status;
     const charging = isChargingPowerState(status?.powerState);
@@ -173,11 +180,15 @@ export function App() {
       lowBatteryAlertedRef.current = false;
       return;
     }
-    if (!lowBatteryAlertedRef.current && loadLowBatterySoundEnabled()) {
+    if (!lowBatterySoundEnabled) {
+      lowBatteryAlertedRef.current = false;
+      return;
+    }
+    if (!lowBatteryAlertedRef.current) {
       lowBatteryAlertedRef.current = true;
       playLowBatteryAlertSound();
     }
-  }, [snapshot?.status?.batteryPercent, snapshot?.status?.powerState]);
+  }, [snapshot?.status?.batteryPercent, snapshot?.status?.powerState, lowBatterySoundEnabled]);
   // No Kitsune Input prompt until a day after first-run setup finishes; then at
   // most one per run, while the window is showing: the one-time launch offer,
   // else the monthly ask, and neither once the banner's dialog has opened. Each

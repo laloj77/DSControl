@@ -9,20 +9,19 @@ export function loadLowBatterySoundEnabled(): boolean {
   }
 }
 
+export const LOW_BATTERY_SOUND_CHANGED_EVENT = 'dscontrol:low-battery-sound-changed';
+
 export function saveLowBatterySoundEnabled(enabled: boolean): void {
   try {
     window.localStorage.setItem(LOW_BATTERY_SOUND_ENABLED_KEY, enabled ? 'true' : 'false');
+    window.dispatchEvent(new Event(LOW_BATTERY_SOUND_CHANGED_EVENT));
   } catch {
     // Ignore storage errors in restricted contexts.
   }
 }
 
-export function playLowBatteryAlertSound(): void {
+function playWebAudioFallback(): void {
   try {
-    if (typeof window !== 'undefined' && window.bridge?.testSpeaker) {
-      void window.bridge.testSpeaker();
-      return;
-    }
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) {
       return;
@@ -59,4 +58,18 @@ export function playLowBatteryAlertSound(): void {
   } catch {
     // Ignore audio playback errors.
   }
+}
+
+export function playLowBatteryAlertSound(): void {
+  try {
+    if (typeof window !== 'undefined' && window.bridge?.testSpeaker) {
+      void window.bridge.testSpeaker().catch(() => {
+        playWebAudioFallback();
+      });
+      return;
+    }
+  } catch {
+    // Fall back to Web Audio below.
+  }
+  playWebAudioFallback();
 }

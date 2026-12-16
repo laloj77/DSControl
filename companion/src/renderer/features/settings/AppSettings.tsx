@@ -5,7 +5,7 @@ import { useLocalization } from '../../common/localization';
 import { UI_SCALE_PERCENTS, UI_TEXT_SCALE_PERCENTS, type UiScalePercent, type UiTextScalePercent } from '@shared/types';
 import { UI_THEME_OPTIONS } from '../../ui-themes';
 import { createLanguageOptionAriaLabel, renderLanguageOption } from './LanguageSelectOption';
-import { loadLowBatterySoundEnabled, saveLowBatterySoundEnabled } from './low-battery-sound';
+import { loadLowBatterySoundEnabled, playLowBatteryAlertSound, saveLowBatterySoundEnabled } from './low-battery-sound';
 import { ToggleRow } from './SettingsToggleRow';
 import { renderThemeOption } from './ThemeOption';
 import { SearchableSetting, SettingsGroupLabel, type SettingsCategoryProps } from './SettingsCategoryContentSupport';
@@ -166,15 +166,28 @@ export function NotificationSettings({ model, actions, matchingSettingIds }: Set
       />
     </SearchableSetting>
     <SearchableSetting id="low-battery-sound-alert" matchingSettingIds={matchingSettingIds}>
-      <ToggleRow
-        label="Low Battery Alert"
-        checked={lowBatterySoundEnabled}
-        onToggle={() => {
-          const next = !lowBatterySoundEnabled;
-          setLowBatterySoundEnabled(next);
-          saveLowBatterySoundEnabled(next);
-        }}
-      />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <ToggleRow
+            label="Low Battery Alert"
+            checked={lowBatterySoundEnabled}
+            onToggle={() => {
+              const next = !lowBatterySoundEnabled;
+              setLowBatterySoundEnabled(next);
+              saveLowBatterySoundEnabled(next);
+            }}
+          />
+        </div>
+        <button
+          type="button"
+          className="audio-test-icon-btn"
+          title="Test"
+          aria-label="Test"
+          onClick={() => playLowBatteryAlertSound()}
+        >
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
+        </button>
+      </div>
     </SearchableSetting>
     <SearchableSetting id="persona-notifications" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
