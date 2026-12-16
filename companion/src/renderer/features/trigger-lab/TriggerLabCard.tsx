@@ -148,13 +148,13 @@ export function TriggerLabCard({
           {TRIGGER_TEST_MODE_OPTIONS.map(([modeLabel, mode]) => {
             if (mode === 'weapon') {
               const weaponPresets = [
-                { id: 'weapon', label: modeLabel, start: 25, wall: 60, force: 85 },
-                { id: 'pistol', label: 'Pistol', start: 25, wall: 55, force: 85 },
-                { id: 'shotgun', label: 'Shotgun', start: 20, wall: 70, force: 100 },
-                { id: 'assault-rifle', label: 'Assault Rifle', start: 30, wall: 80, force: 75 },
-                { id: 'sniper', label: 'Sniper', start: 40, wall: 85, force: 95 },
-                { id: 'smg', label: 'SMG', start: 20, wall: 60, force: 55 },
-                { id: 'bow', label: 'Bow', start: 15, wall: 90, force: 90 },
+                { id: 'weapon', label: modeLabel, mode: 'weapon' as const, start: 25, wall: 60, force: 85 },
+                { id: 'pistol', label: 'Pistol', mode: 'weapon' as const, start: 15, wall: 45, force: 90 },
+                { id: 'shotgun', label: 'Shotgun', mode: 'weapon' as const, start: 35, wall: 85, force: 100 },
+                { id: 'assault-rifle', label: 'Assault Rifle', mode: 'vibration' as const, start: 25, wall: 75, force: 75 },
+                { id: 'sniper', label: 'Sniper', mode: 'resistance' as const, start: 10, wall: 95, force: 100 },
+                { id: 'smg', label: 'SMG', mode: 'vibration' as const, start: 10, wall: 50, force: 45 },
+                { id: 'bow', label: 'Bow', mode: 'resistance' as const, start: 5, wall: 95, force: 70 },
               ];
               return (
                 <select
@@ -171,7 +171,7 @@ export function TriggerLabCard({
                   onChange={(event) => {
                     const preset = weaponPresets.find((p) => p.id === event.currentTarget.value);
                     if (!preset) return;
-                    setTriggerLabMode(side, 'weapon');
+                    setTriggerLabMode(side, preset.mode);
                     setTriggerLabPercent(side, 'startPercent', preset.start);
                     setTriggerLabPercent(side, 'wallPercent', preset.wall);
                     setTriggerLabPercent(side, 'forcePercent', preset.force);
