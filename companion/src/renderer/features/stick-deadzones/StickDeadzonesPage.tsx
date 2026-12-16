@@ -27,9 +27,11 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
   const [calibration, setCalibration] = useState<StickCalibrationMap>(() => loadStickCalibration());
 
   function calibrateCenter(side: 'left' | 'right', rawX: number, rawY: number) {
+    const neutralX = rawX >= 64 && rawX <= 192 ? 128 : 0;
+    const neutralY = rawY >= 64 && rawY <= 192 ? 128 : 0;
     const next: StickCalibrationMap = {
       ...calibration,
-      [side]: { cx: rawX, cy: rawY }
+      [side]: { cx: rawX - neutralX, cy: rawY - neutralY }
     };
     setCalibration(next);
     saveStickCalibration(next);
