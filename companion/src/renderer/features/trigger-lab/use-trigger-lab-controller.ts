@@ -463,19 +463,34 @@ export function useTriggerLabController(
     }
   }
 
+  const [testDurationSeconds, setTestDurationSeconds] = useState(5);
+
   function previewTriggerLab(side: TriggerLabSide) {
     const draft = triggerLabDrafts[side];
+    const totalSeconds = Math.max(1, Math.min(30, testDurationSeconds));
     setTriggerTestLocked(true);
-    void runAction(`trigger-lab-${side}`, () => (
-      window.bridge.previewAdaptiveTriggerEffect({
+    void runAction(`trigger-lab-${side}`, async () => {
+      const deadline = Date.now() + totalSeconds * 1000;
+      let lastSnapshot = await window.bridge.previewAdaptiveTriggerEffect({
         mode: draft.mode,
         target: triggerLabLinked ? 'both' : side,
         startPercent: draft.startPercent,
         wallPercent: draft.wallPercent,
         forcePercent: draft.forcePercent
-      })
-    )).finally(() => {
-      window.setTimeout(() => setTriggerTestLocked(false), TEST_TRIGGER_LOCK_MS);
+      });
+      while (Date.now() + 1200 < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        lastSnapshot = await window.bridge.previewAdaptiveTriggerEffect({
+          mode: draft.mode,
+          target: triggerLabLinked ? 'both' : side,
+          startPercent: draft.startPercent,
+          wallPercent: draft.wallPercent,
+          forcePercent: draft.forcePercent
+        });
+      }
+      return lastSnapshot;
+    }).finally(() => {
+      setTriggerTestLocked(false);
     });
   }
 
@@ -528,6 +543,8 @@ export function useTriggerLabController(
     commitTriggerLabPercent,
     toggleTriggerLabLinked,
     previewTriggerLab,
+    testDurationSeconds,
+    setTestDurationSeconds,
     toggleTriggerLabActive,
     resetAdaptiveTriggers,
     resetTriggerLab,

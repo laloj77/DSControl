@@ -55,6 +55,8 @@ export function TriggerLabCard({
     setTriggerLabPercent,
     commitTriggerLabPercent,
     previewTriggerLab,
+    testDurationSeconds,
+    setTestDurationSeconds,
     resetTriggerLab
   } = lab;
   const draft = triggerLabDrafts[side];
@@ -207,13 +209,41 @@ export function TriggerLabCard({
             />
           </div>
         </div>
-        <div className="trigger-lab-button-row two-up">
-          <button type="button" disabled={previewDisabled} onClick={() => previewTriggerLab(side)}>
-            <Play size={14} /> Preview
-          </button>
-          <button type="button" disabled={labActionDisabled} onClick={resetTriggerLab}>
-            <RefreshCcw size={14} /> Reset
-          </button>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <label className="test-duration-row" style={{ marginTop: 0 }}>
+            <span>Test duration (s)</span>
+            <select
+              className="test-duration-select"
+              value={testDurationSeconds}
+              onChange={(event) => setTestDurationSeconds(Number(event.currentTarget.value))}
+            >
+              {[3, 5, 7, 10, 15].map((sec) => (
+                <option key={sec} value={sec}>{sec} s</option>
+              ))}
+            </select>
+          </label>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button
+              type="button"
+              className={`audio-test-icon-btn ${triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
+              title="Preview"
+              aria-label="Preview"
+              disabled={previewDisabled}
+              onClick={() => previewTriggerLab(side)}
+            >
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
+            </button>
+            <button
+              type="button"
+              className="audio-test-icon-btn"
+              title="Reset"
+              aria-label="Reset"
+              disabled={labActionDisabled}
+              onClick={resetTriggerLab}
+            >
+              <RefreshCcw size={12} />
+            </button>
+          </div>
         </div>
       </div>
     </section>
