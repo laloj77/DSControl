@@ -4,7 +4,6 @@ import {
   IconLink as LinkIcon,
   IconLinkOff as LinkOffIcon,
   IconPencil as Pencil,
-  IconPlayerPlay as Play,
   IconRefresh as RefreshCcw,
   IconTrash as Trash2
 } from '@tabler/icons-react';
@@ -12,7 +11,6 @@ import l2GlyphUrl from '@product-assets/glyphs/ps5-buttons-outline-white/svg/L2.
 import r2GlyphUrl from '@product-assets/glyphs/ps5-buttons-outline-white/svg/R2.svg';
 import type { BridgeSnapshot } from '@shared/types';
 import { InlineSelect as CustomSelect } from '../../components/InlineSelect';
-import { TRIGGER_TEST_MODE_OPTIONS } from '../adaptive-triggers/model';
 import type { TriggerLabSide } from './model';
 import { TriggerLabMeter } from './TriggerLabMeter';
 import type { TriggerLabController } from './use-trigger-lab-controller';
@@ -28,15 +26,12 @@ export interface TriggerLabCardProps {
   readonly pendingAction: string | null;
 }
 
-/** One trigger's lab effect: profile, mode, start/wall/force, preview, and the persistent switch. */
+/** One trigger's lab effect: profile, mode, start/wall/force, and the persistent switch. */
 export function TriggerLabCard({
   side,
   lab,
-  snapshot,
   connected,
   adaptiveTriggersSupported,
-  adaptiveTriggerOutputActive,
-  triggerTestLocked,
   pendingAction
 }: TriggerLabCardProps) {
   const {
@@ -54,9 +49,6 @@ export function TriggerLabCard({
     setTriggerLabMode,
     setTriggerLabPercent,
     commitTriggerLabPercent,
-    previewTriggerLab,
-    testDurationSeconds,
-    setTestDurationSeconds,
     resetTriggerLab
   } = lab;
   const draft = triggerLabDrafts[side];
@@ -68,10 +60,6 @@ export function TriggerLabCard({
     || !adaptiveTriggersSupported
     || pendingAction !== null;
   const activeDisabled = labActionDisabled || (!active && draft.forcePercent <= 0);
-  const previewDisabled = labActionDisabled
-    || triggerTestLocked
-    || adaptiveTriggerOutputActive
-    || Boolean(snapshot.status?.testAdaptiveTriggersBusy);
 
   return (
     <section className="feature-card trigger-lab-card trigger-lab-trigger-card" key={side}>
@@ -209,41 +197,17 @@ export function TriggerLabCard({
             />
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-          <label className="test-duration-row" style={{ marginTop: 0 }}>
-            <span>Test duration (s)</span>
-            <select
-              className="test-duration-select"
-              value={testDurationSeconds}
-              onChange={(event) => setTestDurationSeconds(Number(event.currentTarget.value))}
-            >
-              {[3, 5, 7, 10, 15].map((sec) => (
-                <option key={sec} value={sec}>{sec} s</option>
-              ))}
-            </select>
-          </label>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <button
-              type="button"
-              className={`audio-test-icon-btn ${triggerTestLocked || snapshot.status?.testAdaptiveTriggersBusy ? 'active' : ''}`}
-              title="Preview"
-              aria-label="Preview"
-              disabled={previewDisabled}
-              onClick={() => previewTriggerLab(side)}
-            >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
-            </button>
-            <button
-              type="button"
-              className="audio-test-icon-btn"
-              title="Reset"
-              aria-label="Reset"
-              disabled={labActionDisabled}
-              onClick={resetTriggerLab}
-            >
-              <RefreshCcw size={12} />
-            </button>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
+          <button
+            type="button"
+            className="audio-test-icon-btn"
+            title="Reset"
+            aria-label="Reset"
+            disabled={labActionDisabled}
+            onClick={resetTriggerLab}
+          >
+            <RefreshCcw size={12} />
+          </button>
         </div>
       </div>
     </section>
