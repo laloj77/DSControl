@@ -698,7 +698,7 @@
     "Save New": "Enregistrer comme nouveau",
     "Save New Profile": "Enregistrer comme nouveau profil",
     "Save new trigger profile": "Enregistrer un nouveau profil de gâchette",
-    "Save range": "Enregistrer la portée",
+    "Save range ({{0}}%)": "Enregistrer la portée ({{0}}%)",
     "Save Trigger Profile": "Enregistrer le profil de gâchette",
     "Saved wake network removed.": "Réseau de réveil enregistré supprimé.",
     "Saving network settings": "Enregistrement des paramètres réseau",

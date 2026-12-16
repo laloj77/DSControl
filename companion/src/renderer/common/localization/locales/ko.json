@@ -698,7 +698,7 @@
     "Save New": "새로 저장",
     "Save New Profile": "새 프로필 저장",
     "Save new trigger profile": "새 트리거 프로필 저장",
-    "Save range": "범위 저장",
+    "Save range ({{0}}%)": "범위 저장 ({{0}}%)",
     "Save Trigger Profile": "트리거 프로필 저장",
     "Saved wake network removed.": "저장된 깨우기 네트워크를 삭제했습니다.",
     "Saving network settings": "네트워크 설정 저장 중",

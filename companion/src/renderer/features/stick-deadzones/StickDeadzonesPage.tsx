@@ -175,11 +175,17 @@ export function StickDeadzonesPage({ active, controller, stickInputPreview, lock
                   <button
                     type="button"
                     className={`secondary-btn ${recordingRange?.side === side ? 'active' : ''}`}
-                    style={{ fontSize: '0.72rem', padding: '4px 9px' }}
+                    style={{
+                      fontSize: '0.72rem',
+                      padding: '4px 9px',
+                      ...(recordingRange?.side === side ? { background: 'var(--accent)', color: '#fff', borderColor: 'var(--accent)' } : {})
+                    }}
                     disabled={disabled || !rawAxes}
                     onClick={() => toggleRangeCalibration(side)}
                   >
-                    {recordingRange?.side === side ? 'Save range' : 'Calibrate range'}
+                    {recordingRange?.side === side
+                      ? `Save range (${Math.round(recordingRange.maxNorm * 100)}%)`
+                      : 'Calibrate range'}
                   </button>
                   {isCalibrated && (
                     <button

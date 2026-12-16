@@ -698,7 +698,7 @@
     "Save New": "Guardar nuevo",
     "Save New Profile": "Guardar nuevo perfil",
     "Save new trigger profile": "Guardar nuevo perfil de gatillo",
-    "Save range": "Guardar rango",
+    "Save range ({{0}}%)": "Guardar rango ({{0}}%)",
     "Save Trigger Profile": "Guardar perfil de gatillo",
     "Saved wake network removed.": "Se eliminó la red de activación guardada.",
     "Saving network settings": "Guardando configuración de red",

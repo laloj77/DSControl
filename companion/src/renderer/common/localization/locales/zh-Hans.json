@@ -698,7 +698,7 @@
     "Save New": "另存为新项",
     "Save New Profile": "另存为新配置文件",
     "Save new trigger profile": "保存新的扳机配置文件",
-    "Save range": "保存范围",
+    "Save range ({{0}}%)": "保存范围 ({{0}}%)",
     "Save Trigger Profile": "保存扳机配置文件",
     "Saved wake network removed.": "已移除保存的唤醒网络。",
     "Saving network settings": "正在保存网络设置",
