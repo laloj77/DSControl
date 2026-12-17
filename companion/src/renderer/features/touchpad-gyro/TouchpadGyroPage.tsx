@@ -174,9 +174,9 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
     <section className="page-shell">
       <div className="page-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
         <div>
-          <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600 }}>Touchpad &amp; Giroscopio (IMU)</h2>
+          <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600 }}>Touchpad &amp; Gyroscope (IMU)</h2>
           <p style={{ margin: '2px 0 0', fontSize: '0.82rem', opacity: 0.72 }}>
-            Test en vivo de entrada táctil (2 dedos) y sensores de 6 ejes, más ajustes de sensibilidad.
+            Live test of touch input (2 fingers) and 6-axis sensors, plus sensitivity settings.
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -186,7 +186,7 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
             onClick={() => void startHidMonitor()}
             disabled={!connected && hidStatus !== 'listening'}
           >
-            {hidStatus === 'listening' ? `Leyendo: ${hidName ?? 'HID'}` : 'Probar en vivo (HID)'}
+            {hidStatus === 'listening' ? `Reading: ${hidName ?? 'HID'}` : 'Test live (HID)'}
           </button>
         </div>
       </div>
@@ -195,14 +195,14 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
         {/* Touchpad Card */}
         <div className="settings-card" style={{ padding: 14, borderRadius: 12, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ fontSize: '0.92rem' }}>Panel Táctil (Touchpad)</strong>
+            <strong style={{ fontSize: '0.92rem' }}>Touchpad</strong>
             <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', cursor: 'pointer' }}>
               <input
                 type="checkbox"
                 checked={config.touchpadEnabled}
                 onChange={(e) => updateConfig({ touchpadEnabled: e.target.checked })}
               />
-              Activo
+              Active
             </label>
           </div>
 
@@ -237,18 +237,18 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
               ) : null
             )}
             <span style={{ position: 'absolute', bottom: 6, right: 8, fontSize: '0.72rem', opacity: 0.65 }}>
-              {live.touchpadPressed ? 'Clic presionado' : '1920 × 1080'}
+              {live.touchpadPressed ? 'Click pressed' : '1920 × 1080'}
             </span>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', opacity: 0.8, marginBottom: 10, fontFamily: 'monospace' }}>
-            <span>Dedo 1: {live.touches[0].active ? `${live.touches[0].x}, ${live.touches[0].y}` : '—'}</span>
-            <span>Dedo 2: {live.touches[1].active ? `${live.touches[1].x}, ${live.touches[1].y}` : '—'}</span>
+            <span>Finger 1: {live.touches[0].active ? `${live.touches[0].x}, ${live.touches[0].y}` : '—'}</span>
+            <span>Finger 2: {live.touches[1].active ? `${live.touches[1].x}, ${live.touches[1].y}` : '—'}</span>
           </div>
 
           <label style={{ display: 'block', fontSize: '0.8rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-              <span>Sensibilidad táctil</span>
+              <span>Touchpad sensitivity</span>
               <span>{config.touchpadSensitivity}%</span>
             </div>
             <input
@@ -266,14 +266,14 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
         {/* Gyro / IMU Card */}
         <div className="settings-card" style={{ padding: 14, borderRadius: 12, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.02)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ fontSize: '0.92rem' }}>Giroscopio e IMU (6 ejes)</strong>
+            <strong style={{ fontSize: '0.92rem' }}>Gyroscope &amp; IMU (6-axis)</strong>
             <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', cursor: 'pointer' }}>
               <input
                 type="checkbox"
                 checked={config.gyroEnabled}
                 onChange={(e) => updateConfig({ gyroEnabled: e.target.checked })}
               />
-              Activo
+              Active
             </label>
           </div>
 
@@ -313,7 +313,7 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
 
           <label style={{ display: 'block', fontSize: '0.8rem', marginBottom: 8 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-              <span>Sensibilidad giroscopio</span>
+              <span>Gyroscope sensitivity</span>
               <span>{config.gyroSensitivity}%</span>
             </div>
             <input
@@ -329,7 +329,7 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
 
           <label style={{ display: 'block', fontSize: '0.8rem', marginBottom: 10 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-              <span>Zona muerta</span>
+              <span>Deadzone</span>
               <span>{config.gyroDeadzone}</span>
             </div>
             <input
@@ -349,7 +349,7 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
               className="secondary-button"
               onClick={() => updateConfig({ gyroOffsetX: live.gyroX, gyroOffsetY: live.gyroY, gyroOffsetZ: live.gyroZ })}
             >
-              Calibrar reposo
+              Calibrate rest
             </button>
             <button
               type="button"
@@ -359,7 +359,7 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
                 setConfig({ ...DEFAULT_TOUCHPAD_GYRO_CONFIG });
               }}
             >
-              Restablecer
+              Reset
             </button>
           </div>
         </div>
