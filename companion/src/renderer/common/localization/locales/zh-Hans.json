@@ -938,6 +938,27 @@
     "Xbox": "Xbox",
     "Xbox Series X Mode": "Xbox Series X 模式",
     "Yellow": "黄色",
-    "Your purchase supports the developer of DS5 Bridge.": "你的购买将支持 DS5 Bridge 的开发者。"
+    "Your purchase supports the developer of DS5 Bridge.": "你的购买将支持 DS5 Bridge 的开发者。",
+    "Accel:": "Accel:",
+    "Activo": "Active",
+    "Calibrar reposo": "Calibrate rest",
+    "Clic presionado": "Click pressed",
+    "Dedo 1:": "Finger 1:",
+    "Dedo 2:": "Finger 2:",
+    "Giroscopio e IMU (6 ejes)": "Gyroscope & IMU (6-axis)",
+    "Gyro X:": "Gyro X:",
+    "Gyro Y:": "Gyro Y:",
+    "Gyro Z:": "Gyro Z:",
+    "HID": "HID",
+    "Leyendo: {{0}}": "Reading: {{0}}",
+    "Panel Táctil (Touchpad)": "Touchpad",
+    "Probar en vivo (HID)": "Test live (HID)",
+    "Restablecer": "Reset",
+    "Sensibilidad giroscopio": "Gyroscope sensitivity",
+    "Sensibilidad táctil": "Touchpad sensitivity",
+    "Test en vivo de entrada táctil (2 dedos) y sensores de 6 ejes, más ajustes de sensibilidad.": "Live test of touch input (2 fingers) and 6-axis sensors, plus sensitivity settings.",
+    "Touchpad & Giroscopio (IMU)": "Touchpad & Gyroscope (IMU)",
+    "Touchpad & Gyro": "Touchpad & Gyro",
+    "Zona muerta": "Deadzone"
   }
 }
