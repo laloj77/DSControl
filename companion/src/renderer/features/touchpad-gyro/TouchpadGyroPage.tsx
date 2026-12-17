@@ -93,12 +93,21 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
     prevTwoFingerY: 0,
     prevTwoFingerActive: false,
     leftDown: false,
-    rightDown: false
+    rightDown: false,
+    subX: 0,
+    subY: 0,
+    smoothGx: 0,
+    smoothGy: 0
   });
 
   function updateConfig(patch: Partial<TouchpadGyroConfig>) {
     setConfig((prev) => {
       const next = { ...prev, ...patch };
+      if (patch.touchpadMouseEnabled === true) {
+        next.gyroMouseEnabled = false;
+      } else if (patch.gyroMouseEnabled === true) {
+        next.touchpadMouseEnabled = false;
+      }
       configRef.current = next;
       saveTouchpadGyroConfig(next);
       return next;
@@ -259,14 +268,22 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
         } else if (cfg.gyroEnabled && cfg.gyroMouseEnabled) {
           ms.prevTouchActive = false;
           ms.prevTwoFingerActive = false;
-          const gx = gyroY - cfg.gyroOffsetY;
-          const gy = gyroX - cfg.gyroOffsetX;
-          const dead = cfg.gyroDeadzone * 12;
-          const sens = (cfg.gyroSensitivity / 100) * 0.018;
-          const dx = Math.abs(gx) > dead ? -gx * sens : 0;
-          const dy = Math.abs(gy) > dead ? -gy * sens : 0;
-          if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) {
-            bridge?.mouseMove?.(dx, dy);
+          const rawGx = gyroY - cfg.gyroOffsetY;
+          const rawGy = gyroX - cfg.gyroOffsetX;
+          ms.smoothGx = ms.smoothGx * 0.45 + rawGx * 0.55;
+          ms.smoothGy = ms.smoothGy * 0.45 + rawGy * 0.55;
+          const dead = cfg.gyroDeadzone * 10;
+          const sens = (cfg.gyroSensitivity / 100) * 0.014;
+          const vx = Math.abs(ms.smoothGx) > dead ? -ms.smoothGx * sens : 0;
+          const vy = Math.abs(ms.smoothGy) > dead ? -ms.smoothGy * sens : 0;
+          ms.subX += vx;
+          ms.subY += vy;
+          const ix = Math.trunc(ms.subX);
+          const iy = Math.trunc(ms.subY);
+          if (ix !== 0 || iy !== 0) {
+            ms.subX -= ix;
+            ms.subY -= iy;
+            bridge?.mouseMove?.(ix, iy);
           }
           if (crossPressed !== ms.leftDown) {
             ms.leftDown = crossPressed;
