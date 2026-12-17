@@ -178,12 +178,37 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
   }
 
 
-  const calibratedGyroX = live.gyroX - config.gyroOffsetX;
-  const calibratedGyroY = live.gyroY - config.gyroOffsetY;
-  const calibratedGyroZ = live.gyroZ - config.gyroOffsetZ;
+  const gyroOn = config.gyroEnabled;
+  const touchOn = config.touchpadEnabled;
+  const calibratedGyroX = gyroOn ? live.gyroX - config.gyroOffsetX : 0;
+  const calibratedGyroY = gyroOn ? live.gyroY - config.gyroOffsetY : 0;
+  const calibratedGyroZ = gyroOn ? live.gyroZ - config.gyroOffsetZ : 0;
 
-  const tiltLeftPercent = Math.max(8, Math.min(92, 50 + (live.accelX / 8192) * 42));
-  const tiltTopPercent = Math.max(8, Math.min(92, 50 + (live.accelZ / 8192) * 42));
+  // Accelerometer reads about 8192 per 1 g. At 100 % sensitivity the bubble
+  // reaches the edge at ~30° of tilt (0.5 g); sensitivity scales that, and the
+  // deadzone ignores small tilts around rest.
+  const tiltScale = (config.gyroSensitivity / 100) / 4096;
+  let tiltX = gyroOn ? live.accelX * tiltScale : 0;
+  let tiltY = gyroOn ? live.accelZ * tiltScale : 0;
+  const tiltMagnitude = Math.hypot(tiltX, tiltY);
+  const deadzone = config.gyroDeadzone / 100;
+  if (tiltMagnitude <= deadzone) {
+    tiltX = 0;
+    tiltY = 0;
+  } else if (tiltMagnitude > 1) {
+    tiltX /= tiltMagnitude;
+    tiltY /= tiltMagnitude;
+  }
+  const tiltLeftPercent = 50 + tiltX * 42;
+  const tiltTopPercent = 50 + tiltY * 42;
+
+  // Keep finger dots inside the pad outline: the sides taper inward lower down.
+  function touchPosition(x: number, y: number) {
+    const yPct = Math.min(94, Math.max(6, (y / 1080) * 100));
+    const inset = 4 + (yPct / 100) * 8;
+    const xNorm = Math.min(1, Math.max(0, x / 1920));
+    return { left: inset + xNorm * (100 - inset * 2), top: yPct };
+  }
 
   const touchpadSensFill = ((config.touchpadSensitivity - 50) / 150) * 100;
   const gyroSensFill = ((config.gyroSensitivity - 50) / 150) * 100;
@@ -252,8 +277,8 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
                 </clipPath>
               </defs>
               {/* Light bar strips beside the pad, like the DualSense */}
-              <path d="M-2 14 L6 78" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" opacity={live.touchpadPressed ? 1 : 0.55} />
-              <path d="M202 14 L194 78" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" opacity={live.touchpadPressed ? 1 : 0.55} />
+              <path d="M-2 14 L6 78" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" opacity={!touchOn ? 0.15 : live.touchpadPressed ? 1 : 0.55} />
+              <path d="M202 14 L194 78" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" opacity={!touchOn ? 0.15 : live.touchpadPressed ? 1 : 0.55} />
               <g clipPath="url(#dsTouchpadClip)">
                 <rect x="0" y="0" width="200" height="104" fill="var(--bg-elevated, rgba(0,0,0,0.3))" />
                 <rect x="0" y="0" width="200" height="104" fill="url(#dsTouchpadFill)" />
@@ -264,27 +289,24 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
               <path
                 d="M10 2 H190 Q198 2 197.5 10 L189 82 Q186 98 168 101 Q100 106 32 101 Q14 98 11 82 L2.5 10 Q2 2 10 2 Z"
                 fill="none"
-                stroke={live.touchpadPressed ? 'var(--accent)' : 'var(--border, rgba(255,255,255,0.18))'}
-                strokeWidth={live.touchpadPressed ? 1.6 : 0.9}
+                stroke={touchOn && live.touchpadPressed ? 'var(--accent)' : 'var(--border, rgba(255,255,255,0.18))'}
+                strokeWidth={touchOn && live.touchpadPressed ? 1.6 : 0.9}
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                clipPath: 'polygon(1% 2%, 99% 2%, 94.5% 79%, 84% 97%, 50% 100%, 16% 97%, 5.5% 79%)',
-                pointerEvents: 'none'
-              }}
-            >
-              {live.touches.map((touch, idx) =>
-                touch.active ? (
+            <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: touchOn ? 1 : 0.35 }}>
+              {touchOn && live.touches.map((touch, idx) => {
+                if (!touch.active) {
+                  return null;
+                }
+                const pos = touchPosition(touch.x, touch.y);
+                return (
                   <div
                     key={idx}
                     style={{
                       position: 'absolute',
-                      left: `${Math.min(100, Math.max(0, (touch.x / 1920) * 100))}%`,
-                      top: `${Math.min(100, Math.max(0, (touch.y / 1080) * 100))}%`,
+                      left: `${pos.left}%`,
+                      top: `${pos.top}%`,
                       width: 18,
                       height: 18,
                       borderRadius: '50%',
@@ -295,17 +317,17 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
                       transition: 'left 30ms linear, top 30ms linear'
                     }}
                   />
-                ) : null
-              )}
+                );
+              })}
             </div>
-            <span style={{ position: 'absolute', bottom: '9%', left: 0, right: 0, textAlign: 'center', fontSize: '0.72rem', color: live.touchpadPressed ? 'var(--accent)' : 'var(--text-muted)', pointerEvents: 'none' }}>
-              {live.touchpadPressed ? 'Click pressed' : '1920 × 1080'}
+            <span style={{ position: 'absolute', bottom: '9%', left: 0, right: 0, textAlign: 'center', fontSize: '0.72rem', color: touchOn && live.touchpadPressed ? 'var(--accent)' : 'var(--text-muted)', pointerEvents: 'none' }}>
+              {!touchOn ? 'Off' : live.touchpadPressed ? 'Click pressed' : '1920 × 1080'}
             </span>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
-            <span>Finger 1: {live.touches[0].active ? `${live.touches[0].x}, ${live.touches[0].y}` : '—'}</span>
-            <span>Finger 2: {live.touches[1].active ? `${live.touches[1].x}, ${live.touches[1].y}` : '—'}</span>
+            <span>Finger 1: {touchOn && live.touches[0].active ? `${live.touches[0].x}, ${live.touches[0].y}` : '—'}</span>
+            <span>Finger 2: {touchOn && live.touches[1].active ? `${live.touches[1].x}, ${live.touches[1].y}` : '—'}</span>
           </div>
 
           <div className={`audio-compact-slider ${!config.touchpadEnabled ? 'disabled' : ''}`} style={{ width: '100%' }}>
@@ -362,7 +384,7 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
               <div>Gyro X: {calibratedGyroX}</div>
               <div>Gyro Y: {calibratedGyroY}</div>
               <div>Gyro Z: {calibratedGyroZ}</div>
-              <div style={{ color: 'var(--text-muted)' }}>Accel: {live.accelX}, {live.accelY}, {live.accelZ}</div>
+              <div style={{ color: 'var(--text-muted)' }}>Accel: {gyroOn ? `${live.accelX}, ${live.accelY}, ${live.accelZ}` : '0, 0, 0'}</div>
             </div>
           </div>
 
