@@ -29,13 +29,11 @@ function playWebAudioFallback(): void {
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
 
-    // Classic ~1.5s descending "power-down" chime (like old mobile phones)
+    // ~0.95s warm descending "low battery" chime (G4 -> E4 -> C4)
     const steps: Array<{ freq: number; start: number; dur: number; vol: number }> = [
-      { freq: 783.99, start: 0.0, dur: 0.24, vol: 0.35 }, // G5
-      { freq: 659.25, start: 0.24, dur: 0.24, vol: 0.32 }, // E5
-      { freq: 523.25, start: 0.48, dur: 0.26, vol: 0.30 }, // C5
-      { freq: 392.00, start: 0.74, dur: 0.30, vol: 0.26 }, // G4
-      { freq: 261.63, start: 1.04, dur: 0.46, vol: 0.24 }, // C4 (fade out)
+      { freq: 392.00, start: 0.0, dur: 0.24, vol: 0.48 }, // G4
+      { freq: 329.63, start: 0.26, dur: 0.24, vol: 0.45 }, // E4
+      { freq: 261.63, start: 0.52, dur: 0.40, vol: 0.42 }, // C4 (fade out)
     ];
 
     for (const step of steps) {
@@ -54,22 +52,12 @@ function playWebAudioFallback(): void {
 
     window.setTimeout(() => {
       void ctx.close();
-    }, 1700);
+    }, 1100);
   } catch {
     // Ignore audio playback errors.
   }
 }
 
 export function playLowBatteryAlertSound(): void {
-  try {
-    if (typeof window !== 'undefined' && window.bridge?.testSpeaker) {
-      void window.bridge.testSpeaker().catch(() => {
-        playWebAudioFallback();
-      });
-      return;
-    }
-  } catch {
-    // Fall back to Web Audio below.
-  }
   playWebAudioFallback();
 }

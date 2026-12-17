@@ -13,6 +13,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Diseño y subida de la carcasa 3D (`3D_Print_case/DSControl_Slim_Case.stl`, material recomendado: **PLA**).
 - [x] Compilación y verificación del firmware `.uf2` para Pico 2 W (`firmware/DSControl_Firm.uf2`).
 - [x] Compilación y prueba de conexión con la Raspberry Pi Pico 2 W.
+- [x] Documentación de builds sin firmar, checksums SHA-256 y política de firma de código con **SignPath.io** en `README.md`.
 - [ ] Ajustes de branding USB/identidad del dispositivo en firmware (si aplica).
 
 ---
@@ -26,7 +27,7 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Clonado y rebranding base de la app companion a **DSControl** (nombre, tipografía, logo, textos y limpieza de banners).
 - [ ] Ajustes finales de paleta/estilos propios.
 - [x] Cambiar iconos y color de los botones encendido/apagado.
-- [ ] Reordenar Ajustes, vista general, mando, entrada y herramientas.
+- [x] Reordenar Ajustes, vista general, mando, entrada y herramientas.
 - [x] Ajustes: en *Ayuda e información*, quitar Discord, dejar versión de la app y botón de GitHub hacia la web del proyecto.
 - [x] Ajustes: unificar *General*, *Apariencia* y *Notificaciones* en 2 columnas compactas sin scroll, mover *Firmware* a *Conexión y alimentación*, quitar cabeceras/descripciones redundantes y dejar icono de Ajustes + botón *Atrás*.
 - [x] Dispositivos: reemplazar menú de 3 puntos por iconos directos de *Renombrar* y *Eliminar*, y simplificar navegación a *Mando*.
@@ -51,17 +52,17 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 
 ## Bloque 3: Características Principales y Nuevas Funcionalidades
 
-- [ ] **Conexión y latencia:** puente Bluetooth HID ↔ USB (1000 Hz / 1 ms).
-- [ ] **Audio completo:** altavoz del mando, jack de auriculares 3.5 mm y micrófono.
-- [ ] **Háptica HD y vibración:** soporte completo y *Audio Haptics*.
-- [ ] **Gatillos adaptativos:** control de fuerza y efectos L2/R2.
+- [x] **Conexión y latencia:** puente Bluetooth HID ↔ USB (1000 Hz / 1 ms).
+- [x] **Audio completo:** altavoz del mando, jack de auriculares 3.5 mm y micrófono.
+- [x] **Háptica HD y vibración:** soporte completo y *Audio Haptics*.
+- [x] **Gatillos adaptativos:** control de fuerza y efectos L2/R2.
 - [ ] **Touchpad y giroscopio:** soporte completo de entrada táctil e IMU (6 ejes).
 - [x] **Modos de compatibilidad (Personas):** DualSense, DualSense Edge, DualShock 4 y Xbox.
 - [ ] **Wake-on-LAN:** despertar el PC desde el mando.
 - [ ] **Acceso rápido (barra superior):** cambiar icono de campana por icono de acceso rápido; quitar cabecera *Notificaciones* e incluir *Estado del Mando*, *Batería baja*, *Silenciar micrófono* (verde/rojo), *Silenciar altavoz* (verde/rojo), *Poner el mando en reposo* y *Color de luz del dispositivo* (selector cuadrado).
 - [x] **Dashboard editable:** renombrar *Vista general* a **Dashboard** y hacerlo editable (añadir, eliminar y reordenar módulos de opciones/ajustes).
 - [x] **Indicador de batería en la barra LED:** cambio automático de color según el porcentaje de batería (verde 100–50 %, amarillo 49–20 %, rojo < 20 %).
-- [x] **Alerta sonora de batería baja:** sonido por el altavoz del mando al bajar del 15 %.
+- [x] **Alerta sonora de batería baja:** sonido corto y grave por el altavoz al bajar del 15 %, con reproducción inmediata al activar y botón **Test**.
 - [x] **Calibración y centrado manual de joysticks:** calibración de centro `(0,0)` y rango máximo (hasta 150 %) por stick.
 - [x] **Cambio rápido de perfil desde la bandeja del sistema (Tray):** menú contextual para cambiar entre *DualSense* y *Xbox 360*.
 - [x] **Presets de armas en Laboratorio de Gatillos:** desplegable con guardado automático por arma y restablecimiento individual.
