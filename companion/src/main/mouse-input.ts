@@ -1,6 +1,6 @@
-import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 
-let helperProcess: ChildProcessWithoutNullStreams | null = null;
+let helperProcess: ChildProcess | null = null;
 
 const PS_SCRIPT = `
 Add-Type -TypeDefinition @"
@@ -29,7 +29,7 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
 }
 `.trim();
 
-function ensureHelper(): ChildProcessWithoutNullStreams | null {
+function ensureHelper(): ChildProcess | null {
   if (process.platform !== 'win32') {
     return null;
   }
@@ -60,13 +60,13 @@ export function sendMouseMove(dx: number, dy: number): void {
     return;
   }
   const proc = ensureHelper();
-  proc?.stdin.write(`M ${ix} ${iy}\n`);
+  proc?.stdin?.write(`M ${ix} ${iy}\n`);
 }
 
 export function sendMouseButton(button: 'left' | 'right', down: boolean): void {
   const proc = ensureHelper();
   const code = button === 'left' ? 'L' : 'R';
-  proc?.stdin.write(`${code} ${down ? 1 : 0}\n`);
+  proc?.stdin?.write(`${code} ${down ? 1 : 0}\n`);
 }
 
 export function sendMouseWheel(delta: number): void {
@@ -75,7 +75,7 @@ export function sendMouseWheel(delta: number): void {
     return;
   }
   const proc = ensureHelper();
-  proc?.stdin.write(`W ${id}\n`);
+  proc?.stdin?.write(`W ${id}\n`);
 }
 
 export function disposeMouseInput(): void {

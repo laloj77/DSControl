@@ -1,4 +1,5 @@
 import { app, BrowserWindow, Menu, Notification, Tray, dialog, ipcMain, nativeImage, powerMonitor, safeStorage, screen, session, shell } from 'electron';
+import { spawnSync } from 'node:child_process';
 import { disposeMouseInput, sendMouseButton, sendMouseMove, sendMouseWheel } from './mouse-input';
 import fs from 'node:fs';
 import path from 'node:path';
