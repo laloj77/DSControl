@@ -273,7 +273,7 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
           ms.smoothGx = ms.smoothGx * 0.45 + rawGx * 0.55;
           ms.smoothGy = ms.smoothGy * 0.45 + rawGy * 0.55;
           const dead = cfg.gyroDeadzone * 10;
-          const sens = (cfg.gyroSensitivity / 100) * 0.014;
+          const sens = ((cfg.gyroSensitivity * 0.7) / 100) * 0.014;
           const vx = Math.abs(ms.smoothGx) > dead ? -ms.smoothGx * sens : 0;
           const vy = Math.abs(ms.smoothGy) > dead ? -ms.smoothGy * sens : 0;
           ms.subX += vx;
@@ -324,7 +324,7 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
   // Accelerometer reads about 8192 per 1 g. At 100 % sensitivity the bubble
   // reaches the edge at ~30° of tilt (0.5 g); sensitivity scales that, and the
   // deadzone ignores small tilts around rest.
-  const tiltScale = (config.gyroSensitivity / 100) / 4096;
+  const tiltScale = ((config.gyroSensitivity * 0.7) / 100) / 4096;
   let tiltX = gyroOn ? live.accelX * tiltScale : 0;
   let tiltY = gyroOn ? live.accelZ * tiltScale : 0;
   const tiltMagnitude = Math.hypot(tiltX, tiltY);
@@ -348,7 +348,7 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
   }
 
   const touchpadSensFill = ((config.touchpadSensitivity - 50) / 150) * 100;
-  const gyroSensFill = ((config.gyroSensitivity - 50) / 150) * 100;
+  const gyroSensFill = Math.min(100, Math.max(0, config.gyroSensitivity));
   const gyroDeadzoneFill = (config.gyroDeadzone / 20) * 100;
 
   return (
@@ -543,8 +543,8 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
               <input
                 aria-label="Gyroscope sensitivity"
                 type="range"
-                min={50}
-                max={200}
+                min={0}
+                max={100}
                 step={5}
                 disabled={!config.gyroEnabled}
                 value={config.gyroSensitivity}

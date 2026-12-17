@@ -39,7 +39,9 @@ export function loadTouchpadGyroConfig(): TouchpadGyroConfig {
       touchpadSensitivity: typeof parsed.touchpadSensitivity === 'number' ? parsed.touchpadSensitivity : DEFAULT_TOUCHPAD_GYRO_CONFIG.touchpadSensitivity,
       gyroEnabled: typeof parsed.gyroEnabled === 'boolean' ? parsed.gyroEnabled : DEFAULT_TOUCHPAD_GYRO_CONFIG.gyroEnabled,
       gyroMouseEnabled: typeof parsed.gyroMouseEnabled === 'boolean' ? parsed.gyroMouseEnabled : DEFAULT_TOUCHPAD_GYRO_CONFIG.gyroMouseEnabled,
-      gyroSensitivity: typeof parsed.gyroSensitivity === 'number' ? parsed.gyroSensitivity : DEFAULT_TOUCHPAD_GYRO_CONFIG.gyroSensitivity,
+      gyroSensitivity: typeof parsed.gyroSensitivity === 'number'
+        ? Math.min(100, Math.max(0, parsed.gyroSensitivity))
+        : DEFAULT_TOUCHPAD_GYRO_CONFIG.gyroSensitivity,
       gyroDeadzone: typeof parsed.gyroDeadzone === 'number' ? parsed.gyroDeadzone : DEFAULT_TOUCHPAD_GYRO_CONFIG.gyroDeadzone,
       gyroOffsetX: typeof parsed.gyroOffsetX === 'number' ? parsed.gyroOffsetX : 0,
       gyroOffsetY: typeof parsed.gyroOffsetY === 'number' ? parsed.gyroOffsetY : 0,
