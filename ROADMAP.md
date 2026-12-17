@@ -65,3 +65,4 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] **Calibración y centrado manual de joysticks:** calibración de centro `(0,0)` y rango máximo (hasta 150 %) por stick.
 - [x] **Cambio rápido de perfil desde la bandeja del sistema (Tray):** menú contextual para cambiar entre *DualSense* y *Xbox 360*.
 - [x] **Presets de armas en Laboratorio de Gatillos:** desplegable con guardado automático por arma y restablecimiento individual.
+- [ ] **Depurar el código de la app:** limpieza de código muerto, refactorización y optimización general.
