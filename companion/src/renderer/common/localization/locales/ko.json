@@ -957,6 +957,10 @@
     "No DualSense found": "DualSense를 찾을 수 없음",
     "HID unavailable": "HID 사용 불가",
     "Gyroscope and accelerometer tilt preview": "자이로스코프 및 가속도계 기울기 미리보기",
-    "HID active": "HID 활성"
+    "HID active": "HID 활성",
+    "Touchpad mouse mode": "터치패드 마우스 모드",
+    "Combo: PS + Touchpad click": "조합: PS + 터치패드 클릭",
+    "Gyroscope mouse mode": "자이로스코프 마우스 모드",
+    "Combo: PS + 2 fingers + Touchpad click · X: Left · O: Right": "조합: PS + 두 손가락 + 클릭 · X: 좌클릭 · O: 우클릭"
   }
 }

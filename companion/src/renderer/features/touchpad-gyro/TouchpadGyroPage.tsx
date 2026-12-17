@@ -79,14 +79,27 @@ function decodeTouchPoint(data: DataView, offset: number): TouchPointState {
 
 export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
   const [config, setConfig] = useState<TouchpadGyroConfig>(() => loadTouchpadGyroConfig());
+  const configRef = useRef<TouchpadGyroConfig>(config);
+  configRef.current = config;
   const [live, setLive] = useState<LiveMotionTouchState>(INITIAL_LIVE_STATE);
   const [hidStatus, setHidStatus] = useState<'idle' | 'listening' | 'unsupported' | 'error'>('idle');
   const [hidName, setHidName] = useState<string | null>(null);
   const deviceRef = useRef<HidDeviceLike | null>(null);
+  const mouseStateRef = useRef({
+    comboHeld: false,
+    prevTouchActive: false,
+    prevTouchX: 0,
+    prevTouchY: 0,
+    prevTwoFingerY: 0,
+    prevTwoFingerActive: false,
+    leftDown: false,
+    rightDown: false
+  });
 
   function updateConfig(patch: Partial<TouchpadGyroConfig>) {
     setConfig((prev) => {
       const next = { ...prev, ...patch };
+      configRef.current = next;
       saveTouchpadGyroConfig(next);
       return next;
     });
@@ -158,16 +171,123 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
         if (view.byteLength < 40) {
           return;
         }
+        const psPressed = (view.getUint8(9) & 0x01) !== 0;
+        const touchpadPressed = (view.getUint8(9) & 0x02) !== 0;
+        const crossPressed = (view.getUint8(7) & 0x20) !== 0;
+        const circlePressed = (view.getUint8(7) & 0x40) !== 0;
+        const t0 = decodeTouchPoint(view, 32);
+        const t1 = decodeTouchPoint(view, 36);
+        const gyroX = view.getInt16(15, true);
+        const gyroY = view.getInt16(17, true);
+        const gyroZ = view.getInt16(19, true);
+        const accelX = view.getInt16(21, true);
+        const accelY = view.getInt16(23, true);
+        const accelZ = view.getInt16(25, true);
+
         setLive({
-          touchpadPressed: (view.getUint8(9) & 0x02) !== 0,
-          touches: [decodeTouchPoint(view, 32), decodeTouchPoint(view, 36)],
-          gyroX: view.getInt16(15, true),
-          gyroY: view.getInt16(17, true),
-          gyroZ: view.getInt16(19, true),
-          accelX: view.getInt16(21, true),
-          accelY: view.getInt16(23, true),
-          accelZ: view.getInt16(25, true)
+          touchpadPressed,
+          touches: [t0, t1],
+          gyroX,
+          gyroY,
+          gyroZ,
+          accelX,
+          accelY,
+          accelZ
         });
+
+        const ms = mouseStateRef.current;
+        const twoFingers = t0.active && t1.active;
+        const comboDown = psPressed && touchpadPressed;
+        if (comboDown && !ms.comboHeld) {
+          ms.comboHeld = true;
+          if (twoFingers) {
+            updateConfig({ gyroMouseEnabled: !configRef.current.gyroMouseEnabled });
+          } else {
+            updateConfig({ touchpadMouseEnabled: !configRef.current.touchpadMouseEnabled });
+          }
+        } else if (!comboDown) {
+          ms.comboHeld = false;
+        }
+
+        const cfg = configRef.current;
+        const bridge = window.bridge as unknown as {
+          mouseMove?: (dx: number, dy: number) => void;
+          mouseButton?: (button: 'left' | 'right', down: boolean) => void;
+          mouseWheel?: (delta: number) => void;
+        } | undefined;
+
+        if (cfg.touchpadEnabled && cfg.touchpadMouseEnabled && !psPressed) {
+          if (twoFingers) {
+            const avgY = (t0.y + t1.y) / 2;
+            if (ms.prevTwoFingerActive) {
+              const dy = avgY - ms.prevTwoFingerY;
+              if (Math.abs(dy) >= 2) {
+                bridge?.mouseWheel?.(-dy * 2.5);
+              }
+            }
+            ms.prevTwoFingerActive = true;
+            ms.prevTwoFingerY = avgY;
+            ms.prevTouchActive = false;
+          } else if (t0.active) {
+            ms.prevTwoFingerActive = false;
+            if (ms.prevTouchActive) {
+              const sens = (cfg.touchpadSensitivity / 100) * 0.85;
+              const dx = (t0.x - ms.prevTouchX) * sens;
+              const dy = (t0.y - ms.prevTouchY) * sens;
+              if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) {
+                bridge?.mouseMove?.(dx, dy);
+              }
+            }
+            ms.prevTouchActive = true;
+            ms.prevTouchX = t0.x;
+            ms.prevTouchY = t0.y;
+          } else {
+            ms.prevTouchActive = false;
+            ms.prevTwoFingerActive = false;
+          }
+
+          const wantLeft = touchpadPressed && !twoFingers;
+          const wantRight = touchpadPressed && twoFingers;
+          if (wantLeft !== ms.leftDown) {
+            ms.leftDown = wantLeft;
+            bridge?.mouseButton?.('left', wantLeft);
+          }
+          if (wantRight !== ms.rightDown) {
+            ms.rightDown = wantRight;
+            bridge?.mouseButton?.('right', wantRight);
+          }
+        } else if (cfg.gyroEnabled && cfg.gyroMouseEnabled) {
+          ms.prevTouchActive = false;
+          ms.prevTwoFingerActive = false;
+          const gx = gyroY - cfg.gyroOffsetY;
+          const gy = gyroX - cfg.gyroOffsetX;
+          const dead = cfg.gyroDeadzone * 12;
+          const sens = (cfg.gyroSensitivity / 100) * 0.018;
+          const dx = Math.abs(gx) > dead ? -gx * sens : 0;
+          const dy = Math.abs(gy) > dead ? -gy * sens : 0;
+          if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) {
+            bridge?.mouseMove?.(dx, dy);
+          }
+          if (crossPressed !== ms.leftDown) {
+            ms.leftDown = crossPressed;
+            bridge?.mouseButton?.('left', crossPressed);
+          }
+          if (circlePressed !== ms.rightDown) {
+            ms.rightDown = circlePressed;
+            bridge?.mouseButton?.('right', circlePressed);
+          }
+        } else {
+          ms.prevTouchActive = false;
+          ms.prevTwoFingerActive = false;
+          if (ms.leftDown) {
+            ms.leftDown = false;
+            bridge?.mouseButton?.('left', false);
+          }
+          if (ms.rightDown) {
+            ms.rightDown = false;
+            bridge?.mouseButton?.('right', false);
+          }
+        }
       };
 
       listenerRef.current = onInputReport;
@@ -350,6 +470,14 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
               />
             </div>
           </div>
+
+          <ToggleRow
+            label="Touchpad mouse mode"
+            description="Combo: PS + Touchpad click"
+            checked={config.touchpadMouseEnabled}
+            disabled={!config.touchpadEnabled}
+            onToggle={() => updateConfig({ touchpadMouseEnabled: !config.touchpadMouseEnabled })}
+          />
         </div>
 
         {/* Gyroscope & IMU Column */}
@@ -428,6 +556,14 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
               />
             </div>
           </div>
+
+          <ToggleRow
+            label="Gyroscope mouse mode"
+            description="Combo: PS + 2 fingers + Touchpad click · X: Left · O: Right"
+            checked={config.gyroMouseEnabled}
+            disabled={!config.gyroEnabled}
+            onToggle={() => updateConfig({ gyroMouseEnabled: !config.gyroMouseEnabled })}
+          />
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
             <button

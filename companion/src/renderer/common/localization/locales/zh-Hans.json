@@ -957,6 +957,10 @@
     "No DualSense found": "未找到 DualSense",
     "HID unavailable": "HID 不可用",
     "Gyroscope and accelerometer tilt preview": "陀螺仪和加速度计倾斜预览",
-    "HID active": "HID 已启用"
+    "HID active": "HID 已启用",
+    "Touchpad mouse mode": "触控板鼠标模式",
+    "Combo: PS + Touchpad click": "组合键：PS + 按下触控板",
+    "Gyroscope mouse mode": "陀螺仪鼠标模式",
+    "Combo: PS + 2 fingers + Touchpad click · X: Left · O: Right": "组合键：PS + 双指 + 按下触控板 · X: 左键 · O: 右键"
   }
 }

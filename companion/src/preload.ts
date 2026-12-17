@@ -246,6 +246,9 @@ const api = {
   testNotification: (): Promise<BridgeSnapshot> => ipcRenderer.invoke('bridge:testNotification'),
   testHaptics: (): Promise<BridgeSnapshot> => ipcRenderer.invoke('bridge:testHaptics'),
   testSpeaker: (): Promise<BridgeSnapshot> => ipcRenderer.invoke('bridge:testSpeaker'),
+  mouseMove: (dx: number, dy: number): void => ipcRenderer.send('mouse:move', dx, dy),
+  mouseButton: (button: 'left' | 'right', down: boolean): void => ipcRenderer.send('mouse:button', button, down),
+  mouseWheel: (delta: number): void => ipcRenderer.send('mouse:wheel', delta),
   testClassicRumble: (): Promise<BridgeSnapshot> => ipcRenderer.invoke('bridge:testClassicRumble'),
   testAdaptiveTriggers: (mode?: TriggerTestMode, target?: TriggerTestTarget): Promise<BridgeSnapshot> => (
     ipcRenderer.invoke('bridge:testAdaptiveTriggers', mode, target)

@@ -1,5 +1,5 @@
 import { app, BrowserWindow, Menu, Notification, Tray, dialog, ipcMain, nativeImage, powerMonitor, safeStorage, screen, session, shell } from 'electron';
-import { spawnSync } from 'node:child_process';
+import { disposeMouseInput, sendMouseButton, sendMouseMove, sendMouseWheel } from './mouse-input';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -1323,6 +1323,9 @@ function registerIpc(service: BridgeService): void {
   });
   ipcMain.handle('window:isMaximized', () => Boolean(mainWindow?.isMaximized()));
   ipcMain.handle('window:hide', () => closeMainWindow(mainWindow));
+  ipcMain.on('mouse:move', (_event, dx: number, dy: number) => sendMouseMove(dx, dy));
+  ipcMain.on('mouse:button', (_event, button: 'left' | 'right', down: boolean) => sendMouseButton(button, down));
+  ipcMain.on('mouse:wheel', (_event, delta: number) => sendMouseWheel(delta));
   ipcMain.handle('window:openExternal', (_event, url: string) => {
     if (!isAllowedExternalUrl(url)) {
       return;

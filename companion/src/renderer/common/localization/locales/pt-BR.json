@@ -957,6 +957,10 @@
     "No DualSense found": "Nenhum DualSense encontrado",
     "HID unavailable": "HID indisponível",
     "Gyroscope and accelerometer tilt preview": "Prévia de inclinação do giroscópio e acelerômetro",
-    "HID active": "HID ativo"
+    "HID active": "HID ativo",
+    "Touchpad mouse mode": "Modo mouse no touchpad",
+    "Combo: PS + Touchpad click": "Combinação: PS + clique no touchpad",
+    "Gyroscope mouse mode": "Modo mouse no giroscópio",
+    "Combo: PS + 2 fingers + Touchpad click · X: Left · O: Right": "Combinação: PS + 2 dedos + clique · X: Esq. · O: Dir."
   }
 }
