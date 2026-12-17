@@ -945,8 +945,6 @@
     "Gyro Z:": "Giroscópio Z:",
     "HID": "HID",
     "Touchpad & Gyro": "Touchpad e Giroscópio",
-    "Touchpad & Gyroscope (IMU)": "Touchpad e Giroscópio (IMU)",
-    "Live test of touch input (2 fingers) and 6-axis sensors, plus sensitivity settings.": "Teste ao vivo da entrada tátil (2 dedos) e sensores de 6 eixos, com ajustes de sensibilidade.",
     "Reading: {{0}}": "Lendo: {{0}}",
     "Test live (HID)": "Testar ao vivo (HID)",
     "Touchpad": "Touchpad",
@@ -957,6 +955,9 @@
     "Gyroscope & IMU (6-axis)": "Giroscópio e IMU (6 eixos)",
     "Gyroscope sensitivity": "Sensibilidade do giroscópio",
     "Deadzone": "Zona morta",
-    "Calibrate rest": "Calibrar repouso"
+    "Calibrate rest": "Calibrar repouso",
+    "No DualSense found": "Nenhum DualSense encontrado",
+    "HID unavailable": "HID indisponível",
+    "Gyroscope and accelerometer tilt preview": "Prévia de inclinação do giroscópio e acelerômetro"
   }
 }

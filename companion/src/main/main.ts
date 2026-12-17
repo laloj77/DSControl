@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Menu, Notification, Tray, dialog, ipcMain, nativeImage, powerMonitor, safeStorage, screen, shell } from 'electron';
+import { app, BrowserWindow, Menu, Notification, Tray, dialog, ipcMain, nativeImage, powerMonitor, safeStorage, screen, session, shell } from 'electron';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1409,6 +1409,26 @@ function registerIpc(service: BridgeService): void {
   });
 }
 
+const SONY_VENDOR_ID = 0x054c;
+
+// Electron denies WebHID unless the app grants it. The Touchpad & Gyro page
+// reads the controller's (or bridge DualSense persona's) input reports, so
+// allow Sony HID devices and pick the first one without a chooser dialog.
+function configureControllerWebHid(): void {
+  const ses = session.defaultSession;
+  // Without a handler Electron allows permission checks; keep that for the
+  // rest (mic monitor, audio output selection) and make HID explicit.
+  ses.setPermissionCheckHandler(() => true);
+  ses.setDevicePermissionHandler((details) => (
+    details.deviceType === 'hid' && (details.device as { vendorId?: number }).vendorId === SONY_VENDOR_ID
+  ));
+  ses.on('select-hid-device', (event, details, callback) => {
+    event.preventDefault();
+    const device = details.deviceList.find((entry) => entry.vendorId === SONY_VENDOR_ID);
+    callback(device?.deviceId ?? '');
+  });
+}
+
 app.whenReady().then(async () => {
   if (!hasSingleInstanceLock) {
     return;
@@ -1417,6 +1437,7 @@ app.whenReady().then(async () => {
   app.setName(APP_NAME);
   ensureWindowsNotificationShortcut();
   Menu.setApplicationMenu(null);
+  configureControllerWebHid();
   const settingsStore = new SettingsStore(app.getPath('userData'));
   appSettingsStore = settingsStore;
   applyLaunchAtStartup(settingsStore.get().launchAtStartupEnabled);

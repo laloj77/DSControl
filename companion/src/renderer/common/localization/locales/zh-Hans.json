@@ -945,8 +945,6 @@
     "Gyro Z:": "陀螺仪 Z：",
     "HID": "HID",
     "Touchpad & Gyro": "触控板与陀螺仪",
-    "Touchpad & Gyroscope (IMU)": "触控板与陀螺仪 (IMU)",
-    "Live test of touch input (2 fingers) and 6-axis sensors, plus sensitivity settings.": "实时测试双指触控输入和六轴传感器，以及灵敏度设置。",
     "Reading: {{0}}": "读取中：{{0}}",
     "Test live (HID)": "实时测试 (HID)",
     "Touchpad": "触控板",
@@ -957,6 +955,9 @@
     "Gyroscope & IMU (6-axis)": "陀螺仪与 IMU (6轴)",
     "Gyroscope sensitivity": "陀螺仪灵敏度",
     "Deadzone": "死区",
-    "Calibrate rest": "静止校准"
+    "Calibrate rest": "静止校准",
+    "No DualSense found": "未找到 DualSense",
+    "HID unavailable": "HID 不可用",
+    "Gyroscope and accelerometer tilt preview": "陀螺仪和加速度计倾斜预览"
   }
 }

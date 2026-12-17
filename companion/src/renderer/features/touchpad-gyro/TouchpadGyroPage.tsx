@@ -77,7 +77,7 @@ function decodeTouchPoint(data: DataView, offset: number): TouchPointState {
   };
 }
 
-export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
+export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
   const [config, setConfig] = useState<TouchpadGyroConfig>(() => loadTouchpadGyroConfig());
   const [live, setLive] = useState<LiveMotionTouchState>(INITIAL_LIVE_STATE);
   const [hidStatus, setHidStatus] = useState<'idle' | 'listening' | 'unsupported' | 'error'>('idle');
@@ -93,35 +93,53 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
   }
 
   useEffect(() => {
-    if (!active && deviceRef.current) {
-      const dev = deviceRef.current;
-      deviceRef.current = null;
-      void dev.close().catch(() => {});
-      setHidStatus('idle');
+    if (!active) {
+      stopHidMonitor();
+      return;
     }
+    void startHidMonitor(false);
+    return () => stopHidMonitor();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 
-  async function startHidMonitor() {
+  const listenerRef = useRef<((event: { data: DataView; reportId?: number }) => void) | null>(null);
+
+  function stopHidMonitor() {
+    const dev = deviceRef.current;
+    deviceRef.current = null;
+    if (dev && listenerRef.current) {
+      dev.removeEventListener('inputreport', listenerRef.current);
+    }
+    listenerRef.current = null;
+    if (dev) {
+      void dev.close().catch(() => {});
+    }
+    setHidStatus('idle');
+  }
+
+  function isGamepadInterface(dev: HidDeviceLike): boolean {
+    const collections = (dev as unknown as { collections?: Array<{ usagePage: number; usage: number }> }).collections ?? [];
+    return collections.length === 0 || collections.some((c) => c.usagePage === 0x01 && c.usage === 0x05);
+  }
+
+  async function startHidMonitor(userInitiated: boolean) {
     const nav = navigator as NavigatorWithHid;
     if (!nav.hid) {
       setHidStatus('unsupported');
       return;
     }
+    if (deviceRef.current) {
+      return;
+    }
 
     try {
-      let devices = await nav.hid.getDevices();
-      if (devices.length === 0) {
-        devices = await nav.hid.requestDevice({
-          filters: [
-            { vendorId: 0x054c, productId: 0x0ce6 },
-            { vendorId: 0x054c, productId: 0x0df2 },
-            { vendorId: 0x054c, productId: 0x09cc },
-            { vendorId: 0x054c, productId: 0x05c4 }
-          ]
-        });
+      let devices = (await nav.hid.getDevices()).filter(isGamepadInterface);
+      if (devices.length === 0 && userInitiated) {
+        devices = (await nav.hid.requestDevice({ filters: [{ vendorId: 0x054c }] })).filter(isGamepadInterface);
       }
       const dev = devices[0];
       if (!dev) {
+        setHidStatus(userInitiated ? 'error' : 'idle');
         return;
       }
       if (!dev.opened) {
@@ -131,37 +149,34 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
       setHidName(dev.productName ?? 'DualSense');
       setHidStatus('listening');
 
-      const onInputReport = (event: { data: DataView }) => {
+      const onInputReport = (event: { data: DataView; reportId?: number }) => {
+        // DualSense USB input report 0x01 (WebHID strips the ID byte).
+        if (event.reportId !== undefined && event.reportId !== 0x01) {
+          return;
+        }
         const view = event.data;
         if (view.byteLength < 40) {
           return;
         }
-        const touchpadPressed = (view.getUint8(9) & 0x02) !== 0;
-        const gyroX = view.getInt16(15, true);
-        const gyroY = view.getInt16(17, true);
-        const gyroZ = view.getInt16(19, true);
-        const accelX = view.getInt16(21, true);
-        const accelY = view.getInt16(23, true);
-        const accelZ = view.getInt16(25, true);
-        const t0 = decodeTouchPoint(view, 32);
-        const t1 = decodeTouchPoint(view, 36);
         setLive({
-          touchpadPressed,
-          touches: [t0, t1],
-          gyroX,
-          gyroY,
-          gyroZ,
-          accelX,
-          accelY,
-          accelZ
+          touchpadPressed: (view.getUint8(9) & 0x02) !== 0,
+          touches: [decodeTouchPoint(view, 32), decodeTouchPoint(view, 36)],
+          gyroX: view.getInt16(15, true),
+          gyroY: view.getInt16(17, true),
+          gyroZ: view.getInt16(19, true),
+          accelX: view.getInt16(21, true),
+          accelY: view.getInt16(23, true),
+          accelZ: view.getInt16(25, true)
         });
       };
 
+      listenerRef.current = onInputReport;
       dev.addEventListener('inputreport', onInputReport);
     } catch {
       setHidStatus('error');
     }
   }
+
 
   const calibratedGyroX = live.gyroX - config.gyroOffsetX;
   const calibratedGyroY = live.gyroY - config.gyroOffsetY;
@@ -198,10 +213,16 @@ export function TouchpadGyroPage({ active, connected }: TouchpadGyroPageProps) {
               type="button"
               className="secondary-btn"
               style={{ fontSize: '0.72rem', padding: '4px 9px', flexShrink: 0 }}
-              disabled={!connected && hidStatus !== 'listening'}
-              onClick={() => void startHidMonitor()}
+              disabled={hidStatus === 'listening'}
+              onClick={() => void startHidMonitor(true)}
             >
-              {hidStatus === 'listening' ? `Reading: ${hidName ?? 'HID'}` : 'Test live (HID)'}
+              {hidStatus === 'listening'
+                ? `Reading: ${hidName ?? 'HID'}`
+                : hidStatus === 'error'
+                  ? 'No DualSense found'
+                  : hidStatus === 'unsupported'
+                    ? 'HID unavailable'
+                    : 'Test live (HID)'}
             </button>
           </div>
 
