@@ -2,6 +2,18 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.6.0] - 2026-12-17
+
+### Added
+- **Touchpad & Gyro (IMU 6-axis)**: new *Touchpad & Gyro* section under *Input* with live WebHID test for 2-finger touch input (DualSense-shaped pad with side light strips) and 6-axis gyroscope/accelerometer tilt preview.
+- **Touchpad Mouse Mode**: control the Windows cursor with 1 finger, left/right click (1/2 fingers), and 2-finger vertical scroll; toggleable from the UI or with `PS + Touchpad click`.
+- **Gyroscope Mouse Mode**: control the Windows cursor by tilting the controller (`Cross` = left click, `Circle` = right click), with subpixel accumulation, EMA smoothing, rest calibration, deadzone, and `0–100%` sensitivity (mapped to 70% max real sensitivity); toggleable from the UI or with `PS + 2 fingers + Touchpad click`.
+- **Persistent Settings**: touchpad/gyro mouse modes, sensitivity, deadzone, and rest calibration are saved in `localStorage`.
+
+### Changed
+- **Low Battery Alert**: replaced the long speaker test tone with a shorter, deeper 3-note descending chime (`G4 → E4 → C4`) at higher volume, with immediate playback on toggle and a *Test* button.
+- **Notifications**: removed *companion* from the Windows notification `DisplayName` and shortcut description so notifications show **DSControl**.
+
 ## [v0.5.8] - 2026-12-16
 
 ### Added
