@@ -364,7 +364,7 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, width: '100%' }}>
             <div
               className="deadzone-stick-field"
               role="img"
