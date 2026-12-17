@@ -958,6 +958,7 @@
     "Calibrate rest": "静止校准",
     "No DualSense found": "未找到 DualSense",
     "HID unavailable": "HID 不可用",
-    "Gyroscope and accelerometer tilt preview": "陀螺仪和加速度计倾斜预览"
+    "Gyroscope and accelerometer tilt preview": "陀螺仪和加速度计倾斜预览",
+    "HID active": "HID 已启用"
   }
 }

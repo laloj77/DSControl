@@ -237,12 +237,13 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
             <button
               type="button"
               className="secondary-btn"
-              style={{ fontSize: '0.72rem', padding: '4px 9px', flexShrink: 0 }}
+              title={hidName ?? undefined}
+              style={{ fontSize: '0.8rem', padding: '5px 11px', flexShrink: 0 }}
               disabled={hidStatus === 'listening'}
               onClick={() => void startHidMonitor(true)}
             >
               {hidStatus === 'listening'
-                ? `Reading: ${hidName ?? 'HID'}`
+                ? 'HID active'
                 : hidStatus === 'error'
                   ? 'No DualSense found'
                   : hidStatus === 'unsupported'
@@ -320,20 +321,20 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
                 );
               })}
             </div>
-            <span style={{ position: 'absolute', bottom: '9%', left: 0, right: 0, textAlign: 'center', fontSize: '0.72rem', color: touchOn && live.touchpadPressed ? 'var(--accent)' : 'var(--text-muted)', pointerEvents: 'none' }}>
+            <span style={{ position: 'absolute', bottom: '9%', left: 0, right: 0, textAlign: 'center', fontSize: '0.8rem', color: touchOn && live.touchpadPressed ? 'var(--accent)' : 'var(--text-muted)', pointerEvents: 'none' }}>
               {!touchOn ? 'Off' : live.touchpadPressed ? 'Click pressed' : '1920 × 1080'}
             </span>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
             <span>Finger 1: {touchOn && live.touches[0].active ? `${live.touches[0].x}, ${live.touches[0].y}` : '—'}</span>
             <span>Finger 2: {touchOn && live.touches[1].active ? `${live.touches[1].x}, ${live.touches[1].y}` : '—'}</span>
           </div>
 
           <div className={`audio-compact-slider ${!config.touchpadEnabled ? 'disabled' : ''}`} style={{ width: '100%' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', marginBottom: 4 }}>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Touchpad sensitivity</span>
-              <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{config.touchpadSensitivity}%</strong>
+              <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>Touchpad sensitivity</span>
+              <strong style={{ fontSize: '0.92rem', color: 'var(--text-primary)' }}>{config.touchpadSensitivity}%</strong>
             </div>
             <div className="range-control">
               <input
@@ -380,7 +381,7 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
               />
             </div>
 
-            <div className="deadzone-preview-copy" style={{ fontFamily: 'monospace', fontSize: '0.75rem', lineHeight: 1.55 }}>
+            <div className="deadzone-preview-copy" style={{ fontFamily: 'monospace', fontSize: '0.85rem', lineHeight: 1.6 }}>
               <div>Gyro X: {calibratedGyroX}</div>
               <div>Gyro Y: {calibratedGyroY}</div>
               <div>Gyro Z: {calibratedGyroZ}</div>
@@ -390,8 +391,8 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
 
           <div className={`audio-compact-slider ${!config.gyroEnabled ? 'disabled' : ''}`} style={{ width: '100%' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', marginBottom: 4 }}>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Gyroscope sensitivity</span>
-              <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{config.gyroSensitivity}%</strong>
+              <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>Gyroscope sensitivity</span>
+              <strong style={{ fontSize: '0.92rem', color: 'var(--text-primary)' }}>{config.gyroSensitivity}%</strong>
             </div>
             <div className="range-control">
               <input
@@ -410,8 +411,8 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
 
           <div className={`audio-compact-slider ${!config.gyroEnabled ? 'disabled' : ''}`} style={{ width: '100%' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', marginBottom: 4 }}>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Deadzone</span>
-              <strong style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>{config.gyroDeadzone}%</strong>
+              <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>Deadzone</span>
+              <strong style={{ fontSize: '0.92rem', color: 'var(--text-primary)' }}>{config.gyroDeadzone}%</strong>
             </div>
             <div className="range-control">
               <input
@@ -432,7 +433,7 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
             <button
               type="button"
               className="secondary-btn"
-              style={{ fontSize: '0.72rem', padding: '4px 9px' }}
+              style={{ fontSize: '0.8rem', padding: '5px 11px' }}
               onClick={() => updateConfig({ gyroOffsetX: live.gyroX, gyroOffsetY: live.gyroY, gyroOffsetZ: live.gyroZ })}
             >
               Calibrate rest

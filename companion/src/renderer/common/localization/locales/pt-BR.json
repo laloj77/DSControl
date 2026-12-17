@@ -958,6 +958,7 @@
     "Calibrate rest": "Calibrar repouso",
     "No DualSense found": "Nenhum DualSense encontrado",
     "HID unavailable": "HID indisponível",
-    "Gyroscope and accelerometer tilt preview": "Prévia de inclinação do giroscópio e acelerômetro"
+    "Gyroscope and accelerometer tilt preview": "Prévia de inclinação do giroscópio e acelerômetro",
+    "HID active": "HID ativo"
   }
 }

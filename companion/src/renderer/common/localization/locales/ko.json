@@ -958,6 +958,7 @@
     "Calibrate rest": "정지 상태 보정",
     "No DualSense found": "DualSense를 찾을 수 없음",
     "HID unavailable": "HID 사용 불가",
-    "Gyroscope and accelerometer tilt preview": "자이로스코프 및 가속도계 기울기 미리보기"
+    "Gyroscope and accelerometer tilt preview": "자이로스코프 및 가속도계 기울기 미리보기",
+    "HID active": "HID 활성"
   }
 }
