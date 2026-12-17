@@ -75,4 +75,4 @@ To verify that your download has not been tampered with, you can check its **SHA
 
 ## License
 
-This project is based on **DS5 Bridge** and is licensed under **AGPL-3.0-only**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.
+This project is licensed under **AGPL-3.0-only**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.
