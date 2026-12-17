@@ -418,7 +418,7 @@
     "Headphones Enabled": "Headphones Enabled",
     "headphones haptics triggers light bar lightbar": "headphones haptics triggers light bar lightbar",
     "Help & About": "Help & About",
-    "HID": "HID",
+    "HID active": "HID active",
     "HID Path": "HID Path",
     "HID unavailable": "HID unavailable",
     "Hide to tray": "Hide to tray",
@@ -656,7 +656,6 @@
     "Raspberry Pi Pico Bridge": "Raspberry Pi Pico Bridge",
     "Re-enter password to test or save": "Re-enter password to test or save",
     "Re-enter the saved Wi-Fi password to test or save changes.": "Re-enter the saved Wi-Fi password to test or save changes.",
-    "Reading: {{0}}": "Reading: {{0}}",
     "Ready": "Ready",
     "Ready for a controller wake request": "Ready for a controller wake request",
     "Reapply the saved color after games clear it": "Reapply the saved color after games clear it",
@@ -958,7 +957,6 @@
     "Xbox": "Xbox",
     "Xbox Series X Mode": "Xbox Series X Mode",
     "Yellow": "Yellow",
-    "Your purchase supports the developer of DS5 Bridge.": "Your purchase supports the developer of DS5 Bridge.",
-    "HID active": "HID active"
+    "Your purchase supports the developer of DS5 Bridge.": "Your purchase supports the developer of DS5 Bridge."
   }
 }
