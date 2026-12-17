@@ -71,6 +71,13 @@ To verify that your download has not been tampered with, you can check its **SHA
 | `DSControl-Portable-0.5.8.exe` | `931cc2c3337c54fe6b016fb06faa65ad69ce44be205ccc5f04899826ca543839` |
 | `DSControl_Firm.uf2` | `700a4cd2edf54abc378e463c19cb29a34d5b52194a1de1ce7b50c770af186513` |
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **Committers and reviewers:** [laloj77](https://github.com/laloj77)
+- **Approvers:** [laloj77](https://github.com/laloj77)
+
 ---
 
 ## License
