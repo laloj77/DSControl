@@ -57,6 +57,22 @@ A custom slim 3D-printable enclosure for the Raspberry Pi Pico 2 W is included i
 
 ---
 
+## Security, Unsigned Builds & Verification
+
+DSControl is an open-source project distributed **without a paid Windows code-signing certificate**. Because of this, Windows Defender SmartScreen may display an *"Unknown publisher"* warning when running the installer or portable executable for the first time (click **More info → Run anyway** if you trust the build).
+
+To verify that your download has not been tampered with, you can check its **SHA-256** hash in PowerShell (`Get-FileHash <filename> -Algorithm SHA256`) against the official release checksums below, or inspect/build directly from the [source code](https://github.com/laloj77/DSControl) and [GitHub Releases](https://github.com/laloj77/DSControl/releases):
+
+### Latest Release Checksums (`v0.5.8`)
+
+| File | SHA-256 |
+| --- | --- |
+| `DSControl-Setup-0.5.8.exe` | `872385e34586e567eb2fea37757dc04da86fe7ee5a2c1321a98316cdba458e07` |
+| `DSControl-Portable-0.5.8.exe` | `931cc2c3337c54fe6b016fb06faa65ad69ce44be205ccc5f04899826ca543839` |
+| `DSControl_Firm.uf2` | `700a4cd2edf54abc378e463c19cb29a34d5b52194a1de1ce7b50c770af186513` |
+
+---
+
 ## License
 
 This project is based on **DS5 Bridge** and is licensed under **AGPL-3.0-only**. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.
