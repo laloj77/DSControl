@@ -226,32 +226,79 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
             </button>
           </div>
 
-          <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              aspectRatio: '16 / 9',
-              borderRadius: 10,
-              border: live.touchpadPressed ? '2px solid var(--accent)' : '1px solid var(--border)',
-              background: 'var(--bg-elevated, rgba(0, 0, 0, 0.24))',
-              overflow: 'hidden'
-            }}
-          >
-            {live.touches.map((touch, idx) =>
-              touch.active ? (
-                <div
-                  key={idx}
-                  className="deadzone-position-dot output"
-                  style={{
-                    left: `${Math.min(100, Math.max(0, (touch.x / 1920) * 100))}%`,
-                    top: `${Math.min(100, Math.max(0, (touch.y / 1080) * 100))}%`,
-                    width: 14,
-                    height: 14
-                  }}
-                />
-              ) : null
-            )}
-            <span style={{ position: 'absolute', bottom: 6, right: 8, fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+          <div style={{ position: 'relative', width: '100%', aspectRatio: '200 / 104' }}>
+            <svg
+              viewBox="0 0 200 104"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label="Touchpad"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible' }}
+            >
+              <defs>
+                <linearGradient id="dsTouchpadFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgba(255,255,255,0.10)" />
+                  <stop offset="55%" stopColor="rgba(255,255,255,0.04)" />
+                  <stop offset="100%" stopColor="rgba(0,0,0,0.22)" />
+                </linearGradient>
+                <radialGradient id="dsTouchpadSheen" cx="50%" cy="0%" r="75%">
+                  <stop offset="0%" stopColor="rgba(255,255,255,0.14)" />
+                  <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+                </radialGradient>
+                <pattern id="dsTouchpadDots" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="0.35" fill="rgba(255,255,255,0.07)" />
+                </pattern>
+                <clipPath id="dsTouchpadClip">
+                  <path d="M10 2 H190 Q198 2 197.5 10 L189 82 Q186 98 168 101 Q100 106 32 101 Q14 98 11 82 L2.5 10 Q2 2 10 2 Z" />
+                </clipPath>
+              </defs>
+              {/* Light bar strips beside the pad, like the DualSense */}
+              <path d="M-2 14 L6 78" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" opacity={live.touchpadPressed ? 1 : 0.55} />
+              <path d="M202 14 L194 78" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" opacity={live.touchpadPressed ? 1 : 0.55} />
+              <g clipPath="url(#dsTouchpadClip)">
+                <rect x="0" y="0" width="200" height="104" fill="var(--bg-elevated, rgba(0,0,0,0.3))" />
+                <rect x="0" y="0" width="200" height="104" fill="url(#dsTouchpadFill)" />
+                <rect x="0" y="0" width="200" height="104" fill="url(#dsTouchpadDots)" />
+                <rect x="0" y="0" width="200" height="60" fill="url(#dsTouchpadSheen)" />
+                <line x1="100" y1="6" x2="100" y2="98" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5" strokeDasharray="2 3" />
+              </g>
+              <path
+                d="M10 2 H190 Q198 2 197.5 10 L189 82 Q186 98 168 101 Q100 106 32 101 Q14 98 11 82 L2.5 10 Q2 2 10 2 Z"
+                fill="none"
+                stroke={live.touchpadPressed ? 'var(--accent)' : 'var(--border, rgba(255,255,255,0.18))'}
+                strokeWidth={live.touchpadPressed ? 1.6 : 0.9}
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                clipPath: 'polygon(1% 2%, 99% 2%, 94.5% 79%, 84% 97%, 50% 100%, 16% 97%, 5.5% 79%)',
+                pointerEvents: 'none'
+              }}
+            >
+              {live.touches.map((touch, idx) =>
+                touch.active ? (
+                  <div
+                    key={idx}
+                    style={{
+                      position: 'absolute',
+                      left: `${Math.min(100, Math.max(0, (touch.x / 1920) * 100))}%`,
+                      top: `${Math.min(100, Math.max(0, (touch.y / 1080) * 100))}%`,
+                      width: 18,
+                      height: 18,
+                      borderRadius: '50%',
+                      transform: 'translate(-50%, -50%)',
+                      background: 'radial-gradient(circle, var(--accent) 0%, var(--accent) 38%, transparent 72%)',
+                      boxShadow: '0 0 14px var(--accent)',
+                      opacity: idx === 0 ? 1 : 0.75,
+                      transition: 'left 30ms linear, top 30ms linear'
+                    }}
+                  />
+                ) : null
+              )}
+            </div>
+            <span style={{ position: 'absolute', bottom: '9%', left: 0, right: 0, textAlign: 'center', fontSize: '0.72rem', color: live.touchpadPressed ? 'var(--accent)' : 'var(--text-muted)', pointerEvents: 'none' }}>
               {live.touchpadPressed ? 'Click pressed' : '1920 × 1080'}
             </span>
           </div>
