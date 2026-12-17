@@ -381,7 +381,7 @@ export function TouchpadGyroPage({ active }: TouchpadGyroPageProps) {
               />
             </div>
 
-            <div className="deadzone-preview-copy" style={{ fontFamily: 'monospace', fontSize: '0.85rem', lineHeight: 1.6 }}>
+            <div className="deadzone-preview-copy" style={{ fontFamily: 'monospace', fontSize: '0.85rem', lineHeight: 1.6, width: 175, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
               <div>Gyro X: {calibratedGyroX}</div>
               <div>Gyro Y: {calibratedGyroY}</div>
               <div>Gyro Z: {calibratedGyroZ}</div>
