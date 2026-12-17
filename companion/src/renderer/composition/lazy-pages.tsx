@@ -4,6 +4,7 @@ import type { ChordsPageProps } from '../features/chords/ChordsPage';
 import type { DevicesPageProps } from '../features/devices/DevicesPage';
 import type { SettingsPage } from '../features/settings/SettingsPage';
 import type { StickDeadzonesPageProps } from '../features/stick-deadzones/StickDeadzonesPage';
+import type { TouchpadGyroPageProps } from '../features/touchpad-gyro/TouchpadGyroPage';
 import type { SystemPageProps } from '../features/system-controls/SystemPage';
 import { lazyPage, pageShell } from './lazy-page';
 
@@ -19,6 +20,10 @@ export const LazyDevicesPage = lazyPage<DevicesPageProps>(
 export const LazyStickDeadzonesPage = lazyPage<StickDeadzonesPageProps>(
   () => import('../features/stick-deadzones/StickDeadzonesPage').then((module) => module.StickDeadzonesPage),
   pageShell('deadzones-page', 'control-panel-deadzones')
+);
+export const LazyTouchpadGyroPage = lazyPage<TouchpadGyroPageProps>(
+  () => import('../features/touchpad-gyro/TouchpadGyroPage').then((module) => module.TouchpadGyroPage),
+  pageShell('touchpad-gyro-page', 'control-panel-touchpad-gyro')
 );
 export const LazyButtonRemappingPage = lazyPage<ButtonRemappingPageProps>(
   () => import('../features/button-remapping/ButtonRemappingPage').then((module) => module.ButtonRemappingPage),

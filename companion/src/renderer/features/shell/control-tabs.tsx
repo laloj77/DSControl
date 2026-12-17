@@ -30,6 +30,7 @@ export type ControlTab =
   | 'lighting'
   | 'shortcuts'
   | 'deadzones'
+  | 'touchpad-gyro'
   | 'remapping'
   | 'chords'
   | 'system'
@@ -62,6 +63,7 @@ export const CONTROL_TAB_DEFINITIONS = {
   lighting: { id: 'lighting', label: 'LEDs', Icon: IconSunHigh },
   shortcuts: { id: 'shortcuts', label: 'Shortcuts', Icon: IconKeyboard },
   deadzones: { id: 'deadzones', label: 'Joystick Settings', Icon: IconViewfinder },
+  'touchpad-gyro': { id: 'touchpad-gyro', label: 'Touchpad & Gyro', Icon: IconDeviceGamepad2 },
   remapping: { id: 'remapping', label: 'Button Remapping', Icon: IconDeviceGamepad3 },
   chords: { id: 'chords', label: 'Chords', Icon: IconReplace },
   system: { id: 'system', label: 'System', Icon: IconCpu },
@@ -106,6 +108,7 @@ export const CONTROL_TAB_GROUPS: readonly ControlTabGroupDefinition[] = [
     Icon: IconReplace,
     tabs: [
       CONTROL_TAB_DEFINITIONS.deadzones,
+      CONTROL_TAB_DEFINITIONS['touchpad-gyro'],
       CONTROL_TAB_DEFINITIONS.remapping,
       CONTROL_TAB_DEFINITIONS.chords,
       CONTROL_TAB_DEFINITIONS['audio-haptics'],

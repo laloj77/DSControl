@@ -23,6 +23,7 @@ import {
   LazyDevicesPage,
   LazySettingsPage,
   LazyStickDeadzonesPage,
+  LazyTouchpadGyroPage,
   LazySystemPage
 } from './composition/lazy-pages';
 import { MainAppShell } from './features/shell/MainAppShell';
@@ -387,6 +388,13 @@ export function App() {
               controller={stickDeadzones}
               stickInputPreview={snapshot.stickInputPreview}
               locked={!controllerControlsAvailable || pendingAction !== null}
+            />
+          </DeferredPage>
+
+          <DeferredPage active={activeControlTab === 'touchpad-gyro'}>
+            <LazyTouchpadGyroPage
+              active={activeControlTab === 'touchpad-gyro'}
+              connected={connected}
             />
           </DeferredPage>
 
