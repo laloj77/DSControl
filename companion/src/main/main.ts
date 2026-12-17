@@ -720,7 +720,7 @@ function updateWindowsAppIconRegistry(iconPath: string): void {
 $ErrorActionPreference = 'Stop'
 $registryPath = "HKCU:\\Software\\Classes\\AppUserModelId\\${WINDOWS_APP_USER_MODEL_ID}"
 New-Item -Path $registryPath -Force | Out-Null
-New-ItemProperty -Path $registryPath -Name 'DisplayName' -Value ${powerShellString(`${APP_NAME} companion`)} -PropertyType String -Force | Out-Null
+New-ItemProperty -Path $registryPath -Name 'DisplayName' -Value ${powerShellString(APP_NAME)} -PropertyType String -Force | Out-Null
 New-ItemProperty -Path $registryPath -Name 'IconUri' -Value ${powerShellString(iconPath)} -PropertyType String -Force | Out-Null
 `;
   spawnSync('powershell.exe', [
@@ -751,7 +751,7 @@ function ensureWindowsNotificationShortcut(): void {
       target: process.execPath,
       args: process.defaultApp ? `"${appPath}"` : '',
       cwd: process.defaultApp ? appPath : path.dirname(process.execPath),
-      description: `${APP_NAME} companion`,
+      description: APP_NAME,
       icon: appResourcePath(APP_ICON_ICO),
       iconIndex: 0
     };
