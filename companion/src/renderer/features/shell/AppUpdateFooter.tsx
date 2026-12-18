@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { IconBrandGithub, IconDownload, IconRefresh, IconX } from '@tabler/icons-react';
+import { IconBrandGithub, IconCoffee, IconDownload, IconRefresh, IconX } from '@tabler/icons-react';
 
 interface UpdateInfo {
   readonly currentVersion: string;
@@ -55,6 +55,20 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
   return (
     <>
       <div className="app-update-footer" data-l10n="off">
+        <button
+          type="button"
+          className="app-update-icon-button"
+          aria-label="Buy me a coffee"
+          title="Regálame un café"
+          onClick={() => {
+            const coffeeUrl = '';
+            if (coffeeUrl) {
+              void window.bridge.openExternal(coffeeUrl);
+            }
+          }}
+        >
+          <IconCoffee size={14} stroke={2} />
+        </button>
         <button
           type="button"
           className="app-update-icon-button"
