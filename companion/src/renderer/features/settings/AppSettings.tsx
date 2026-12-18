@@ -8,7 +8,6 @@ import { createLanguageOptionAriaLabel, renderLanguageOption } from './LanguageS
 import { loadLowBatterySoundEnabled, playLowBatteryAlertSound, saveLowBatterySoundEnabled } from './low-battery-sound';
 import { ToggleRow } from './SettingsToggleRow';
 import { renderThemeOption } from './ThemeOption';
-import { renderThemeOption } from './ThemeOption';
 import { SearchableSetting, SettingsGroupLabel, type SettingsCategoryProps } from './SettingsCategoryContentSupport';
 
 export const SETTINGS_UI_SCALE_OPTIONS: Array<[string, UiScalePercent]> = UI_SCALE_PERCENTS.map((value) => [`${value}%`, value]);
