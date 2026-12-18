@@ -28,7 +28,7 @@ import {
 } from './composition/lazy-pages';
 import { MainAppShell } from './features/shell/MainAppShell';
 import { ShellBridgeSelector } from './features/shell/ShellBridgeSelector';
-import { ShellNotifications, type ShellNotificationFocusTarget } from './features/shell/ShellNotifications';
+import type { ShellNotificationFocusTarget } from './features/shell/ShellNotifications';
 import { ShellSidebarDevice } from './features/shell/ShellSidebarDevice';
 import { ShellSidebarHeader } from './features/shell/ShellSidebarHeader';
 import { ShellSupportBadge } from './features/shell/ShellSupportBadge';
@@ -345,18 +345,7 @@ export function App() {
       onHide={() => void window.bridge.hideWindow()}
       closeButtonQuits={snapshot.settings.closeButtonQuits}
       windowBarCenter={null}
-      windowBarTools={(
-        <>
-          <ShellNotifications
-            rootRef={notifications.rootRef}
-            notifications={notifications.model}
-            onToggle={notifications.toggle}
-            onToggleController={notifications.toggleControllerNotifications}
-            onToggleLowBattery={notifications.toggleLowBatteryNotifications}
-            onTest={notifications.testNotification}
-          />
-        </>
-      )}
+      windowBarTools={null}
       sidebarDevice={sidebarDeviceNode}
       pages={(
         <>

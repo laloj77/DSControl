@@ -59,7 +59,6 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] **Modo ratón con Touchpad y Giroscopio:** control del cursor en Windows desde la sección *Touchpad & Gyro* (combinaciones `PS + Touchpad` y `PS + 2 dedos + Touchpad`, scroll con 2 dedos, calibración y sensibilidad).
 - [x] **Modos de compatibilidad (Personas):** DualSense, DualSense Edge, DualShock 4 y Xbox.
 - [x] **Wake-on-LAN:** despertar el PC desde el mando.
-- [ ] **Acceso rápido (barra superior):** cambiar icono de campana por icono de acceso rápido; quitar cabecera *Notificaciones* e incluir *Estado del Mando*, *Batería baja*, *Silenciar micrófono* (verde/rojo), *Silenciar altavoz* (verde/rojo), *Poner el mando en reposo* y *Color de luz del dispositivo* (selector cuadrado).
 - [x] **Dashboard editable:** renombrar *Vista general* a **Dashboard** y hacerlo editable (añadir, eliminar y reordenar módulos de opciones/ajustes).
 - [x] **Indicador de batería en la barra LED:** cambio automático de color según el porcentaje de batería (verde 100–50 %, amarillo 49–20 %, rojo < 20 %).
 - [x] **Alerta sonora de batería baja:** sonido corto y grave por el altavoz al bajar del 15 %, con reproducción inmediata al activar y botón **Test**.
