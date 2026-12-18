@@ -8,6 +8,10 @@ export { DEFAULT_UI_THEME_PRESET, isUiThemePreset };
 
 const THEME_LABELS: Record<UiThemePreset, string> = {
   dark: 'Dark',
+  'cosmic-dark': 'Cosmic Dark',
+  'midnight-blue': 'Midnight Blue',
+  graphite: 'Graphite',
+  'obsidian-gold': 'Obsidian Gold',
   light: 'Light',
   'bubble-gum': 'Bubble Gum',
   pomegranate: 'Pomegranate',
@@ -33,6 +37,10 @@ export const UI_THEME_PREVIEW_SWATCHES: readonly UiThemePreviewSwatch[] = [
 
 export const UI_THEME_KOFI_BADGES: Record<UiThemePreset, string> = {
   dark: kofiBadgeDarkUrl,
+  'cosmic-dark': kofiBadgeDarkUrl,
+  'midnight-blue': kofiBadgeBlueUrl,
+  graphite: kofiBadgeDarkUrl,
+  'obsidian-gold': kofiBadgeDarkUrl,
   light: kofiBadgeBeigeUrl,
   'bubble-gum': kofiBadgeBlueUrl,
   pomegranate: kofiBadgeRedUrl,

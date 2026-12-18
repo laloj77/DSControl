@@ -22,6 +22,86 @@
   --palette-on-accent: #ffffff;
 }
 
+/* Cosmic Dark */
+:root[data-theme="cosmic-dark"],
+.shell[data-theme="cosmic-dark"],
+.theme-option[data-theme-preview="cosmic-dark"] {
+  --palette-canvas: #0c0c10;
+  --palette-sidebar: #09090d;
+  --palette-surface: #14141b;
+  --palette-raised: #1a1a24;
+  --palette-control: #171720;
+  --palette-hover: #222230;
+  --palette-text: #f4f4f8;
+  --palette-secondary: #d7d7e2;
+  --palette-muted: #9898ad;
+  --palette-border: #242430;
+  --palette-control-border: #353545;
+  --palette-accent: #e11d6a;
+  --palette-accent-fill: #c8185d;
+  --palette-on-accent: #ffffff;
+}
+
+/* Midnight Blue */
+:root[data-theme="midnight-blue"],
+.shell[data-theme="midnight-blue"],
+.theme-option[data-theme-preview="midnight-blue"] {
+  --palette-canvas: #070b12;
+  --palette-sidebar: #050910;
+  --palette-surface: #0d1624;
+  --palette-raised: #111d2f;
+  --palette-control: #0c1522;
+  --palette-hover: #17263b;
+  --palette-text: #f7f9ff;
+  --palette-secondary: #c9d6e8;
+  --palette-muted: #8ea4bf;
+  --palette-border: #1c2836;
+  --palette-control-border: #2c3a4c;
+  --palette-accent: #3d9bff;
+  --palette-accent-fill: #1f6bd6;
+  --palette-on-accent: #ffffff;
+}
+
+/* Graphite */
+:root[data-theme="graphite"],
+.shell[data-theme="graphite"],
+.theme-option[data-theme-preview="graphite"] {
+  --palette-canvas: #111214;
+  --palette-sidebar: #0d0e10;
+  --palette-surface: #191b1f;
+  --palette-raised: #202328;
+  --palette-control: #1b1d21;
+  --palette-hover: #262930;
+  --palette-text: #f2f3f5;
+  --palette-secondary: #d4d7dd;
+  --palette-muted: #9499a3;
+  --palette-border: #2a2d32;
+  --palette-control-border: #3c4047;
+  --palette-accent: #10b981;
+  --palette-accent-fill: #059669;
+  --palette-on-accent: #ffffff;
+}
+
+/* Obsidian Gold (metallic gold) */
+:root[data-theme="obsidian-gold"],
+.shell[data-theme="obsidian-gold"],
+.theme-option[data-theme-preview="obsidian-gold"] {
+  --palette-canvas: #080809;
+  --palette-sidebar: #050506;
+  --palette-surface: #11100c;
+  --palette-raised: #17150f;
+  --palette-control: #14120d;
+  --palette-hover: #211d13;
+  --palette-text: #f8f3e6;
+  --palette-secondary: #ece3cc;
+  --palette-muted: #b8a26e;
+  --palette-border: #342b18;
+  --palette-control-border: #4a3d22;
+  --palette-accent: #d4af37;
+  --palette-accent-fill: #b89124;
+  --palette-on-accent: #0a0906;
+}
+
 /* Light */
 :root[data-theme="light"],
 .shell[data-theme="light"],

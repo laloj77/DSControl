@@ -1,6 +1,10 @@
 /** Persisted preset IDs shared by settings and every renderer. */
 export const UI_THEME_PRESETS = [
   'dark',
+  'cosmic-dark',
+  'midnight-blue',
+  'graphite',
+  'obsidian-gold',
   'light',
   'bubble-gum',
   'pomegranate',
