@@ -24,13 +24,13 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Imagen del mando Cosmic Red para la tarjeta lateral (`assets/controllers/dualsense-cosmic-red.png`).
 - [x] Preparación del entorno de desarrollo para la app de escritorio (Node.js / TypeScript / Vite / Electron / .NET 10).
 - [x] Clonado y rebranding base de la app companion a **DSControl** (nombre, tipografía, logo, textos y limpieza de banners).
-- [ ] Ajustes finales de paleta/estilos propios.
+- [x] Ajustes finales de paleta/estilos propios.
 - [x] Cambiar iconos y color de los botones encendido/apagado.
 - [x] Reordenar Ajustes, vista general, mando, entrada y herramientas.
 - [x] Ajustes: en *Ayuda e información*, quitar Discord, dejar versión de la app y botón de GitHub hacia la web del proyecto.
 - [x] Ajustes: unificar *General*, *Apariencia* y *Notificaciones* en 2 columnas compactas sin scroll, mover *Firmware* a *Conexión y alimentación*, quitar cabeceras/descripciones redundantes y dejar icono de Ajustes + botón *Atrás*.
 - [x] Dispositivos: reemplazar menú de 3 puntos por iconos directos de *Renombrar* y *Eliminar*, y simplificar navegación a *Mando*.
-- [ ] Cambiar los temas de entorno de la app.
+- [x] Cambiar los temas de entorno de la app.
 - [x] Reasignación de botones: usar la imagen actual pintando la zona blanca del mando en el rosa del icono de la app.
 - [x] Barra inferior derecha: mostrar versión de la app e icono de actualización (verde si está al día, rojo si hay nueva versión en GitHub) con modal de descarga/instalación y barra de progreso verde minimalista.
 - [x] Eliminar *Mando → Dispositivos* de la navegación (basta con el botón de *Mando Desconectado*).
