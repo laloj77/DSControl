@@ -2,6 +2,22 @@
 
 All notable changes to **DSControl** will be documented in this file.
 
+## [v0.7.0] - 2026-12-18
+
+### Added
+- **Themes**: added *Cosmic Dark*, *Midnight Blue*, *Graphite*, and *Obsidian Gold* (metallic gold gradient for switches, sliders, primary buttons, and dropdown swatch), alongside the default *Dark* and updated *Light* themes.
+- **Theme Selector**: replaced the *Light*/*Dark* icon buttons in *Settings → Appearance* with the full `CustomSelect` dropdown showing color swatches for every theme.
+- **Footer**: added a *Buy me a coffee* button (`IconCoffee`) to the left of the GitHub button (placeholder URL ready to be set).
+
+### Changed
+- **Theme Consistency**: active switches (`.switch.on`) now use each theme's `var(--accent)` and `var(--accent-text)` instead of hardcoded green; updated *Light* theme to `#d61f69` accent.
+- **Low Battery Alert**: moved the *Test* play icon button right next to the *Low Battery Alert* label so the toggle switch stays aligned with the rest of the rows.
+- **Top Bar**: removed the notification bell (`ShellNotifications`) from the top window bar.
+
+### Removed
+- Removed unused *Bubble Gum*, *Pomegranate*, and *Kiwi* theme presets and their localization keys.
+- Removed unused *Dark theme* and *Light theme* localization keys.
+
 ## [v0.6.0] - 2026-12-17
 
 ### Added
