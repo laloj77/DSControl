@@ -36,7 +36,6 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Barra inferior derecha: mostrar versión de la app e icono de actualización (verde si está al día, rojo si hay nueva versión en GitHub) con modal de descarga/instalación y barra de progreso verde minimalista.
 - [x] Eliminar *Mando → Dispositivos* de la navegación (basta con el botón de *Mando Desconectado*).
 - [x] Puente 1: quitar el desplegable y colocar a la derecha el icono del lápiz (renombrar) y el círculo de refrescar.
-- [ ] Puente 1: mostrar icono de **Raspberry Pi Pico 2 W** cuando se usa el puente, y el icono de **USB** si el mando se conecta directo por cable.
 - [x] Arreglar el botón de GitHub en la barra inferior derecha.
 - [x] Arreglar el icono de batería en la bandeja del sistema (no aparece).
 - [x] Tarjeta DualSense (barra lateral): mover botones de renombrar y refrescar debajo de *Desconectado*, eliminar el desplegable *"No se ha detectado..."* y mostrar un icono de estado en la tarjeta superior.
