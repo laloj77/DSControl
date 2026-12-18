@@ -8,6 +8,7 @@ import { createLanguageOptionAriaLabel, renderLanguageOption } from './LanguageS
 import { loadLowBatterySoundEnabled, playLowBatteryAlertSound, saveLowBatterySoundEnabled } from './low-battery-sound';
 import { ToggleRow } from './SettingsToggleRow';
 import { renderThemeOption } from './ThemeOption';
+import { renderThemeOption } from './ThemeOption';
 import { SearchableSetting, SettingsGroupLabel, type SettingsCategoryProps } from './SettingsCategoryContentSupport';
 
 export const SETTINGS_UI_SCALE_OPTIONS: Array<[string, UiScalePercent]> = UI_SCALE_PERCENTS.map((value) => [`${value}%`, value]);
@@ -117,28 +118,18 @@ export function AppearanceSettings({ model, actions, matchingSettingIds }: Setti
         <div className="settings-menu-copy">
           <strong>Theme</strong>
         </div>
-        <div className="pico-firmware-dual-action" role="group" aria-label="UI theme" style={{ gap: 4 }}>
-          <button
-            type="button"
-            className={`theme-icon-btn ${settings.uiThemePreset === 'light' ? 'active' : ''}`}
-            aria-label="Light theme"
-            aria-pressed={settings.uiThemePreset === 'light'}
-            disabled={model.busy}
-            onClick={() => actions.setTheme('light')}
-          >
-            <IconSun size={13} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={`theme-icon-btn ${settings.uiThemePreset !== 'light' ? 'active' : ''}`}
-            aria-label="Dark theme"
-            aria-pressed={settings.uiThemePreset !== 'light'}
-            disabled={model.busy}
-            onClick={() => actions.setTheme('dark')}
-          >
-            <IconMoon size={13} aria-hidden="true" />
-          </button>
-        </div>
+        <CustomSelect
+          value={settings.uiThemePreset}
+          options={UI_THEME_OPTIONS}
+          className="settings-theme-select"
+          floatingMenu
+          floatingMenuAlign="end"
+          showSelectedCheck={false}
+          ariaLabel="UI theme"
+          disabled={model.busy}
+          renderOption={renderThemeOption}
+          onChange={actions.setTheme}
+        />
       </div>
     </SearchableSetting>
   </>;
