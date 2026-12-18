@@ -59,7 +59,7 @@ export function AppUpdateFooter({ appVersion }: { readonly appVersion: string })
           type="button"
           className="app-update-icon-button"
           aria-label="Buy me a coffee"
-          title="Regálame un café"
+          title="Buy me a coffee"
           onClick={() => {
             const coffeeUrl = '';
             if (coffeeUrl) {
