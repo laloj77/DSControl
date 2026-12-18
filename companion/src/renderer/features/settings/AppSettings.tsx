@@ -156,28 +156,31 @@ export function NotificationSettings({ model, actions, matchingSettingIds }: Set
       />
     </SearchableSetting>
     <SearchableSetting id="low-battery-sound-alert" matchingSettingIds={matchingSettingIds}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <ToggleRow
-            label="Low Battery Alert"
-            checked={lowBatterySoundEnabled}
-            onToggle={() => {
-              const next = !lowBatterySoundEnabled;
-              setLowBatterySoundEnabled(next);
-              saveLowBatterySoundEnabled(next);
-            }}
-          />
-        </div>
-        <button
-          type="button"
-          className="audio-test-icon-btn"
-          title="Test"
-          aria-label="Test"
-          onClick={() => playLowBatteryAlertSound()}
-        >
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
-        </button>
-      </div>
+      <ToggleRow
+        label={(
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            Low Battery Alert
+            <button
+              type="button"
+              className="audio-test-icon-btn"
+              title="Test"
+              aria-label="Test"
+              onClick={(event) => {
+                event.stopPropagation();
+                playLowBatteryAlertSound();
+              }}
+            >
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 1 }} aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
+            </button>
+          </span>
+        )}
+        checked={lowBatterySoundEnabled}
+        onToggle={() => {
+          const next = !lowBatterySoundEnabled;
+          setLowBatterySoundEnabled(next);
+          saveLowBatterySoundEnabled(next);
+        }}
+      />
     </SearchableSetting>
     <SearchableSetting id="persona-notifications" matchingSettingIds={matchingSettingIds}>
       <ToggleRow
