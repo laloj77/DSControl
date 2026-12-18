@@ -14,7 +14,6 @@ Este documento recoge la hoja de ruta de **DSControl** organizada en **3 bloques
 - [x] Compilación y verificación del firmware `.uf2` para Pico 2 W (`firmware/DSControl_Firm.uf2`).
 - [x] Compilación y prueba de conexión con la Raspberry Pi Pico 2 W.
 - [x] Documentación de builds sin firmar, checksums SHA-256 y política de firma de código con **SignPath.io** en `README.md`.
-- [ ] Ajustes de branding USB/identidad del dispositivo en firmware (si aplica).
 
 ---
 
