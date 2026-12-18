@@ -206,12 +206,12 @@
   --remapping-glyph-filter: var(--glyph-filter);
 }
 
-:root:is([data-theme="light"], [data-theme="bubble-gum"]),
-.shell:is([data-theme="light"], [data-theme="bubble-gum"]) {
+:root[data-theme="light"],
+.shell[data-theme="light"] {
   --theme-color-scheme: light;
   --glyph-filter: invert(1) brightness(0.25);
   --palette-shadow: rgb(29 35 52 / 0.15);
-  --brand-wordmark-accent: #0050c8;
+  --brand-wordmark-accent: #d61f69;
   --success: #006b30;
   --warning: #8b4d00;
   --danger: #c0003b;

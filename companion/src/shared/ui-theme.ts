@@ -5,10 +5,7 @@ export const UI_THEME_PRESETS = [
   'midnight-blue',
   'graphite',
   'obsidian-gold',
-  'light',
-  'bubble-gum',
-  'pomegranate',
-  'kiwi'
+  'light'
 ] as const;
 export type UiThemePreset = typeof UI_THEME_PRESETS[number];
 export const DEFAULT_UI_THEME_PRESET: UiThemePreset = 'dark';

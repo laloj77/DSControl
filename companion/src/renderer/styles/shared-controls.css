@@ -210,8 +210,8 @@ input[type="range"]:disabled::-webkit-slider-thumb {
 }
 
 .switch.on {
-  border-color: #34c759;
-  background: #34c759;
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .switch.on.warn {
@@ -226,7 +226,7 @@ input[type="range"]:disabled::-webkit-slider-thumb {
 
 .switch.on span {
   transform: translateX(9px);
-  background: #ffffff;
+  background: var(--accent-text);
 }
 
 .switch:disabled,

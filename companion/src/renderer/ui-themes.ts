@@ -12,10 +12,7 @@ const THEME_LABELS: Record<UiThemePreset, string> = {
   'midnight-blue': 'Midnight Blue',
   graphite: 'Graphite',
   'obsidian-gold': 'Obsidian Gold',
-  light: 'Light',
-  'bubble-gum': 'Bubble Gum',
-  pomegranate: 'Pomegranate',
-  kiwi: 'Kiwi'
+  light: 'Light'
 };
 
 export const UI_THEME_OPTIONS: Array<[string, UiThemePreset]> = UI_THEME_PRESETS.map(
@@ -41,8 +38,5 @@ export const UI_THEME_KOFI_BADGES: Record<UiThemePreset, string> = {
   'midnight-blue': kofiBadgeBlueUrl,
   graphite: kofiBadgeDarkUrl,
   'obsidian-gold': kofiBadgeDarkUrl,
-  light: kofiBadgeBeigeUrl,
-  'bubble-gum': kofiBadgeBlueUrl,
-  pomegranate: kofiBadgeRedUrl,
-  kiwi: kofiBadgeDarkUrl
+  light: kofiBadgeBeigeUrl
 };
